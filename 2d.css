@@ -79,13 +79,39 @@ p {
   border-radius: 5rem;
   z-index: 100;
   box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.35);
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
+/* FLOATING DOCK */
+.nav {
+  position: fixed;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(38rem, 92vw);
+  padding: 0.85rem 1.7rem;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  border: 0.1rem solid var(--border);
+  border-radius: 5rem;
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Hide dock & page controls completely until book cover is opened */
 body.cover-closed .book-controls {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(-0.8rem);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+body.cover-closed .nav {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 1.4rem);
 }
 
 .flip-btn {
@@ -129,22 +155,6 @@ body.cover-closed .book-controls {
   color: var(--muted);
   min-width: 4.2rem;
   text-align: center;
-}
-
-/* FLOATING DOCK */
-.nav {
-  position: fixed;
-  bottom: 1.6rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(38rem, 92vw);
-  padding: 0.85rem 1.7rem;
-  background: var(--nav-bg);
-  backdrop-filter: blur(16px);
-  border: 0.1rem solid var(--border);
-  border-radius: 5rem;
-  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.45);
-  z-index: 100;
 }
 
 .nav-list {
@@ -206,15 +216,19 @@ a:hover .tooltip {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 3% 8.5rem;
+  padding: 2rem 3% 3rem;
   perspective: 2400px;
   perspective-origin: 50% 50%;
+}
+
+body:not(.cover-closed) .container {
+  padding-bottom: 8.5rem;
 }
 
 .book {
   position: relative;
   width: min(124rem, 94vw);
-  height: min(76rem, 82vh);
+  height: min(76rem, 84vh);
   transform-style: preserve-3d;
   transform: rotateY(-10deg) rotateX(1.2deg) scale(0.98);
   border-radius: 1.8rem;
@@ -381,9 +395,12 @@ a:hover .tooltip {
   margin: 0.8rem 0;
 }
 
-/* Vibrant orange graphic star/burst behind the portrait */
+/* Vibrant orange graphic star/burst behind the centered portrait */
 .cover-orange-star {
   position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) rotate(-8deg);
   width: clamp(24rem, 30vw, 36rem);
   height: clamp(24rem, 30vw, 36rem);
   background: var(--cover-orange);
@@ -393,7 +410,6 @@ a:hover .tooltip {
     38% 100%, 33% 73%, 6% 78%, 22% 53%,
     4% 29%, 31% 31%
   );
-  transform: rotate(-8deg);
   filter: drop-shadow(0 1.4rem 2.8rem var(--cover-orange-glow));
   z-index: 2;
   pointer-events: none;
@@ -416,17 +432,19 @@ a:hover .tooltip {
   pointer-events: none;
 }
 
-/* Centered portrait overlapping the large headline text */
+/* Horizontally centered, borderless portrait overlapping headline & orange graphic */
 .cover-portrait-wrap {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
   z-index: 6;
-  margin-left: -66%;
-  width: clamp(19rem, 23vw, 29rem);
-  aspect-ratio: 3 / 3.6;
+  width: clamp(21rem, 25vw, 31rem);
+  height: clamp(25rem, 31vw, 38rem);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 1.8rem 3rem rgba(20, 20, 19, 0.35));
+  pointer-events: none;
 }
 
 .cover-portrait-img {
@@ -434,8 +452,11 @@ a:hover .tooltip {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  border-radius: 2rem 2rem 1.2rem 1.2rem;
-  border: 0.35rem solid var(--cover-cream);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  filter: drop-shadow(0 1.6rem 2.6rem rgba(20, 20, 19, 0.34));
 }
 
 .cover-footer {
@@ -1108,8 +1129,8 @@ a:hover .tooltip {
   }
 
   .cover-portrait-wrap {
-    margin-left: -72%;
-    width: clamp(14rem, 34vw, 19rem);
+    width: clamp(16rem, 38vw, 22rem);
+    height: clamp(20rem, 46vw, 28rem);
   }
 
   .cover-footer {
