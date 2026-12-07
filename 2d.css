@@ -758,3 +758,31 @@ a:hover .tooltip {
     padding: 0.9rem 1.2rem;
   }
 }
+.home-info .btn-sci {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.home-info .btn {
+  padding: 0.95rem 2rem;
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.sci {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.sci a {
+  width: 3.8rem;
+  height: 3.8rem;
+  font-size: 1.75rem;
+}
+
+.section {
+  padding: 1.6rem 8% 9.5rem;
+}
