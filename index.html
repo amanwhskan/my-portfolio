@@ -7,15 +7,18 @@
   <title>Aman Khanduri | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="2d.css" />
 </head>
 <body>
   <canvas id="bg-canvas"></canvas>
 
-  <!-- Book Flip Controls -->
+  <!-- Book Flip & Cover Controls -->
   <div class="book-controls" aria-label="Book page controls">
+    <button type="button" class="flip-btn cover-toggle-btn" id="close-cover-btn" aria-label="Return to book cover">
+      <i class="bx bx-book"></i> Cover
+    </button>
     <button type="button" class="flip-btn" id="prev-page" aria-label="Previous page">
       <i class="bx bx-chevron-left"></i> Prev
     </button>
@@ -54,6 +57,52 @@
   <!-- 3D Book Stage -->
   <div class="container">
     <div class="book" id="book">
+      <!-- FRONT BOOK COVER (Hinged at left spine) -->
+      <div class="book-cover" id="book-cover" role="region" aria-label="Portfolio Front Cover">
+        <div class="cover-front">
+          <div class="cover-topbar">
+            <span class="cover-badge">Welcome to my portfolio</span>
+            <span class="cover-edition">AMAN KHANDURI • 2026</span>
+          </div>
+
+          <div class="cover-stage">
+            <!-- Vibrant orange graphic accent behind subject -->
+            <div class="cover-orange-star" aria-hidden="true"></div>
+
+            <!-- Oversized display typography behind & overlapping portrait -->
+            <h1 class="cover-display-title" aria-label="Software and Web Developer">
+              <span class="line-top">WEB &amp; SOFTWARE</span>
+              <span class="line-bottom">DEVELOPER</span>
+            </h1>
+
+            <div class="cover-portrait-wrap">
+              <img src="amn.jpg" alt="Aman Khanduri" class="cover-portrait-img" />
+            </div>
+          </div>
+
+          <div class="cover-footer">
+            <div class="cover-intro">
+              <p class="cover-kicker">Hi, I'm Aman Khanduri</p>
+              <p class="cover-sub">Building clean, practical web apps with an eye on security.</p>
+            </div>
+
+            <div class="cover-cta-group">
+              <button type="button" class="cover-open-btn" id="open-book-btn">
+                Open <i class="bx bx-right-arrow-alt"></i>
+              </button>
+              <button type="button" class="cover-circle-badge" id="open-circle-btn" aria-label="Open portfolio">
+                <i class="bx bx-down-arrow-alt"></i>
+                <span>OPEN</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-back" aria-hidden="true">
+          <div class="back-watermark">INSIDE COVER • AMAN KHANDURI</div>
+        </div>
+      </div>
+
       <!-- PAGE 1: HOME -->
       <section class="section page home active" data-page="0">
         <div class="page-sheet">
@@ -344,6 +393,11 @@
   <script src="background.js"></script>
   <script>
     const book = document.getElementById('book');
+    const bookCover = document.getElementById('book-cover');
+    const openBookBtn = document.getElementById('open-book-btn');
+    const openCircleBtn = document.getElementById('open-circle-btn');
+    const closeCoverBtn = document.getElementById('close-cover-btn');
+
     const pages = Array.from(document.querySelectorAll('.page'));
     const sheets = pages.map((page) => page.querySelector('.page-sheet'));
     const navItems = Array.from(document.querySelectorAll('.nav-list li'));
@@ -352,19 +406,21 @@
     const indicator = document.getElementById('page-indicator');
 
     const totalPages = pages.length;
-    const STEP_MS = 820;
+    const STEP_MS = 850;
     const INTERMEDIATE_STEP_MS = 340;
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    let isCoverOpen = false;
     let currentPage = 0;
     let queueTimer = null;
     let stepQueue = [];
 
     function updateChrome(activeIdx) {
+      document.body.classList.toggle('cover-closed', !isCoverOpen);
       navItems.forEach((li, i) => li.classList.toggle('active', i === activeIdx));
       if (indicator) indicator.textContent = `${activeIdx + 1} / ${totalPages}`;
-      if (prevBtn) prevBtn.disabled = activeIdx === 0;
-      if (nextBtn) nextBtn.disabled = activeIdx === totalPages - 1;
+      if (prevBtn) prevBtn.disabled = !isCoverOpen || activeIdx === 0;
+      if (nextBtn) nextBtn.disabled = !isCoverOpen || activeIdx === totalPages - 1;
     }
 
     function applyStackState(activeIdx, turningIdx = -1, direction = 0) {
@@ -389,6 +445,11 @@
         }
       });
 
+      if (bookCover) {
+        bookCover.style.zIndex = isCoverOpen ? 2 : totalPages + 35;
+        bookCover.classList.toggle('is-open', isCoverOpen);
+      }
+
       const activeFront = pages[activeIdx]?.querySelector('.page-front');
       if (activeFront) activeFront.scrollTop = 0;
       updateChrome(activeIdx);
@@ -412,7 +473,6 @@
 
       const nextIdx = stepQueue.shift();
       const direction = nextIdx > currentPage ? 1 : -1;
-      // Forward flips page `currentPage`; backward unflips page `currentPage - 1`
       const turningPageIdx = direction > 0 ? currentPage : currentPage - 1;
 
       currentPage = nextIdx;
@@ -426,11 +486,48 @@
       }, delay);
     }
 
+    function openBookToPage(targetIndex = 0) {
+      const clamped = Math.max(0, Math.min(totalPages - 1, Number(targetIndex)));
+      clearQueue();
+
+      if (!isCoverOpen) {
+        isCoverOpen = true;
+        currentPage = 0;
+        book?.classList.add('is-open');
+        applyStackState(0, -1, 1);
+
+        if (clamped > 0 && !reducedMotionQuery.matches) {
+          const steps = [];
+          for (let p = 1; p <= clamped; p++) steps.push(p);
+          stepQueue = steps;
+          queueTimer = setTimeout(() => runNextQueuedStep(), 420);
+        } else {
+          currentPage = clamped;
+          applyStackState(currentPage, -1, 0);
+        }
+        return;
+      }
+
+      navigateToPage(clamped);
+    }
+
+    function closeCover() {
+      clearQueue();
+      isCoverOpen = false;
+      currentPage = 0;
+      book?.classList.remove('is-open');
+      applyStackState(0, -1, -1);
+    }
+
     function navigateToPage(targetIndex) {
+      if (!isCoverOpen) {
+        openBookToPage(targetIndex);
+        return;
+      }
+
       const clamped = Math.max(0, Math.min(totalPages - 1, Number(targetIndex)));
       if (Number.isNaN(clamped) || clamped === currentPage) return;
 
-      book.classList.add('is-open');
       clearQueue();
 
       if (reducedMotionQuery.matches) {
@@ -452,23 +549,36 @@
 
     requestAnimationFrame(() => {
       applyStackState(0, -1, 0);
-      setTimeout(() => book.classList.add('is-open'), 160);
+    });
+
+    openBookBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openBookToPage(0);
+    });
+
+    openCircleBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openBookToPage(0);
+    });
+
+    closeCoverBtn?.addEventListener('click', () => {
+      closeCover();
     });
 
     navItems.forEach((li, i) => {
-      li.addEventListener('click', () => navigateToPage(i));
+      li.addEventListener('click', () => openBookToPage(i));
     });
 
     document.querySelectorAll('[data-rotate]').forEach((btn) => {
-      btn.addEventListener('click', () => navigateToPage(Number(btn.dataset.rotate)));
+      btn.addEventListener('click', () => openBookToPage(Number(btn.dataset.rotate)));
     });
 
     prevBtn?.addEventListener('click', () => navigateToPage(currentPage - 1));
     nextBtn?.addEventListener('click', () => navigateToPage(currentPage + 1));
 
-    // Click on open page surface to turn forward; click on flipped left leaf to turn back
     pages.forEach((page, idx) => {
       page.addEventListener('click', (e) => {
+        if (!isCoverOpen) return;
         if (e.target.closest('a, button, input, textarea, .tab-box, .card, .project-card, .contact-form')) {
           return;
         }
