@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --bg-main: #0f172a;
   --bg-alt: #162033;
   --bg-card: rgba(30, 41, 59, 0.88);
-  --nav-bg: rgba(15, 23, 42, 0.86);
+  --nav-bg: rgba(15, 23, 42, 0.88);
   --accent: #00eeff;
   --accent-2: #38bdf8;
   --glow: rgba(0, 238, 255, 0.34);
@@ -12,6 +12,16 @@
   --muted: #94a3b8;
   --line: #475569;
   --border: rgba(255, 255, 255, 0.09);
+
+  /* Tactile Book Cover Palette */
+  --cover-cream: #f4efe6;
+  --cover-cream-deep: #ebe3d5;
+  --cover-ink: #141413;
+  --cover-muted: #57534e;
+  --cover-orange: #ff5a1f;
+  --cover-orange-glow: rgba(255, 90, 31, 0.35);
+
+  --cover-duration: 0.92s;
   --flip-duration: 0.82s;
   --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
@@ -54,14 +64,14 @@ p {
   color: var(--muted);
 }
 
-/* BOOK NEXT / PREV CONTROLS */
+/* BOOK NEXT / PREV & COVER CONTROLS */
 .book-controls {
   position: fixed;
   top: 1.8rem;
   right: 2.4rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
   padding: 0.5rem 0.9rem;
   background: var(--nav-bg);
   backdrop-filter: blur(14px);
@@ -71,11 +81,18 @@ p {
   box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.35);
 }
 
+body.cover-closed .book-controls {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-0.8rem);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
 .flip-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.45rem 1.1rem;
+  padding: 0.45rem 1.05rem;
   border-radius: 5rem;
   background: rgba(0, 238, 255, 0.12);
   color: var(--accent);
@@ -83,6 +100,16 @@ p {
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+}
+
+.flip-btn.cover-toggle-btn {
+  background: rgba(255, 90, 31, 0.16);
+  color: #ff9a73;
+}
+
+.flip-btn.cover-toggle-btn:hover:not(:disabled) {
+  background: var(--cover-orange);
+  color: #fff;
 }
 
 .flip-btn:hover:not(:disabled) {
@@ -172,7 +199,7 @@ a:hover .tooltip {
   transform: translate(-50%, 0);
 }
 
-/* 3D BOOK FRAME, SPINE & PAGE-TURNING ANIMATION */
+/* 3D BOOK STAGE, SPINE & PAGE-TURNING ANIMATION */
 .container {
   width: 100vw;
   height: 100vh;
@@ -189,11 +216,11 @@ a:hover .tooltip {
   width: min(124rem, 94vw);
   height: min(76rem, 82vh);
   transform-style: preserve-3d;
-  transform: rotateY(-12deg) rotateX(1.5deg) scale(0.97);
+  transform: rotateY(-10deg) rotateX(1.2deg) scale(0.98);
   border-radius: 1.8rem;
   box-shadow:
     0 2.6rem 6.5rem rgba(0, 0, 0, 0.6),
-    0 0 0 0.12rem rgba(0, 238, 255, 0.12);
+    0 0 0 0.12rem rgba(255, 255, 255, 0.08);
   transition: transform var(--flip-duration) var(--flip-ease);
 }
 
@@ -201,7 +228,7 @@ a:hover .tooltip {
   transform: rotateY(0deg) rotateX(0deg) scale(1);
 }
 
-/* Subtle multi-page block thickness along the right & bottom edges */
+/* Subtle multi-page block thickness along the right edge */
 .book::after {
   content: '';
   position: absolute;
@@ -212,8 +239,8 @@ a:hover .tooltip {
   border-radius: 0 1.4rem 1.4rem 0;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(226, 232, 240, 0.22) 0px,
-    rgba(226, 232, 240, 0.22) 2px,
+    rgba(244, 239, 230, 0.35) 0px,
+    rgba(244, 239, 230, 0.35) 2px,
     rgba(15, 23, 42, 0.72) 2px,
     rgba(15, 23, 42, 0.72) 5px
   );
@@ -229,20 +256,276 @@ a:hover .tooltip {
   top: -0.1rem;
   bottom: -0.1rem;
   left: 0;
-  width: 2.6rem;
+  width: 2.8rem;
   background: linear-gradient(
     90deg,
-    rgba(2, 6, 23, 0.96) 0%,
-    rgba(30, 41, 59, 0.85) 35%,
-    rgba(0, 238, 255, 0.16) 62%,
-    rgba(2, 6, 23, 0.65) 100%
+    rgba(18, 16, 14, 0.92) 0%,
+    rgba(41, 37, 36, 0.72) 38%,
+    rgba(255, 255, 255, 0.25) 62%,
+    rgba(18, 16, 14, 0.45) 100%
   );
   border-radius: 1.8rem 0 0 1.8rem;
-  box-shadow: inset -0.25rem 0 0.6rem rgba(0, 0, 0, 0.65);
-  z-index: 80;
+  box-shadow: inset -0.25rem 0 0.65rem rgba(0, 0, 0, 0.6);
+  z-index: 95;
   pointer-events: none;
 }
 
+/* TACTILE BOOK COVER (HINGED AT LEFT SPINE) */
+.book-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition:
+    transform var(--cover-duration) var(--flip-ease),
+    box-shadow var(--cover-duration) var(--flip-ease);
+  border-radius: 1.8rem;
+  box-shadow: 1.2rem 2.2rem 5rem rgba(0, 0, 0, 0.55);
+}
+
+.book-cover.is-open {
+  transform: rotateY(-176deg);
+  box-shadow: -1.8rem 2.2rem 4.8rem rgba(0, 0, 0, 0.52);
+  pointer-events: none;
+}
+
+.cover-front,
+.cover-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1.8rem;
+  overflow: hidden;
+}
+
+.cover-front {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 90, 31, 0.08), transparent 40%),
+    linear-gradient(165deg, var(--cover-cream) 0%, var(--cover-cream-deep) 100%);
+  color: var(--cover-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.4rem 4.5% 2.4rem 5.2%;
+  border: 0.12rem solid rgba(20, 20, 19, 0.12);
+}
+
+/* Spine crease shadow on cover */
+.cover-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 7.5rem;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 19, 0.34) 0%,
+    rgba(20, 20, 19, 0.12) 48%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 20;
+}
+
+.cover-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(270deg, rgba(20, 20, 19, 0.45) 0%, #23201d 22%, #171513 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 3rem;
+}
+
+.cover-topbar {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.3rem;
+  border-radius: 5rem;
+  background: var(--cover-ink);
+  color: var(--cover-cream);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.04rem;
+}
+
+.cover-edition {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.18rem;
+  color: var(--cover-muted);
+}
+
+.cover-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28rem;
+  margin: 0.8rem 0;
+}
+
+/* Vibrant orange graphic star/burst behind the portrait */
+.cover-orange-star {
+  position: absolute;
+  width: clamp(24rem, 30vw, 36rem);
+  height: clamp(24rem, 30vw, 36rem);
+  background: var(--cover-orange);
+  clip-path: polygon(
+    50% 0%, 63% 24%, 90% 14%, 81% 41%,
+    100% 56%, 76% 68%, 84% 96%, 56% 84%,
+    38% 100%, 33% 73%, 6% 78%, 22% 53%,
+    4% 29%, 31% 31%
+  );
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 1.4rem 2.8rem var(--cover-orange-glow));
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Oversized condensed display text */
+.cover-display-title {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: "Bebas Neue", "Poppins", sans-serif;
+  font-size: clamp(7.2rem, 13.5vw, 17.5rem);
+  line-height: 0.86;
+  letter-spacing: 0.02em;
+  color: var(--cover-ink);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Centered portrait overlapping the large headline text */
+.cover-portrait-wrap {
+  position: relative;
+  z-index: 6;
+  margin-left: -66%;
+  width: clamp(19rem, 23vw, 29rem);
+  aspect-ratio: 3 / 3.6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 1.8rem 3rem rgba(20, 20, 19, 0.35));
+}
+
+.cover-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 2rem 2rem 1.2rem 1.2rem;
+  border: 0.35rem solid var(--cover-cream);
+}
+
+.cover-footer {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 1.2rem;
+  border-top: 0.1rem solid rgba(20, 20, 19, 0.14);
+}
+
+.cover-kicker {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--cover-ink);
+}
+
+.cover-sub {
+  font-size: 1.35rem;
+  color: var(--cover-muted);
+  margin-top: 0.2rem;
+}
+
+.cover-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.cover-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.05rem 2.4rem;
+  border-radius: 5rem;
+  background: var(--cover-orange);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1rem 2.4rem var(--cover-orange-glow);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.cover-open-btn:hover {
+  transform: translateY(-0.2rem);
+  background: #e84b14;
+}
+
+.cover-open-btn i {
+  font-size: 1.9rem;
+  transition: transform 0.25s ease;
+}
+
+.cover-open-btn:hover i {
+  transform: translateX(0.25rem);
+}
+
+.cover-circle-badge {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background: var(--cover-ink);
+  color: var(--cover-cream);
+  border: 0.16rem dashed var(--cover-orange);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.cover-circle-badge i {
+  font-size: 1.5rem;
+  color: var(--cover-orange);
+}
+
+.cover-circle-badge:hover {
+  transform: rotate(12deg) scale(1.05);
+  background: #262422;
+}
+
+/* PORTFOLIO PAGES INSIDE THE BOOK */
 .page {
   position: absolute;
   inset: 0;
@@ -271,7 +554,6 @@ a:hover .tooltip {
   box-shadow: 0.8rem 1.8rem 4rem rgba(0, 0, 0, 0.45);
 }
 
-/* Moving spine crease & fold shadow across the sheet */
 .page-sheet::before {
   content: '';
   position: absolute;
@@ -289,7 +571,7 @@ a:hover .tooltip {
   opacity: 0.75;
   z-index: 30;
   pointer-events: none;
-  transition: opacity var(--flip-duration) var(--flip-ease), transform var(--flip-duration) var(--flip-ease);
+  transition: opacity var(--flip-duration) var(--flip-ease);
 }
 
 .page-sheet.is-turning {
@@ -771,6 +1053,9 @@ a:hover .tooltip {
   .book.is-open,
   .book::before,
   .book::after,
+  .book-cover,
+  .book-cover.is-open,
+  .cover-front::before,
   .page,
   .page-sheet,
   .page.flipped .page-sheet,
@@ -778,6 +1063,16 @@ a:hover .tooltip {
     transform: none !important;
     transition: opacity 0.18s ease !important;
     animation: none !important;
+  }
+
+  .book-cover.is-open {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .book-cover:not(.is-open) {
+    opacity: 1;
+    visibility: visible;
   }
 
   .page:not(.active) {
@@ -791,15 +1086,41 @@ a:hover .tooltip {
   }
 }
 
-/* MOBILE */
+/* MOBILE & TABLET */
 @media screen and (max-width: 768px) {
   html {
     font-size: 55%;
   }
 
+  .book {
+    height: min(82rem, 84vh);
+  }
+
   .book-controls {
     top: 1rem;
     right: 1.2rem;
+    gap: 0.45rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .cover-display-title {
+    font-size: clamp(5.4rem, 15vw, 9.5rem);
+  }
+
+  .cover-portrait-wrap {
+    margin-left: -72%;
+    width: clamp(14rem, 34vw, 19rem);
+  }
+
+  .cover-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .cover-cta-group {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .page-front {
