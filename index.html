@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="2d.css" />
 </head>
 <body>
   <canvas id="bg-canvas"></canvas>
@@ -23,14 +23,14 @@
       </li>
       <li data-target="about">
         <i class="bx bx-user"></i>
-        <span class="tooltip">About me</span>
+        <span class="tooltip">About</span>
       </li>
       <li data-target="resume">
-        <i class="bx bx-message-detail"></i>
+        <i class="bx bx-file"></i>
         <span class="tooltip">Resume</span>
       </li>
       <li data-target="projects">
-        <i class="bx bx-briefcase"></i>
+        <i class="bx bx-briefcase-alt-2"></i>
         <span class="tooltip">Projects</span>
       </li>
       <li data-target="contact">
@@ -41,291 +41,376 @@
   </nav>
 
   <main class="container">
-    <div class="box">
-      <!-- HOME SECTION -->
-      <section class="section home active" id="home">
-        <div class="home-info">
-          <span class="pill-badge"><i class="bx bx-code-alt"></i> Developer &amp; Problem Solver</span>
-          <h3>Hello! I'm</h3>
-          <h1>Aman Khanduri</h1>
-          <h2>Software &amp; Web Developer</h2>
-          <p class="describe">
-            I am a passionate developer who loves building real-world projects and solving problems with technology. I constantly push myself to learn new tools, grow as a skilled professional, and keep improving every day.
-          </p>
-          <div class="btn-sci">
-            <a href="./assets/docs/resume.pdf" download class="btn">
-              <i class="bx bx-download"></i> Download CV
-            </a>
-            <div class="sci">
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <i class="bx bxl-github"></i>
-                <span class="tooltip">GitHub</span>
-              </a>
-              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <i class="bx bxl-linkedin"></i>
-                <span class="tooltip">LinkedIn</span>
-              </a>
-              <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <i class="bx bxl-instagram"></i>
-                <span class="tooltip">Instagram</span>
-              </a>
-              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                <i class="bx bxl-twitter"></i>
-                <span class="tooltip">Twitter</span>
-              </a>
-            </div>
+    <!-- HOME SECTION -->
+    <section class="section home active" id="home">
+      <div class="home-info">
+        <div class="availability-pill">
+          <span class="pulse-dot"></span> Available for Opportunities
+        </div>
+        <h3>Hello! I'm</h3>
+        <h1>Aman Khanduri</h1>
+        <h2>Software &amp; Web Developer</h2>
+        <p class="describe">
+          I build practical, real-world web applications and enjoy solving complex problems with clean code. Always exploring new technologies to craft fast, user-focused digital experiences.
+        </p>
+
+        <div class="hero-tags">
+          <span>HTML &amp; CSS</span>
+          <span>JavaScript</span>
+          <span>Python</span>
+          <span>Cybersecurity</span>
+        </div>
+
+        <div class="btn-sci">
+          <a href="#" class="btn" id="cv-btn">
+            <i class="bx bx-download"></i> Download CV
+          </a>
+          <button type="button" class="btn btn-outline" data-jump="projects">
+            View Projects <i class="bx bx-right-arrow-alt"></i>
+          </button>
+        </div>
+
+        <div class="sci">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="bx bxl-github"></i>
+            <span class="tooltip">GitHub</span>
+          </a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="bx bxl-linkedin"></i>
+            <span class="tooltip">LinkedIn</span>
+          </a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="bx bxl-instagram"></i>
+            <span class="tooltip">Instagram</span>
+          </a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <i class="bx bxl-twitter"></i>
+            <span class="tooltip">Twitter</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="img-wrapper">
+        <div class="img-box home-img">
+          <img src="amn.jpg" alt="Aman Khanduri" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about" id="about">
+      <div class="img-wrapper">
+        <div class="img-box img-about">
+          <img src="amn.jpg" alt="Aman Khanduri" />
+        </div>
+      </div>
+
+      <div class="about-info">
+        <h2 class="title">About <span>Me</span></h2>
+        <h3>Developer with an eye for clean design &amp; security</h3>
+        <p class="describe">
+          Hi, I am Aman Khanduri, an enthusiastic developer with a growing passion for cybersecurity and modern web development. I enjoy exploring how systems work behind the scenes and turning ideas into reliable, user-friendly applications.
+        </p>
+        <p class="describe">
+          Beyond coding, I believe in keeping a healthy balance—playing volleyball and cricket, cooking, reading, and travelling to explore new places and perspectives.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <h4>MCA</h4>
+            <p>Computer Applications</p>
+          </div>
+          <div class="stat-card">
+            <h4>Web + Security</h4>
+            <p>Core Focus Areas</p>
+          </div>
+          <div class="stat-card">
+            <h4>Builder</h4>
+            <p>Real-World Projects</p>
           </div>
         </div>
 
-        <div class="img-wrapper">
-          <div class="img-box home-img">
-            <img src="./assets/images/amn.jpg" alt="Aman Khanduri" />
+        <div class="about-actions">
+          <button type="button" class="btn" data-jump="resume">View Resume</button>
+          <button type="button" class="btn btn-outline" data-jump="contact">Get in Touch</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME SECTION -->
+    <section class="section resume" id="resume">
+      <h2 class="title">My <span>Resume</span></h2>
+
+      <div class="tab-box">
+        <button type="button" class="tab-list resume-list active" data-tab="experience">Experience</button>
+        <button type="button" class="tab-list resume-list" data-tab="skills">Skills</button>
+        <button type="button" class="tab-list resume-list" data-tab="education">Education</button>
+      </div>
+
+      <div class="tab-wrapper">
+        <!-- Experience -->
+        <div class="tab-grid resume-box experience active">
+          <div class="tab-item resume-item">
+            <span class="tag">Operations</span>
+            <h4>Data &amp; Operational Workflows</h4>
+            <h5>Clerix Solutions</h5>
+            <p>Managed structured data entry, quality verification, and operational workflows with high accuracy and consistency.</p>
+          </div>
+          <div class="tab-item resume-item">
+            <span class="tag">Retail Operations</span>
+            <h4>Store Operations Associate</h4>
+            <h5>Vishal Wholesale</h5>
+            <p>Coordinated inventory organization, floor operations, and daily customer-facing store workflows.</p>
+          </div>
+          <div class="tab-item resume-item">
+            <span class="tag">Leadership</span>
+            <h4>Campus Ambassador</h4>
+            <h5>Techfest, IIT Bombay (MIET Kumaon)</h5>
+            <p>Led campus outreach, promoted technical workshops and competitions, and coordinated student engagement.</p>
           </div>
         </div>
-      </section>
 
-      <!-- ABOUT SECTION -->
-      <section class="section about" id="about">
-        <div class="img-wrapper">
-          <div class="img-box img-about">
-            <img src="./assets/images/amn.jpg" alt="Aman Khanduri" />
+        <!-- Skills -->
+        <div class="tab-grid resume-box skills">
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-html5"></i>
+            <p>HTML5</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-css3"></i>
+            <p>CSS3</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-javascript"></i>
+            <p>JavaScript</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-python"></i>
+            <p>Python</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-nodejs"></i>
+            <p>Node.js</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-java"></i>
+            <p>Java</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-c-plus-plus"></i>
+            <p>C / C++</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-php"></i>
+            <p>PHP</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-django"></i>
+            <p>Django</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-mongodb"></i>
+            <p>MongoDB</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-angular"></i>
+            <p>Angular</p>
+          </div>
+          <div class="tab-item resume-item skill-card">
+            <i class="bx bxl-git"></i>
+            <p>Git &amp; GitHub</p>
           </div>
         </div>
 
-        <div class="about-info">
-          <h2 class="title">About <span>Me</span></h2>
-          <h3>Developer with an eye for clean design &amp; security</h3>
-          <p class="describe">
-            Hi, I am Aman Khanduri, an enthusiastic developer with a growing interest in cybersecurity and modern web development. I enjoy understanding how systems work under the hood and turning ideas into practical, reliable applications.
-          </p>
-          <p class="describe">
-            Outside of coding, I enjoy playing volleyball and cricket, cooking, reading, and travelling to explore new places and perspectives.
-          </p>
-          <div class="about-actions">
-            <button type="button" class="btn" data-jump="resume">View Resume</button>
-            <button type="button" class="btn btn-outline" data-jump="contact">Get in Touch</button>
+        <!-- Education -->
+        <div class="tab-grid resume-box education">
+          <div class="tab-item resume-item">
+            <span class="tag">Postgraduate</span>
+            <h4>Master of Computer Applications (MCA)</h4>
+            <h5>Uttarakhand Open University</h5>
+            <p>Advancing knowledge in software architecture, web technologies, databases, and computer science fundamentals.</p>
+          </div>
+          <div class="tab-item resume-item">
+            <span class="tag">Vocational</span>
+            <h4>Assistant Homestay Manager</h4>
+            <h5>School of Tourism &amp; Hospitality, UOU</h5>
+            <p>NCVET-recognized program focused on hospitality operations, guest management, and service excellence.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- RESUME SECTION -->
-      <section class="section resume" id="resume">
-        <h2 class="title">My <span>Resume</span></h2>
+    <!-- PROJECTS SECTION -->
+    <section class="section projects" id="projects">
+      <h2 class="title">Projects &amp; <span>Services</span></h2>
 
-        <div class="tab-box">
-          <button type="button" class="tab-list resume-list active" data-tab="experience">Experience</button>
-          <button type="button" class="tab-list resume-list" data-tab="skills">Skills</button>
-          <button type="button" class="tab-list resume-list" data-tab="education">Education</button>
-        </div>
+      <div class="tab-box">
+        <button type="button" class="tab-list project-list active" data-ptab="work">My Projects</button>
+        <button type="button" class="tab-list project-list" data-ptab="service">My Services</button>
+      </div>
 
-        <div class="tab-wrapper">
-          <!-- Experience Tab -->
-          <div class="tab-grid resume-box experience active">
-            <div class="tab-item resume-item">
-              <span class="tag">Experience</span>
-              <h4>Operations &amp; Data Workflows</h4>
-              <h5>Clerix Solutions</h5>
-              <p>Handled structured data entry, accuracy checks, and operational workflows with attention to consistency and turnaround time.</p>
+      <div class="tab-wrapper">
+        <div class="tab-grid project-box work active">
+          <article class="tab-item project-item">
+            <div class="work-img">
+              <img src="project.jpg" alt="Web Application Project" />
             </div>
-            <div class="tab-item resume-item">
-              <span class="tag">Retail Operations</span>
-              <h4>Store Operations Associate</h4>
-              <h5>Vishal Wholesale</h5>
-              <p>Supported floor coordination, inventory organization, and daily store operations in a fast-paced team environment.</p>
-            </div>
-            <div class="tab-item resume-item">
-              <span class="tag">Community &amp; Outreach</span>
-              <h4>Campus Ambassador</h4>
-              <h5>Techfest, IIT Bombay (MIET Kumaon)</h5>
-              <p>Represented campus outreach, promoted technical initiatives, and helped coordinate student participation.</p>
-            </div>
-          </div>
-
-          <!-- Skills Tab -->
-          <div class="tab-grid resume-box skills">
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-html5"></i>
-              <p>HTML5</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-css3"></i>
-              <p>CSS3</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-javascript"></i>
-              <p>JavaScript</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-python"></i>
-              <p>Python</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-nodejs"></i>
-              <p>Node.js</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-java"></i>
-              <p>Java</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-c-plus-plus"></i>
-              <p>C / C++</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-php"></i>
-              <p>PHP</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-django"></i>
-              <p>Django</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-mongodb"></i>
-              <p>MongoDB</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-angular"></i>
-              <p>Angular</p>
-            </div>
-            <div class="tab-item resume-item skill-card">
-              <i class="bx bxl-git"></i>
-              <p>Git &amp; GitHub</p>
-            </div>
-          </div>
-
-          <!-- Education Tab -->
-          <div class="tab-grid resume-box education">
-            <div class="tab-item resume-item">
-              <span class="tag">Postgraduate</span>
-              <h4>Master of Computer Applications (MCA)</h4>
-              <h5>Uttarakhand Open University</h5>
-              <p>Building deeper expertise in software engineering, application development, and computing fundamentals.</p>
-            </div>
-            <div class="tab-item resume-item">
-              <span class="tag">Vocational</span>
-              <h4>Assistant Homestay Manager</h4>
-              <h5>School of Tourism &amp; Hospitality, UOU</h5>
-              <p>NCVET-recognized program covering hospitality operations, guest experience, and service management.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROJECTS SECTION -->
-      <section class="section projects" id="projects">
-        <h2 class="title">Projects &amp; <span>Services</span></h2>
-
-        <div class="tab-box">
-          <button type="button" class="tab-list project-list active" data-ptab="work">My Projects</button>
-          <button type="button" class="tab-list project-list" data-ptab="service">My Services</button>
-        </div>
-
-        <div class="tab-wrapper">
-          <div class="tab-grid project-box work active">
-            <article class="tab-item project-item">
-              <div class="work-img">
-                <img src="./assets/images/project.jpg" alt="Project 1 preview" />
+            <div class="work-info">
+              <h4>Web Application Project</h4>
+              <p>Responsive web application featuring modular UI components and clean interactive controls.</p>
+              <div class="tech-used">HTML5 • CSS3 • JavaScript</div>
+              <div class="project-icon">
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
+                  <i class="bx bx-link-external"></i>
+                  <span class="tooltip">Live Preview</span>
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                  <i class="bx bxl-github"></i>
+                  <span class="tooltip">GitHub</span>
+                </a>
               </div>
-              <div class="work-info">
-                <h4>Web Application Project</h4>
-                <p>Responsive web project built with clean UI components and interactive client-side logic.</p>
-                <div class="tech-used">HTML5 • CSS3 • JavaScript</div>
-                <div class="project-icon">
-                  <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
-                    <i class="bx bx-link-external"></i>
-                    <span class="tooltip">Live Preview</span>
-                  </a>
-                  <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
-                    <i class="bx bxl-github"></i>
-                    <span class="tooltip">GitHub</span>
-                  </a>
-                </div>
-              </div>
-            </article>
+            </div>
+          </article>
 
-            <article class="tab-item project-item">
-              <div class="work-img">
-                <img src="./assets/images/gemini.jpg" alt="Project 2 preview" />
+          <article class="tab-item project-item">
+            <div class="work-img">
+              <img src="gemini.jpg" alt="AI Workflow Tool" />
+            </div>
+            <div class="work-info">
+              <h4>AI &amp; Prompt Assistant</h4>
+              <p>Streamlined web interface built for quick AI interactions, structured outputs, and smooth UX.</p>
+              <div class="tech-used">JavaScript • REST APIs • CSS3</div>
+              <div class="project-icon">
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
+                  <i class="bx bx-link-external"></i>
+                  <span class="tooltip">Live Preview</span>
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                  <i class="bx bxl-github"></i>
+                  <span class="tooltip">GitHub</span>
+                </a>
               </div>
-              <div class="work-info">
-                <h4>AI &amp; Tool Experiment</h4>
-                <p>Interactive interface focused on prompt workflows, clean layouts, and fast responses.</p>
-                <div class="tech-used">JavaScript • APIs • CSS3</div>
-                <div class="project-icon">
-                  <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
-                    <i class="bx bx-link-external"></i>
-                    <span class="tooltip">Live Preview</span>
-                  </a>
-                  <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
-                    <i class="bx bxl-github"></i>
-                    <span class="tooltip">GitHub</span>
-                  </a>
-                </div>
-              </div>
-            </article>
+            </div>
+          </article>
 
-            <article class="tab-item project-item">
-              <div class="work-img">
-                <img src="./assets/images/rpg.jpg" alt="Project 3 preview" />
+          <article class="tab-item project-item">
+            <div class="work-img">
+              <img src="rpg.jpg" alt="Interactive Browser Game" />
+            </div>
+            <div class="work-info">
+              <h4>Interactive RPG Web Game</h4>
+              <p>State-driven browser game with turn-based mechanics, dynamic stats, and responsive feedback.</p>
+              <div class="tech-used">HTML5 • CSS3 • JavaScript</div>
+              <div class="project-icon">
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
+                  <i class="bx bx-link-external"></i>
+                  <span class="tooltip">Live Preview</span>
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                  <i class="bx bxl-github"></i>
+                  <span class="tooltip">GitHub</span>
+                </a>
               </div>
-              <div class="work-info">
-                <h4>Interactive Game / App</h4>
-                <p>State-driven interactive project emphasizing game loops, UI feedback, and modular code.</p>
-                <div class="tech-used">HTML5 • CSS3 • JavaScript</div>
-                <div class="project-icon">
-                  <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
-                    <i class="bx bx-link-external"></i>
-                    <span class="tooltip">Live Preview</span>
-                  </a>
-                  <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
-                    <i class="bx bxl-github"></i>
-                    <span class="tooltip">GitHub</span>
-                  </a>
-                </div>
-              </div>
-            </article>
+            </div>
+          </article>
+        </div>
+
+        <div class="tab-grid project-box service">
+          <div class="tab-item project-item service-card">
+            <i class="bx bx-window-alt"></i>
+            <h4>Frontend Web Development</h4>
+            <p>Clean, responsive portfolios, landing pages, and web interfaces built for speed and accessibility.</p>
           </div>
-
-          <div class="tab-grid project-box service">
-            <div class="tab-item project-item service-card">
-              <i class="bx bx-window-alt"></i>
-              <h4>Frontend Web Development</h4>
-              <p>Responsive landing pages, portfolios, and interactive interfaces tailored for desktop and mobile.</p>
-            </div>
-            <div class="tab-item project-item service-card">
-              <i class="bx bx-data"></i>
-              <h4>Data &amp; Workflow Support</h4>
-              <p>Clean data organization, structured reporting, and practical scripting for everyday tasks.</p>
-            </div>
+          <div class="tab-item project-item service-card">
+            <i class="bx bx-shield-quarter"></i>
+            <h4>Web Security Basics</h4>
+            <p>Input validation, safer form handling, and foundational security hygiene for small web projects.</p>
+          </div>
+          <div class="tab-item project-item service-card">
+            <i class="bx bx-data"></i>
+            <h4>Data &amp; Workflow Automation</h4>
+            <p>Structured data cleanup, spreadsheet organization, and practical Python/JS utility scripts.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- CONTACT SECTION -->
-      <section class="section contact" id="contact">
-        <h2 class="title">Contact <span>Me</span></h2>
-        <div class="contact-wrapper">
-          <form action="#" class="contact-form" id="contact-form">
-            <h3>Let's work together!</h3>
-            <div class="field-box">
-              <input type="text" placeholder="Your Name" required />
-              <input type="email" placeholder="Email Address" required />
-              <input type="tel" placeholder="Phone Number" />
-              <input type="text" placeholder="Subject" required />
-              <textarea placeholder="Your Message" rows="5" required></textarea>
-            </div>
-            <div class="contact-btn">
-              <button type="submit" class="btn">
-                <i class="bx bx-send"></i> Send Message
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-    </div>
+    <!-- CONTACT SECTION -->
+    <section class="section contact" id="contact">
+      <h2 class="title">Contact <span>Me</span></h2>
+      <div class="contact-wrapper">
+        <form action="#" class="contact-form" id="contact-form">
+          <h3>Let's work together!</h3>
+          <div class="field-box">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Email Address" required />
+            <input type="tel" placeholder="Phone Number" />
+            <input type="text" placeholder="Subject" required />
+            <textarea placeholder="Write your message here..." rows="5" required></textarea>
+          </div>
+          <div class="contact-btn">
+            <button type="submit" class="btn">
+              <i class="bx bx-send"></i> Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <script src="./js/background.js"></script>
-  <script src="./js/main.js"></script>
+  <script src="background.js"></script>
+  <script>
+    // Navigation switching
+    const navItems = document.querySelectorAll('.nav-list li[data-target]');
+    const sections = document.querySelectorAll('.section');
+
+    function showSection(id) {
+      sections.forEach((sec) => sec.classList.toggle('active', sec.id === id));
+      navItems.forEach((item) => item.classList.toggle('active', item.dataset.target === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', () => showSection(item.dataset.target));
+    });
+
+    document.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => showSection(btn.dataset.jump));
+    });
+
+    // Resume tabs
+    const resumeTabs = document.querySelectorAll('.resume-list');
+    const resumeBoxes = document.querySelectorAll('.resume-box');
+    resumeTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        resumeTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        resumeBoxes.forEach((box) => box.classList.toggle('active', box.classList.contains(target)));
+      });
+    });
+
+    // Project tabs
+    const projectTabs = document.querySelectorAll('.project-list');
+    const projectBoxes = document.querySelectorAll('.project-box');
+    projectTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.ptab;
+        projectTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        projectBoxes.forEach((box) => box.classList.toggle('active', box.classList.contains(target)));
+      });
+    });
+
+    // Contact form feedback
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Message received! You can connect Formspree later to forward submissions to your email.');
+        contactForm.reset();
+      });
+    }
+  </script>
 </body>
 </html>
