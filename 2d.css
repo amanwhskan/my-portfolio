@@ -48,25 +48,27 @@ html {
 }
 
 body {
+  width: 100vw;
+  height: 100vh;
   color: var(--white-color);
   background: var(--bg-color);
   overflow: hidden;
 }
 
 p {
-  font-size: 1.55rem;
-  line-height: 1.62;
+  font-size: 1.5rem;
+  line-height: 1.58;
   color: var(--muted-color);
 }
 
 /* FLOATING BOTTOM DOCK */
 .nav {
   position: fixed;
-  bottom: 1.6rem;
+  bottom: 1.4rem;
   left: 50%;
   transform: translateX(-50%);
   width: min(39rem, 92vw);
-  padding: 0.9rem 1.8rem;
+  padding: 0.8rem 1.8rem;
   background-color: var(--nav-bg-color);
   backdrop-filter: blur(18px);
   border: 0.1rem solid var(--border-subtle);
@@ -101,10 +103,10 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 4.2rem;
-  height: 4.2rem;
+  width: 4rem;
+  height: 4rem;
   border-radius: 50%;
-  font-size: 2.1rem;
+  font-size: 2rem;
   color: var(--muted-color);
   cursor: pointer;
   transition: 0.28s ease;
@@ -115,18 +117,18 @@ p {
   color: var(--main-color);
   background: rgba(0, 238, 255, 0.14);
   box-shadow: 0 0 1.4rem rgba(0, 238, 255, 0.2);
-  transform: translateY(-0.25rem);
+  transform: translateY(-0.2rem);
 }
 
 .tooltip {
   position: absolute;
-  top: -4rem;
+  top: -3.8rem;
   left: 50%;
   transform: translate(-50%, 0.4rem);
-  padding: 0.35rem 0.95rem;
+  padding: 0.3rem 0.9rem;
   background: linear-gradient(90deg, var(--main-color), var(--accent-blue));
   border-radius: 0.6rem;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--bg-color);
   font-weight: 600;
   white-space: nowrap;
@@ -145,8 +147,8 @@ a:hover .tooltip {
 
 /* 3D CUBE PERSPECTIVE & ROTATION */
 .container {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   perspective: 1500px;
   perspective-origin: 50%;
 }
@@ -173,13 +175,14 @@ a:hover .tooltip {
 
 .section {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   background:
     radial-gradient(circle at 78% 28%, rgba(0, 238, 255, 0.11), transparent 42%),
     radial-gradient(circle at 15% 82%, rgba(56, 189, 248, 0.08), transparent 45%),
     var(--bg-color);
-  padding: 1.8rem 8% 9.2rem;
+  padding: 1.4rem 6% 8rem;
   backface-visibility: hidden;
   overflow-y: auto;
 }
@@ -224,25 +227,26 @@ a:hover .tooltip {
 /* HOME & ABOUT LAYOUT */
 .home,
 .about {
-  min-height: calc(100% - 2rem);
+  width: 100%;
+  min-height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4.5rem;
+  gap: 4rem;
 }
 
 .availability-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  font-size: 1.25rem;
+  gap: 0.7rem;
+  font-size: 1.2rem;
   font-weight: 500;
   color: var(--main-color);
   background: rgba(0, 238, 255, 0.12);
   border: 0.1rem solid rgba(0, 238, 255, 0.32);
-  padding: 0.5rem 1.35rem;
+  padding: 0.45rem 1.25rem;
   border-radius: 5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .pulse-dot {
@@ -266,41 +270,41 @@ a:hover .tooltip {
 }
 
 .home-info h1 {
-  font-size: clamp(3.5rem, 4.9vw, 5.2rem);
+  font-size: clamp(3.4rem, 4.8vw, 5rem);
   font-weight: 800;
   line-height: 1.12;
   background: linear-gradient(90deg, var(--main-color), var(--accent-blue));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin: 0.25rem 0 0.35rem;
+  margin: 0.2rem 0 0.3rem;
 }
 
 .home-info h2,
 .home-info h3 {
-  font-size: clamp(1.85rem, 2.3vw, 2.4rem);
+  font-size: clamp(1.8rem, 2.2vw, 2.3rem);
   font-weight: 600;
   color: var(--white-color);
 }
 
 .describe {
-  margin: 0.95rem 0 1.4rem;
-  max-width: 56rem;
+  margin: 0.8rem 0 1.2rem;
+  max-width: 58rem;
 }
 
 .hero-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.6rem;
+  gap: 0.7rem;
+  margin-bottom: 1.4rem;
 }
 
 .hero-tags span {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 500;
   color: #e2e8f0;
   background: rgba(255, 255, 255, 0.05);
   border: 0.1rem solid var(--border-subtle);
-  padding: 0.45rem 1.15rem;
+  padding: 0.4rem 1.1rem;
   border-radius: 0.8rem;
   transition: 0.25s ease;
 }
@@ -325,11 +329,11 @@ a:hover .tooltip {
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  padding: 1rem 2.2rem;
+  padding: 0.95rem 2.1rem;
   background: linear-gradient(90deg, var(--main-color), var(--accent-blue));
   border-radius: 5rem;
   box-shadow: 0 0 2rem var(--main-glow);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   color: var(--bg-color);
   font-weight: 600;
   white-space: nowrap;
@@ -366,11 +370,11 @@ a:hover .tooltip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.9rem;
-  height: 3.9rem;
+  width: 3.8rem;
+  height: 3.8rem;
   border: 0.18rem solid rgba(0, 238, 255, 0.65);
   border-radius: 50%;
-  font-size: 1.8rem;
+  font-size: 1.75rem;
   color: var(--main-color);
   background: rgba(0, 238, 255, 0.05);
   transition: 0.25s ease;
@@ -393,8 +397,8 @@ a:hover .tooltip {
 .img-box {
   position: relative;
   flex-shrink: 0;
-  width: clamp(22rem, 25vw, 29.5rem);
-  height: clamp(22rem, 25vw, 29.5rem);
+  width: clamp(22rem, 24vw, 29rem);
+  height: clamp(22rem, 24vw, 29rem);
   background: linear-gradient(145deg, var(--main-color), #0284c7);
   border-radius: 50%;
   padding: 0.6rem;
@@ -419,10 +423,10 @@ a:hover .tooltip {
 
 /* SECTION HEADINGS & ABOUT */
 .title {
-  font-size: clamp(2.8rem, 4vw, 3.8rem);
+  font-size: clamp(2.6rem, 3.6vw, 3.5rem);
   font-weight: 700;
   text-align: center;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.2rem;
 }
 
 .title span {
@@ -431,21 +435,21 @@ a:hover .tooltip {
 
 .about-info .title {
   text-align: left;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .about-info h3 {
-  font-size: 2.1rem;
+  font-size: 2rem;
   font-weight: 600;
   color: var(--main-color);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.8rem;
 }
 
 .stats-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.2rem;
-  margin: 1.4rem 0 1.8rem;
+  margin: 1.2rem 0 1.6rem;
 }
 
 .stat-card {
@@ -453,7 +457,7 @@ a:hover .tooltip {
   backdrop-filter: blur(10px);
   border: 0.1rem solid var(--border-subtle);
   border-radius: 1.2rem;
-  padding: 1.25rem 1.5rem;
+  padding: 1.15rem 1.4rem;
   transition: 0.25s ease;
 }
 
@@ -463,12 +467,12 @@ a:hover .tooltip {
 }
 
 .stat-card h4 {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   color: var(--main-color);
 }
 
 .stat-card p {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   margin-top: 0.2rem;
 }
 
@@ -476,9 +480,9 @@ a:hover .tooltip {
 .tab-box {
   display: flex;
   width: 100%;
-  height: 5rem;
+  height: 4.8rem;
   gap: 2rem;
-  margin: 1rem 0 2.2rem;
+  margin: 0.6rem 0 1.8rem;
 }
 
 .tab-list {
@@ -489,7 +493,7 @@ a:hover .tooltip {
   background: transparent;
   border-bottom: 0.25rem solid var(--tab-list-color);
   color: var(--muted-color);
-  font-size: clamp(1.65rem, 2.1vw, 2.1rem);
+  font-size: clamp(1.6rem, 2vw, 2rem);
   font-weight: 600;
   cursor: pointer;
   transition: 0.3s ease;
@@ -505,7 +509,7 @@ a:hover .tooltip {
 .tab-grid {
   display: none;
   grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
-  gap: 2rem;
+  gap: 1.8rem;
   opacity: 0;
   transform: scale(0.95);
   transition: 0.35s ease;
@@ -526,7 +530,7 @@ a:hover .tooltip {
   backdrop-filter: blur(12px);
   border: 0.1rem solid var(--border-subtle);
   border-radius: 1.4rem;
-  padding: 2rem;
+  padding: 1.8rem;
   box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, 0.22);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
@@ -538,36 +542,36 @@ a:hover .tooltip {
 
 .tag {
   align-self: flex-start;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 600;
   color: var(--main-color);
   background: rgba(0, 238, 255, 0.12);
-  padding: 0.28rem 0.95rem;
+  padding: 0.25rem 0.9rem;
   border-radius: 5rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.6rem;
 }
 
 .tab-item h4 {
-  font-size: 1.9rem;
+  font-size: 1.8rem;
   font-weight: 600;
   color: var(--white-color);
 }
 
 .tab-item h5 {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 500;
   color: var(--main-color);
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
 }
 
 .tab-item p {
-  margin-top: 0.7rem;
-  font-size: 1.45rem;
+  margin-top: 0.6rem;
+  font-size: 1.4rem;
 }
 
 /* SKILLS & SERVICES */
 .resume-box.skills {
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 }
 
 .skill-card,
@@ -575,12 +579,12 @@ a:hover .tooltip {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2rem 1.4rem;
+  padding: 1.8rem 1.2rem;
 }
 
 .skill-card i,
 .service-card i {
-  font-size: 5rem;
+  font-size: 4.5rem;
   color: var(--main-color);
   transition: transform 0.25s ease;
 }
@@ -591,7 +595,7 @@ a:hover .tooltip {
 }
 
 .skill-card p {
-  margin-top: 0.55rem;
+  margin-top: 0.5rem;
   font-weight: 500;
   color: var(--white-color);
 }
@@ -599,7 +603,7 @@ a:hover .tooltip {
 /* PROJECT CARDS */
 .project-box.work .project-item {
   position: relative;
-  min-height: 24.5rem;
+  min-height: 23rem;
   padding: 0;
   overflow: hidden;
 }
@@ -634,21 +638,21 @@ a:hover .tooltip {
 .project-item .work-info {
   position: relative;
   z-index: 2;
-  padding: 2rem;
+  padding: 1.8rem;
   margin-top: auto;
 }
 
 .work-info p {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
 }
 
 .project-item .work-info .tech-used {
   color: var(--main-color);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 500;
   border-bottom: 0.1rem solid var(--border-subtle);
-  padding-bottom: 0.7rem;
-  margin: 0.7rem 0 1.1rem;
+  padding-bottom: 0.6rem;
+  margin: 0.6rem 0 1rem;
 }
 
 .project-item .project-icon {
@@ -676,36 +680,36 @@ a:hover .tooltip {
 .contact-form {
   display: flex;
   flex-direction: column;
-  width: min(72rem, 100%);
+  width: min(74rem, 100%);
   background: var(--third-bg-color);
   backdrop-filter: blur(14px);
   border: 0.1rem solid var(--border-subtle);
   border-radius: 1.6rem;
-  padding: 2.8rem;
+  padding: 2rem 2.4rem;
   box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.3);
 }
 
 .contact-form h3 {
-  font-size: 2.4rem;
+  font-size: 2.1rem;
   color: var(--main-color);
   text-align: center;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.2rem;
 }
 
 .contact-form .field-box {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.4rem;
+  gap: 1.1rem;
 }
 
 .contact-form .field-box input,
 .contact-form .field-box textarea {
   width: 100%;
-  padding: 1.35rem 1.65rem;
+  padding: 1.05rem 1.4rem;
   background: rgba(17, 24, 39, 0.88);
   border: 0.1rem solid var(--border-subtle);
   border-radius: 0.9rem;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   color: var(--white-color);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -718,19 +722,19 @@ a:hover .tooltip {
 
 .contact-form .field-box textarea {
   grid-column: 1 / -1;
-  height: 14rem;
-  resize: vertical;
+  height: 9.5rem;
+  resize: none;
 }
 
 .contact-form .contact-btn {
-  margin-top: 2rem;
+  margin-top: 1.3rem;
   text-align: center;
 }
 
 /* RESPONSIVE */
 @media screen and (max-width: 992px) {
   .section {
-    padding: 2rem 5% 9.2rem;
+    padding: 1.6rem 5% 8.5rem;
   }
 }
 
@@ -745,7 +749,7 @@ a:hover .tooltip {
     flex-direction: column-reverse;
     justify-content: center;
     text-align: center;
-    gap: 2.2rem;
+    gap: 2rem;
   }
 
   .about {
@@ -778,6 +782,10 @@ a:hover .tooltip {
     bottom: 0;
     width: 100%;
     border-radius: 2rem 2rem 0 0;
-    padding: 0.9rem 1.2rem;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .contact-form {
+    padding: 1.6rem 1.4rem;
   }
 }
