@@ -1,442 +1,792 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aman Khanduri | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="2d.css" />
-</head>
-<body>
-  <canvas id="bg-canvas"></canvas>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-  <!-- Book Flip Controls -->
-  <div class="book-controls" aria-label="Book page controls">
-    <button type="button" class="flip-btn" id="prev-page" aria-label="Previous page">
-      <i class="bx bx-chevron-left"></i> Prev
-    </button>
-    <span class="page-indicator" id="page-indicator">1 / 5</span>
-    <button type="button" class="flip-btn" id="next-page" aria-label="Next page">
-      Next <i class="bx bx-chevron-right"></i>
-    </button>
-  </div>
+:root {
+  --bg-main: #0f172a;
+  --bg-alt: #162033;
+  --bg-card: rgba(30, 41, 59, 0.88);
+  --nav-bg: rgba(15, 23, 42, 0.86);
+  --accent: #00eeff;
+  --accent-2: #38bdf8;
+  --glow: rgba(0, 238, 255, 0.34);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --line: #475569;
+  --border: rgba(255, 255, 255, 0.09);
+  --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
 
-  <!-- Floating Bottom Dock -->
-  <nav class="nav" aria-label="Main navigation">
-    <ul class="nav-list">
-      <li class="active" data-index="0">
-        <i class="bx bx-home-alt"></i>
-        <span class="tooltip">Home</span>
-      </li>
-      <li data-index="1">
-        <i class="bx bx-user"></i>
-        <span class="tooltip">About</span>
-      </li>
-      <li data-index="2">
-        <i class="bx bx-file"></i>
-        <span class="tooltip">Resume</span>
-      </li>
-      <li data-index="3">
-        <i class="bx bx-briefcase-alt-2"></i>
-        <span class="tooltip">Projects</span>
-      </li>
-      <li data-index="4">
-        <i class="bx bx-envelope"></i>
-        <span class="tooltip">Contact</span>
-      </li>
-    </ul>
-  </nav>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+  border: none;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
 
-  <!-- 3D Book Stage -->
-  <div class="container">
-    <div class="book" id="book">
-      <!-- PAGE 1: HOME (Front Cover / Opening Leaf) -->
-      <section class="section page home active" data-page="0">
-        <div class="page-sheet">
-          <div class="page-front">
-            <div class="face-center home-layout">
-              <div class="home-info">
-                <span class="badge"><span class="dot"></span> Open to Opportunities</span>
-                <h3>Hi, I'm</h3>
-                <h1>Aman Khanduri</h1>
-                <h2>Software &amp; Web Developer</h2>
-                <p class="describe">
-                  I build clean, practical web applications and enjoy solving real-world problems with code, modern web tools, and a strong interest in cybersecurity.
-                </p>
+html {
+  font-size: 62.5%;
+}
 
-                <div class="btn-row">
-                  <a href="resume.pdf" download class="btn">
-                    <i class="bx bx-download"></i> Download CV
-                  </a>
-                  <button type="button" class="btn btn-ghost" data-rotate="3">
-                    Projects <i class="bx bx-right-arrow-alt"></i>
-                  </button>
-                  <div class="sci">
-                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                      <i class="bx bxl-github"></i>
-                      <span class="tooltip">GitHub</span>
-                    </a>
-                    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                      <i class="bx bxl-linkedin"></i>
-                      <span class="tooltip">LinkedIn</span>
-                    </a>
-                    <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                      <i class="bx bxl-instagram"></i>
-                      <span class="tooltip">Instagram</span>
-                    </a>
-                    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                      <i class="bx bxl-twitter"></i>
-                      <span class="tooltip">Twitter</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+body {
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-main);
+  color: var(--text);
+  overflow: hidden;
+}
 
-              <div class="img-wrap">
-                <div class="img-box home-photo">
-                  <img src="amn.jpg" alt="Aman Khanduri" />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="page-back" aria-hidden="true"></div>
-        </div>
-      </section>
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
 
-      <!-- PAGE 2: ABOUT -->
-      <section class="section page about" data-page="1">
-        <div class="page-sheet">
-          <div class="page-front">
-            <div class="face-center about-layout">
-              <div class="img-wrap">
-                <div class="img-box">
-                  <img src="amn.jpg" alt="Aman Khanduri" />
-                </div>
-              </div>
+p {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
 
-              <div class="about-info">
-                <h2 class="title">About <span>Me</span></h2>
-                <h3>Developer focused on clean UI &amp; practical security</h3>
-                <p class="describe">
-                  I am an MCA student and developer who likes understanding how systems work under the hood and turning ideas into smooth, reliable web experiences.
-                </p>
-                <p class="describe">
-                  Outside of tech, I enjoy volleyball, cricket, cooking, reading, and travelling.
-                </p>
+/* BOOK NEXT / PREV CONTROLS */
+.book-controls {
+  position: fixed;
+  top: 1.8rem;
+  right: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  border: 0.1rem solid var(--border);
+  border-radius: 5rem;
+  z-index: 100;
+  box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.35);
+}
 
-                <div class="btn-row">
-                  <button type="button" class="btn" data-rotate="2">My Resume</button>
-                  <button type="button" class="btn btn-ghost" data-rotate="4">Contact Me</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="page-back" aria-hidden="true"></div>
-        </div>
-      </section>
+.flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 5rem;
+  background: rgba(0, 238, 255, 0.12);
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+}
 
-      <!-- PAGE 3: RESUME -->
-      <section class="section page resume" data-page="2">
-        <div class="page-sheet">
-          <div class="page-front">
-            <div class="face-center">
-              <h2 class="title">My <span>Resume</span></h2>
+.flip-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg-main);
+  transform: translateY(-0.1rem);
+}
 
-              <div class="tab-box">
-                <button type="button" class="tab-btn resume-tab active" data-rtab="experience">Experience</button>
-                <button type="button" class="tab-btn resume-tab" data-rtab="skills">Skills</button>
-                <button type="button" class="tab-btn resume-tab" data-rtab="education">Education</button>
-              </div>
+.flip-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
 
-              <div class="tab-grid resume-panel experience active">
-                <div class="card">
-                  <span class="mini-tag">Operations</span>
-                  <h4>Data &amp; Operational Workflows</h4>
-                  <h5>Clerix Solutions</h5>
-                  <p>Handled structured data workflows, accuracy checks, and day-to-day operational tasks.</p>
-                </div>
-                <div class="card">
-                  <span class="mini-tag">Retail</span>
-                  <h4>Store Operations Associate</h4>
-                  <h5>Vishal Wholesale</h5>
-                  <p>Supported floor coordination, inventory tracking, and smooth store operations.</p>
-                </div>
-                <div class="card">
-                  <span class="mini-tag">Outreach</span>
-                  <h4>Campus Ambassador</h4>
-                  <h5>Techfest, IIT Bombay (MIET Kumaon)</h5>
-                  <p>Promoted technical events on campus and helped coordinate student participation.</p>
-                </div>
-              </div>
+.page-indicator {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 4.2rem;
+  text-align: center;
+}
 
-              <div class="tab-grid resume-panel skills skills-grid">
-                <div class="card center-card"><i class="bx bxl-html5"></i><p>HTML5</p></div>
-                <div class="card center-card"><i class="bx bxl-css3"></i><p>CSS3</p></div>
-                <div class="card center-card"><i class="bx bxl-javascript"></i><p>JavaScript</p></div>
-                <div class="card center-card"><i class="bx bxl-python"></i><p>Python</p></div>
-                <div class="card center-card"><i class="bx bxl-nodejs"></i><p>Node.js</p></div>
-                <div class="card center-card"><i class="bx bxl-java"></i><p>Java</p></div>
-                <div class="card center-card"><i class="bx bxl-c-plus-plus"></i><p>C / C++</p></div>
-                <div class="card center-card"><i class="bx bxl-php"></i><p>PHP</p></div>
-                <div class="card center-card"><i class="bx bxl-django"></i><p>Django</p></div>
-                <div class="card center-card"><i class="bx bxl-mongodb"></i><p>MongoDB</p></div>
-                <div class="card center-card"><i class="bx bxl-angular"></i><p>Angular</p></div>
-                <div class="card center-card"><i class="bx bxl-git"></i><p>Git &amp; GitHub</p></div>
-              </div>
+/* FLOATING DOCK */
+.nav {
+  position: fixed;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(38rem, 92vw);
+  padding: 0.85rem 1.7rem;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  border: 0.1rem solid var(--border);
+  border-radius: 5rem;
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.45);
+  z-index: 100;
+}
 
-              <div class="tab-grid resume-panel education">
-                <div class="card">
-                  <span class="mini-tag">Postgraduate</span>
-                  <h4>Master of Computer Applications (MCA)</h4>
-                  <h5>Uttarakhand Open University</h5>
-                  <p>Focusing on software engineering, application development, and core computing.</p>
-                </div>
-                <div class="card">
-                  <span class="mini-tag">Vocational</span>
-                  <h4>Assistant Homestay Manager</h4>
-                  <h5>School of Tourism &amp; Hospitality, UOU</h5>
-                  <p>NCVET-recognized program covering hospitality operations and guest service.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="page-back" aria-hidden="true"></div>
-        </div>
-      </section>
+.nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-      <!-- PAGE 4: PROJECTS -->
-      <section class="section page projects" data-page="3">
-        <div class="page-sheet">
-          <div class="page-front">
-            <div class="face-center">
-              <h2 class="title">Projects &amp; <span>Services</span></h2>
+.nav-list li {
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
 
-              <div class="tab-box">
-                <button type="button" class="tab-btn project-tab active" data-ptab="work">Projects</button>
-                <button type="button" class="tab-btn project-tab" data-ptab="service">Services</button>
-              </div>
+.nav-list li:hover,
+.nav-list li.active {
+  color: var(--accent);
+  background: rgba(0, 238, 255, 0.14);
+  transform: translateY(-0.2rem);
+}
 
-              <div class="tab-grid project-panel work active">
-                <article class="project-card">
-                  <div class="project-img">
-                    <img src="project.jpg" alt="Web Application Project" />
-                  </div>
-                  <div class="project-body">
-                    <h4>Web Application Project</h4>
-                    <p>Responsive web app with clean UI structure and interactive features.</p>
-                    <span class="stack">HTML5 • CSS3 • JavaScript</span>
-                    <div class="project-links">
-                      <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
-                        <i class="bx bx-link-external"></i>
-                      </a>
-                      <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <i class="bx bxl-github"></i>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+.tooltip {
+  position: absolute;
+  top: -3.8rem;
+  left: 50%;
+  transform: translate(-50%, 0.4rem);
+  padding: 0.3rem 0.9rem;
+  background: var(--accent);
+  color: var(--bg-main);
+  border-radius: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.2s ease;
+}
 
-                <article class="project-card">
-                  <div class="project-img">
-                    <img src="gemini.jpg" alt="AI Tool Interface" />
-                  </div>
-                  <div class="project-body">
-                    <h4>AI Workflow Interface</h4>
-                    <p>Interactive web tool focused on prompt flows and fast, clean UI feedback.</p>
-                    <span class="stack">JavaScript • APIs • CSS3</span>
-                    <div class="project-links">
-                      <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
-                        <i class="bx bx-link-external"></i>
-                      </a>
-                      <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <i class="bx bxl-github"></i>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+.nav-list li:hover .tooltip,
+a:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
 
-                <article class="project-card">
-                  <div class="project-img">
-                    <img src="rpg.jpg" alt="Interactive Browser Game" />
-                  </div>
-                  <div class="project-body">
-                    <h4>Interactive Browser App</h4>
-                    <p>State-driven interactive project built with modular client-side logic.</p>
-                    <span class="stack">HTML5 • CSS3 • JavaScript</span>
-                    <div class="project-links">
-                      <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Live preview">
-                        <i class="bx bx-link-external"></i>
-                      </a>
-                      <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <i class="bx bxl-github"></i>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </div>
+/* 3D BOOK STAGE & LEFT-SPINE PAGE FLIP */
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 3% 8.5rem;
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
 
-              <div class="tab-grid project-panel service">
-                <div class="card center-card">
-                  <i class="bx bx-code-block"></i>
-                  <h4>Frontend Web Development</h4>
-                  <p>Responsive portfolios, landing pages, and clean interfaces.</p>
-                </div>
-                <div class="card center-card">
-                  <i class="bx bx-shield-quarter"></i>
-                  <h4>Foundational Web Security</h4>
-                  <p>Cleaner input handling and practical security basics for web apps.</p>
-                </div>
-                <div class="card center-card">
-                  <i class="bx bx-data"></i>
-                  <h4>Data &amp; Scripting Help</h4>
-                  <p>Organized data workflows and helpful utility scripts.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="page-back" aria-hidden="true"></div>
-        </div>
-      </section>
+.book {
+  position: relative;
+  width: min(124rem, 94vw);
+  height: min(76rem, 82vh);
+  transform-style: preserve-3d;
+  transform: rotateY(-14deg) rotateX(2deg) scale(0.96);
+  transition: transform 0.8s var(--flip-ease);
+}
 
-      <!-- PAGE 5: CONTACT -->
-      <section class="section page contact" data-page="4">
-        <div class="page-sheet">
-          <div class="page-front">
-            <div class="face-center">
-              <h2 class="title">Contact <span>Me</span></h2>
-              <form class="contact-form" id="contact-form">
-                <h3>Send a Message</h3>
-                <div class="fields">
-                  <input type="text" placeholder="Your Name" required />
-                  <input type="email" placeholder="Your Email" required />
-                  <input type="tel" placeholder="Phone Number" />
-                  <input type="text" placeholder="Subject" required />
-                  <textarea placeholder="Your Message..." rows="4" required></textarea>
-                </div>
-                <div class="submit-wrap">
-                  <button type="submit" class="btn">
-                    <i class="bx bx-send"></i> Send Message
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-          <div class="page-back" aria-hidden="true"></div>
-        </div>
-      </section>
-    </div>
-  </div>
+.book.is-open {
+  transform: rotateY(0deg) rotateX(0deg) scale(1);
+}
 
-  <script src="background.js"></script>
-  <script>
-    const book = document.getElementById('book');
-    const pages = Array.from(document.querySelectorAll('.page'));
-    const navItems = Array.from(document.querySelectorAll('.nav-list li'));
-    const prevBtn = document.getElementById('prev-page');
-    const nextBtn = document.getElementById('next-page');
-    const indicator = document.getElementById('page-indicator');
+/* Left spine binding highlight & depth */
+.book::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2.2rem;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 6, 23, 0.92) 0%,
+    rgba(0, 238, 255, 0.14) 38%,
+    rgba(2, 6, 23, 0.55) 100%
+  );
+  border-radius: 1.6rem 0 0 1.6rem;
+  z-index: 60;
+  pointer-events: none;
+}
 
-    let currentPage = 0;
-    const totalPages = pages.length;
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
 
-    function syncStacking(activeIdx) {
-      pages.forEach((page, idx) => {
-        page.classList.toggle('active', idx === activeIdx);
+.page.active,
+.page.flipped {
+  pointer-events: auto;
+}
 
-        if (idx < activeIdx) {
-          page.classList.add('flipped');
-          page.style.zIndex = idx + 1;
-        } else {
-          page.classList.remove('flipped');
-          page.style.zIndex = totalPages - idx + 5;
-        }
+.page-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.8s var(--flip-ease), box-shadow 0.8s var(--flip-ease);
+  border-radius: 1.8rem;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.45);
+}
 
-        const sheet = page.querySelector('.page-sheet');
-        if (sheet) {
-          sheet.classList.toggle('flipping', idx === activeIdx || idx === activeIdx - 1);
-        }
-      });
+/* Subtle spine crease shadow */
+.page-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6rem;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 6, 23, 0.52) 0%,
+    rgba(2, 6, 23, 0.16) 55%,
+    transparent 100%
+  );
+  border-radius: 1.8rem 0 0 1.8rem;
+  z-index: 25;
+  pointer-events: none;
+  transition: opacity 0.8s var(--flip-ease), width 0.8s var(--flip-ease);
+}
 
-      navItems.forEach((li, i) => li.classList.toggle('active', i === activeIdx));
-      if (indicator) indicator.textContent = `${activeIdx + 1} / ${totalPages}`;
-      if (prevBtn) prevBtn.disabled = activeIdx === 0;
-      if (nextBtn) nextBtn.disabled = activeIdx === totalPages - 1;
+.page-sheet.flipping::before {
+  width: 9rem;
+  opacity: 0.95;
+}
 
-      const activeFront = pages[activeIdx]?.querySelector('.page-front');
-      if (activeFront) activeFront.scrollTop = 0;
-    }
+.page.flipped .page-sheet {
+  transform: rotateY(-180deg);
+  box-shadow: -1.6rem 2rem 4.5rem rgba(0, 0, 0, 0.5);
+}
 
-    function turnToPage(targetIndex) {
-      const clamped = Math.max(0, Math.min(totalPages - 1, targetIndex));
-      if (clamped === currentPage) return;
+.page-front,
+.page-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1.8rem;
+  border: 0.1rem solid var(--border);
+  overflow: hidden;
+}
 
-      book.classList.add('is-open');
-      currentPage = clamped;
-      syncStacking(currentPage);
-    }
+.page-front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.6rem 5%;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(0, 238, 255, 0.1), transparent 42%),
+    var(--bg-main);
+  overflow-y: auto;
+}
 
-    requestAnimationFrame(() => {
-      syncStacking(0);
-      setTimeout(() => book.classList.add('is-open'), 180);
-    });
+.page:nth-child(even) .page-front {
+  background:
+    radial-gradient(circle at 20% 75%, rgba(56, 189, 248, 0.09), transparent 45%),
+    var(--bg-alt);
+}
 
-    navItems.forEach((li, i) => {
-      li.addEventListener('click', () => turnToPage(i));
-    });
+.page-back {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(270deg, rgba(2, 6, 23, 0.65) 0%, rgba(15, 23, 42, 0.95) 18%, var(--bg-alt) 100%);
+}
 
-    document.querySelectorAll('[data-rotate]').forEach((btn) => {
-      btn.addEventListener('click', () => turnToPage(Number(btn.dataset.rotate)));
-    });
+.face-center {
+  width: 100%;
+  max-width: 114rem;
+  margin: auto;
+}
 
-    prevBtn?.addEventListener('click', () => turnToPage(currentPage - 1));
-    nextBtn?.addEventListener('click', () => turnToPage(currentPage + 1));
+.home-layout,
+.about-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4.5rem;
+}
 
-    // Click on non-interactive area of a page to turn forward
-    pages.forEach((page, idx) => {
-      page.addEventListener('click', (e) => {
-        if (e.target.closest('a, button, input, textarea, .tab-box, .card, .project-card, .contact-form')) {
-          return;
-        }
-        if (idx === currentPage && currentPage < totalPages - 1) {
-          turnToPage(currentPage + 1);
-        } else if (page.classList.contains('flipped')) {
-          turnToPage(idx);
-        }
-      });
-    });
+/* HERO & ABOUT */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 1.2rem;
+  border-radius: 5rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: rgba(0, 238, 255, 0.12);
+  border: 0.1rem solid rgba(0, 238, 255, 0.3);
+  margin-bottom: 0.9rem;
+}
 
-    const resumeBtns = document.querySelectorAll('.resume-tab');
-    const resumePanels = document.querySelectorAll('.resume-panel');
-    resumeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.rtab;
-        resumeBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        resumePanels.forEach((p) => p.classList.toggle('active', p.classList.contains(key)));
-      });
-    });
+.dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0.8rem var(--accent);
+}
 
-    const projectBtns = document.querySelectorAll('.project-tab');
-    const projectPanels = document.querySelectorAll('.project-panel');
-    projectBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.ptab;
-        projectBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        projectPanels.forEach((p) => p.classList.toggle('active', p.classList.contains(key)));
-      });
-    });
+.home-info h1 {
+  font-size: clamp(3.4rem, 4.8vw, 5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0.2rem 0 0.35rem;
+}
 
-    const form = document.getElementById('contact-form');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('Thanks for reaching out! Connect Formspree or EmailJS when you want live emails.');
-      form.reset();
-    });
-  </script>
-</body>
-</html>
+.home-info h2,
+.home-info h3 {
+  font-size: clamp(1.8rem, 2.2vw, 2.3rem);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.describe {
+  margin: 0.9rem 0 1.6rem;
+  max-width: 55rem;
+}
+
+.btn-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 2.1rem;
+  border-radius: 5rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: var(--bg-main);
+  font-size: 1.35rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 0 2rem var(--glow);
+  transition: 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-0.2rem);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 0.15rem solid rgba(0, 238, 255, 0.45);
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 238, 255, 0.12);
+}
+
+.sci {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.sci a,
+.project-links a {
+  position: relative;
+  width: 3.7rem;
+  height: 3.7rem;
+  border-radius: 50%;
+  border: 0.16rem solid rgba(0, 238, 255, 0.6);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  transition: 0.25s ease;
+}
+
+.sci a:hover,
+.project-links a:hover {
+  background: var(--accent);
+  color: var(--bg-main);
+  transform: translateY(-0.2rem);
+}
+
+.img-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.img-box {
+  width: clamp(23rem, 25vw, 30rem);
+  height: clamp(23rem, 25vw, 30rem);
+  border-radius: 50%;
+  padding: 0.6rem;
+  background: linear-gradient(145deg, var(--accent), #0284c7);
+  box-shadow: 0 0 3.6rem var(--glow);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.img-box.home-photo {
+  width: clamp(32rem, 36vw, 42rem);
+  height: clamp(32rem, 36vw, 42rem);
+  box-shadow: 0 0 4.8rem var(--glow);
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+  display: block;
+}
+
+.title {
+  font-size: clamp(2.6rem, 3.6vw, 3.5rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.title span {
+  color: var(--accent);
+}
+
+.about-info .title {
+  text-align: left;
+  margin-bottom: 0.4rem;
+}
+
+.about-info h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* TABS & CARDS */
+.tab-box {
+  display: flex;
+  gap: 2rem;
+  height: 4.6rem;
+  margin-bottom: 2rem;
+}
+
+.tab-btn {
+  flex: 1;
+  background: transparent;
+  border-bottom: 0.25rem solid var(--line);
+  color: var(--muted);
+  font-size: 1.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.tab-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(27rem, 1fr));
+  gap: 1.8rem;
+}
+
+.tab-grid.active {
+  display: grid;
+}
+
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 0.1rem solid var(--border);
+  border-radius: 1.4rem;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-0.3rem);
+  border-color: rgba(0, 238, 255, 0.35);
+}
+
+.mini-tag {
+  align-self: flex-start;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(0, 238, 255, 0.12);
+  padding: 0.25rem 0.9rem;
+  border-radius: 5rem;
+  margin-bottom: 0.6rem;
+}
+
+.card h4 {
+  font-size: 1.8rem;
+  color: var(--text);
+}
+
+.card h5 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: 0.2rem;
+}
+
+.card p {
+  margin-top: 0.6rem;
+  font-size: 1.4rem;
+}
+
+.skills-grid {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.center-card {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.center-card i {
+  font-size: 4.4rem;
+  color: var(--accent);
+}
+
+.center-card p {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* PROJECTS */
+.project-card {
+  position: relative;
+  min-height: 23rem;
+  border-radius: 1.4rem;
+  border: 0.1rem solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.95));
+  z-index: 1;
+}
+
+.project-img {
+  position: absolute;
+  inset: 0;
+}
+
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-body {
+  position: relative;
+  z-index: 2;
+  padding: 1.8rem;
+}
+
+.project-body h4 {
+  font-size: 1.8rem;
+  color: var(--text);
+}
+
+.project-body p {
+  font-size: 1.35rem;
+  margin-top: 0.45rem;
+}
+
+.stack {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0.7rem 0 1rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.project-links a {
+  background: var(--text);
+  color: var(--bg-main);
+  border: none;
+}
+
+.project-links a:hover {
+  background: var(--accent);
+}
+
+/* CONTACT */
+.contact-form {
+  max-width: 72rem;
+  margin: 0 auto;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 0.1rem solid var(--border);
+  border-radius: 1.6rem;
+  padding: 2.2rem;
+}
+
+.contact-form h3 {
+  font-size: 2.1rem;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.fields input,
+.fields textarea {
+  width: 100%;
+  padding: 1.1rem 1.4rem;
+  border-radius: 0.8rem;
+  background: var(--bg-main);
+  border: 0.1rem solid var(--border);
+  color: var(--text);
+  font-size: 1.4rem;
+}
+
+.fields input:focus,
+.fields textarea:focus {
+  border-color: var(--accent);
+}
+
+.fields textarea {
+  grid-column: 1 / -1;
+  resize: none;
+}
+
+.submit-wrap {
+  margin-top: 1.4rem;
+  text-align: center;
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .container {
+    perspective: none;
+  }
+
+  .book,
+  .book.is-open,
+  .page,
+  .page-sheet,
+  .page.flipped .page-sheet,
+  .page-sheet::before {
+    transform: none !important;
+    transition: opacity 0.2s ease !important;
+    animation: none !important;
+  }
+
+  .page:not(.active) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .page.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 55%;
+  }
+
+  .book-controls {
+    top: 1rem;
+    right: 1.2rem;
+  }
+
+  .page-front {
+    align-items: flex-start;
+  }
+
+  .home-layout,
+  .about-layout {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .about-layout {
+    flex-direction: column;
+  }
+
+  .about-info .title {
+    text-align: center;
+  }
+
+  .describe {
+    margin-inline: auto;
+  }
+
+  .btn-row,
+  .sci {
+    justify-content: center;
+  }
+
+  .img-box.home-photo {
+    width: clamp(23rem, 58vw, 29rem);
+    height: clamp(23rem, 58vw, 29rem);
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .nav {
+    bottom: 0;
+    width: 100%;
+    border-radius: 2rem 2rem 0 0;
+  }
+}
