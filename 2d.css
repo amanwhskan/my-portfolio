@@ -176,7 +176,7 @@ a:hover .tooltip {
   background:
     radial-gradient(circle at 80% 25%, rgba(0, 238, 255, 0.1), transparent 42%),
     var(--bg-color);
-  padding: 2rem 10% 8.5rem;
+  padding: 1.6rem 8% 9.5rem;
   backface-visibility: hidden;
   overflow-y: auto;
 }
@@ -220,7 +220,7 @@ a:hover .tooltip {
 /* HOME & ABOUT LAYOUT */
 .home,
 .about {
-  min-height: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -309,18 +309,20 @@ a:hover .tooltip {
   gap: 1.2rem;
 }
 
+.home-info .btn,
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
-  padding: 1.05rem 2.4rem;
+  padding: 0.95rem 2rem;
   background: var(--main-color);
   border-radius: 5rem;
   box-shadow: 0 0 1.8rem var(--main-glow);
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   color: var(--bg-color);
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: 0.25s ease;
 }
@@ -345,7 +347,7 @@ a:hover .tooltip {
 .sci {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.8rem;
 }
 
 .sci a,
@@ -354,11 +356,11 @@ a:hover .tooltip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 4rem;
-  height: 4rem;
+  width: 3.8rem;
+  height: 3.8rem;
   border: 0.2rem solid var(--main-color);
   border-radius: 50%;
-  font-size: 1.85rem;
+  font-size: 1.75rem;
   color: var(--main-color);
   transition: 0.25s ease;
 }
@@ -715,7 +717,10 @@ a:hover .tooltip {
     font-size: 55%;
   }
 
-  .home {
+  .home,
+  .about {
+    height: auto;
+    min-height: 100%;
     flex-direction: column-reverse;
     justify-content: center;
     text-align: center;
@@ -724,9 +729,6 @@ a:hover .tooltip {
 
   .about {
     flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 2rem;
   }
 
   .about-info .title {
@@ -757,32 +759,4 @@ a:hover .tooltip {
     border-radius: 2rem 2rem 0 0;
     padding: 0.9rem 1.2rem;
   }
-}
-.home-info .btn-sci {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-}
-
-.home-info .btn {
-  padding: 0.95rem 2rem;
-  font-size: 1.4rem;
-  white-space: nowrap;
-}
-
-.sci {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.sci a {
-  width: 3.8rem;
-  height: 3.8rem;
-  font-size: 1.75rem;
-}
-
-.section {
-  padding: 1.6rem 8% 9.5rem;
 }
