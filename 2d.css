@@ -222,6 +222,7 @@ a:hover .tooltip {
 .home-layout,
 .about-layout {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 4.5rem;
