@@ -215,7 +215,7 @@ a:hover .tooltip {
 
 .face-center {
   width: 100%;
-  max-width: 116rem;
+  max-width: 114rem;
   margin: auto;
 }
 
@@ -252,7 +252,7 @@ a:hover .tooltip {
 }
 
 .home-info h1 {
-  font-size: clamp(3.5rem, 4.9vw, 5.2rem);
+  font-size: clamp(3.4rem, 4.8vw, 5rem);
   font-weight: 800;
   line-height: 1.12;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
@@ -269,25 +269,8 @@ a:hover .tooltip {
 }
 
 .describe {
-  margin: 0.85rem 0 1.2rem;
-  max-width: 56rem;
-}
-
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-bottom: 1.4rem;
-}
-
-.hero-tags span {
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.05);
-  border: 0.1rem solid var(--border);
-  padding: 0.4rem 1.1rem;
-  border-radius: 0.8rem;
+  margin: 0.9rem 0 1.6rem;
+  max-width: 55rem;
 }
 
 .btn-row {
@@ -357,32 +340,6 @@ a:hover .tooltip {
   transform: translateY(-0.2rem);
 }
 
-.hero-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.highlight-item {
-  background: var(--bg-card);
-  border: 0.1rem solid var(--border);
-  border-radius: 1rem;
-  padding: 0.7rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.highlight-item strong {
-  font-size: 1.35rem;
-  color: var(--accent);
-}
-
-.highlight-item span {
-  font-size: 1.15rem;
-  color: var(--muted);
-}
-
 .img-wrap {
   display: flex;
   justify-content: center;
@@ -400,9 +357,9 @@ a:hover .tooltip {
 }
 
 .img-box.home-photo {
-  width: clamp(28rem, 32vw, 37rem);
-  height: clamp(28rem, 32vw, 37rem);
-  box-shadow: 0 0 4.5rem var(--glow);
+  width: clamp(32rem, 36vw, 42rem);
+  height: clamp(32rem, 36vw, 42rem);
+  box-shadow: 0 0 4.8rem var(--glow);
 }
 
 .img-box img {
@@ -684,16 +641,14 @@ a:hover .tooltip {
     margin-inline: auto;
   }
 
-  .hero-tags,
   .btn-row,
-  .sci,
-  .hero-highlights {
+  .sci {
     justify-content: center;
   }
 
   .img-box.home-photo {
-    width: clamp(22rem, 56vw, 28rem);
-    height: clamp(22rem, 56vw, 28rem);
+    width: clamp(23rem, 58vw, 29rem);
+    height: clamp(23rem, 58vw, 29rem);
   }
 
   .fields {
