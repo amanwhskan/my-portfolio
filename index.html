@@ -11,10 +11,10 @@
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="2d.css" />
 </head>
-<body>
+<body class="cover-closed">
   <canvas id="bg-canvas"></canvas>
 
-  <!-- Book Flip & Cover Controls -->
+  <!-- Book Flip & Cover Controls (Shown only after cover opens) -->
   <div class="book-controls" aria-label="Book page controls">
     <button type="button" class="flip-btn cover-toggle-btn" id="close-cover-btn" aria-label="Return to book cover">
       <i class="bx bx-book"></i> Cover
@@ -28,7 +28,7 @@
     </button>
   </div>
 
-  <!-- Floating Bottom Dock -->
+  <!-- Floating Bottom Dock (Shown only after cover opens) -->
   <nav class="nav" aria-label="Main navigation">
     <ul class="nav-list">
       <li class="active" data-index="0">
@@ -70,11 +70,12 @@
             <div class="cover-orange-star" aria-hidden="true"></div>
 
             <!-- Oversized display typography behind & overlapping portrait -->
-            <h1 class="cover-display-title" aria-label="Software and Web Developer">
+            <h1 class="cover-display-title" aria-label="Web and Software Developer">
               <span class="line-top">WEB &amp; SOFTWARE</span>
               <span class="line-bottom">DEVELOPER</span>
             </h1>
 
+            <!-- Centered borderless portrait overlapping headline & orange graphic -->
             <div class="cover-portrait-wrap">
               <img src="amn.jpg" alt="Aman Khanduri" class="cover-portrait-img" />
             </div>
@@ -520,10 +521,7 @@
     }
 
     function navigateToPage(targetIndex) {
-      if (!isCoverOpen) {
-        openBookToPage(targetIndex);
-        return;
-      }
+      if (!isCoverOpen) return;
 
       const clamped = Math.max(0, Math.min(totalPages - 1, Number(targetIndex)));
       if (Number.isNaN(clamped) || clamped === currentPage) return;
@@ -566,11 +564,17 @@
     });
 
     navItems.forEach((li, i) => {
-      li.addEventListener('click', () => openBookToPage(i));
+      li.addEventListener('click', () => {
+        if (!isCoverOpen) return;
+        navigateToPage(i);
+      });
     });
 
     document.querySelectorAll('[data-rotate]').forEach((btn) => {
-      btn.addEventListener('click', () => openBookToPage(Number(btn.dataset.rotate)));
+      btn.addEventListener('click', () => {
+        if (!isCoverOpen) return;
+        navigateToPage(Number(btn.dataset.rotate));
+      });
     });
 
     prevBtn?.addEventListener('click', () => navigateToPage(currentPage - 1));
