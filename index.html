@@ -70,25 +70,25 @@
             <button type="button" class="btn btn-outline" data-rotate="3">
               View Projects <i class="bx bx-right-arrow-alt"></i>
             </button>
-          </div>
 
-          <div class="sci">
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <i class="bx bxl-github"></i>
-              <span class="tooltip">GitHub</span>
-            </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <i class="bx bxl-linkedin"></i>
-              <span class="tooltip">LinkedIn</span>
-            </a>
-            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <i class="bx bxl-instagram"></i>
-              <span class="tooltip">Instagram</span>
-            </a>
-            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-              <i class="bx bxl-twitter"></i>
-              <span class="tooltip">Twitter</span>
-            </a>
+            <div class="sci">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="bx bxl-github"></i>
+                <span class="tooltip">GitHub</span>
+              </a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="bx bxl-linkedin"></i>
+                <span class="tooltip">LinkedIn</span>
+              </a>
+              <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="bx bxl-instagram"></i>
+                <span class="tooltip">Instagram</span>
+              </a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                <i class="bx bxl-twitter"></i>
+                <span class="tooltip">Twitter</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -150,7 +150,6 @@
         </div>
 
         <div class="tab-wrapper">
-          <!-- Experience -->
           <div class="tab-grid resume-box experience active">
             <div class="tab-item resume-item">
               <span class="tag">Operations</span>
@@ -172,7 +171,6 @@
             </div>
           </div>
 
-          <!-- Skills -->
           <div class="tab-grid resume-box skills">
             <div class="tab-item resume-item skill-card">
               <i class="bx bxl-html5"></i>
@@ -224,7 +222,6 @@
             </div>
           </div>
 
-          <!-- Education -->
           <div class="tab-grid resume-box education">
             <div class="tab-item resume-item">
               <span class="tag">Postgraduate</span>
@@ -371,14 +368,12 @@
       document.querySelector('.nav-list li.active')?.classList.remove('active');
       navs[idx].classList.add('active');
 
-      // Rotate the 3D cube 90deg per face
       cube.style.transform = `rotateY(${idx * -90}deg)`;
 
       document.querySelector('.section.active')?.classList.remove('active');
       sections[idx].classList.add('active');
       sections[idx].scrollTop = 0;
 
-      // Toggle contact face visibility on the front face
       const contactSection = document.querySelector('.section.contact');
       if (idx === 4) {
         contactSection.classList.add('action-contact');
@@ -393,12 +388,10 @@
       nav.addEventListener('click', () => rotateCube(idx));
     });
 
-    // Quick-jump buttons inside Home & About
     document.querySelectorAll('[data-rotate]').forEach((btn) => {
       btn.addEventListener('click', () => rotateCube(Number(btn.dataset.rotate)));
     });
 
-    // Resume tabs
     const resumeTabs = document.querySelectorAll('.resume-list');
     const resumeBoxes = document.querySelectorAll('.resume-box');
     resumeTabs.forEach((tab) => {
@@ -410,7 +403,6 @@
       });
     });
 
-    // Project tabs
     const projectTabs = document.querySelectorAll('.project-list');
     const projectBoxes = document.querySelectorAll('.project-box');
     projectTabs.forEach((tab) => {
@@ -422,7 +414,6 @@
       });
     });
 
-    // Contact form feedback
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
       contactForm.addEventListener('submit', (e) => {
