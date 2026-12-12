@@ -156,7 +156,7 @@
               </div>
 
               <div class="img-wrap">
-                <figure class="img-box home-photo interactive-photo-card" tabindex="0" aria-label="Inspect portrait in 3D">
+                <figure class="img-box home-photo interactive-photo-card" data-side="right" tabindex="0" aria-label="Inspect portrait in 3D">
                   <div class="photo-media-frame">
                     <img src="aman.jpg" alt="Aman Khanduri" />
                   </div>
@@ -179,7 +179,7 @@
           <div class="page-front">
             <div class="face-center about-layout">
               <div class="img-wrap">
-                <figure class="img-box about-photo interactive-photo-card" tabindex="0" aria-label="Inspect about photo in 3D">
+                <figure class="img-box about-photo interactive-photo-card" data-side="left" tabindex="0" aria-label="Inspect about photo in 3D">
                   <div class="photo-media-frame">
                     <img src="amn.jpg" alt="Aman Khanduri" />
                   </div>
@@ -385,20 +385,21 @@
           <div class="page-front">
             <div class="face-center">
               <h2 class="title">Contact <span>Me</span></h2>
-              <form class="contact-form" id="contact-form">
+              <form class="contact-form" id="contact-form" action="/api/contact" method="POST">
                 <h3>Send a Message</h3>
                 <div class="fields">
-                  <input type="text" placeholder="Your Name" required />
-                  <input type="email" placeholder="Your Email" required />
-                  <input type="tel" placeholder="Phone Number" />
-                  <input type="text" placeholder="Subject" required />
-                  <textarea placeholder="Your Message..." rows="4" required></textarea>
+                  <input type="text" name="name" placeholder="Your Name" required />
+                  <input type="email" name="email" placeholder="Your Email" required />
+                  <input type="tel" name="phone" placeholder="Phone Number" />
+                  <input type="text" name="subject" placeholder="Subject" required />
+                  <textarea name="message" placeholder="Your Message..." rows="4" required></textarea>
                 </div>
                 <div class="submit-wrap">
                   <button type="submit" class="btn">
                     <i class="bx bx-send"></i> Send Message
                   </button>
                 </div>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
               </form>
             </div>
           </div>
@@ -411,271 +412,6 @@
   </div>
 
   <script src="background.js"></script>
-  <script>
-    const book = document.getElementById('book');
-    const bookCover = document.getElementById('book-cover');
-    const openBookBtn = document.getElementById('open-book-btn');
-    const openCircleBtn = document.getElementById('open-circle-btn');
-    const closeCoverBtn = document.getElementById('close-cover-btn');
-
-    const pages = Array.from(document.querySelectorAll('.page'));
-    const sheets = pages.map((page) => page.querySelector('.page-sheet'));
-    const navItems = Array.from(document.querySelectorAll('.nav-list li'));
-    const prevBtn = document.getElementById('prev-page');
-    const nextBtn = document.getElementById('next-page');
-    const indicator = document.getElementById('page-indicator');
-
-    const totalPages = pages.length;
-    const STEP_MS = 850;
-    const INTERMEDIATE_STEP_MS = 340;
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    let isCoverOpen = false;
-    let currentPage = 0;
-    let queueTimer = null;
-    let stepQueue = [];
-
-    function updateChrome(activeIdx) {
-      document.body.classList.toggle('cover-closed', !isCoverOpen);
-      navItems.forEach((li, i) => li.classList.toggle('active', i === activeIdx));
-      if (indicator) indicator.textContent = `${activeIdx + 1} / ${totalPages}`;
-      if (prevBtn) prevBtn.disabled = !isCoverOpen || activeIdx === 0;
-      if (nextBtn) nextBtn.disabled = !isCoverOpen || activeIdx === totalPages - 1;
-    }
-
-    function applyStackState(activeIdx, turningIdx = -1, direction = 0) {
-      pages.forEach((page, idx) => {
-        const sheet = sheets[idx];
-        const isFlipped = idx < activeIdx;
-
-        page.classList.toggle('active', idx === activeIdx);
-        page.classList.toggle('flipped', isFlipped);
-
-        if (idx === turningIdx) {
-          page.style.zIndex = totalPages + 20;
-          sheet?.classList.add('is-turning');
-          sheet?.classList.toggle('turning-forward', direction > 0);
-          sheet?.classList.toggle('turning-backward', direction < 0);
-        } else if (isFlipped) {
-          page.style.zIndex = idx + 1;
-          sheet?.classList.remove('is-turning', 'turning-forward', 'turning-backward');
-        } else {
-          page.style.zIndex = totalPages - idx + 5;
-          sheet?.classList.remove('is-turning', 'turning-forward', 'turning-backward');
-        }
-      });
-
-      if (bookCover) {
-        bookCover.style.zIndex = isCoverOpen ? 2 : totalPages + 35;
-        bookCover.classList.toggle('is-open', isCoverOpen);
-      }
-
-      const activeFront = pages[activeIdx]?.querySelector('.page-front');
-      if (activeFront) activeFront.scrollTop = 0;
-      updateChrome(activeIdx);
-    }
-
-    function clearQueue() {
-      if (queueTimer) {
-        clearTimeout(queueTimer);
-        queueTimer = null;
-      }
-      stepQueue = [];
-    }
-
-    function runNextQueuedStep() {
-      if (!stepQueue.length) {
-        queueTimer = null;
-        sheets.forEach((s) => s?.classList.remove('is-turning', 'turning-forward', 'turning-backward'));
-        applyStackState(currentPage, -1, 0);
-        return;
-      }
-
-      const nextIdx = stepQueue.shift();
-      const direction = nextIdx > currentPage ? 1 : -1;
-      const turningPageIdx = direction > 0 ? currentPage : currentPage - 1;
-
-      currentPage = nextIdx;
-      applyStackState(currentPage, turningPageIdx, direction);
-
-      const hasMoreSteps = stepQueue.length > 0;
-      const delay = hasMoreSteps ? INTERMEDIATE_STEP_MS : STEP_MS;
-
-      queueTimer = setTimeout(() => {
-        runNextQueuedStep();
-      }, delay);
-    }
-
-    function openBookToPage(targetIndex = 0) {
-      const clamped = Math.max(0, Math.min(totalPages - 1, Number(targetIndex)));
-      clearQueue();
-
-      if (!isCoverOpen) {
-        isCoverOpen = true;
-        currentPage = 0;
-        book?.classList.add('is-open');
-        applyStackState(0, -1, 1);
-
-        if (clamped > 0 && !reducedMotionQuery.matches) {
-          const steps = [];
-          for (let p = 1; p <= clamped; p++) steps.push(p);
-          stepQueue = steps;
-          queueTimer = setTimeout(() => runNextQueuedStep(), 420);
-        } else {
-          currentPage = clamped;
-          applyStackState(currentPage, -1, 0);
-        }
-        return;
-      }
-
-      navigateToPage(clamped);
-    }
-
-    function closeCover() {
-      clearQueue();
-      isCoverOpen = false;
-      currentPage = 0;
-      book?.classList.remove('is-open');
-      applyStackState(0, -1, -1);
-    }
-
-    function navigateToPage(targetIndex) {
-      if (!isCoverOpen) return;
-
-      const clamped = Math.max(0, Math.min(totalPages - 1, Number(targetIndex)));
-      if (Number.isNaN(clamped) || clamped === currentPage) return;
-
-      clearQueue();
-
-      if (reducedMotionQuery.matches) {
-        currentPage = clamped;
-        applyStackState(currentPage, -1, 0);
-        return;
-      }
-
-      const steps = [];
-      if (clamped > currentPage) {
-        for (let p = currentPage + 1; p <= clamped; p++) steps.push(p);
-      } else {
-        for (let p = currentPage - 1; p >= clamped; p--) steps.push(p);
-      }
-
-      stepQueue = steps;
-      runNextQueuedStep();
-    }
-
-    requestAnimationFrame(() => {
-      applyStackState(0, -1, 0);
-    });
-
-    openBookBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openBookToPage(0);
-    });
-
-    openCircleBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openBookToPage(0);
-    });
-
-    closeCoverBtn?.addEventListener('click', () => {
-      closeCover();
-    });
-
-    navItems.forEach((li, i) => {
-      li.addEventListener('click', () => {
-        if (!isCoverOpen) return;
-        navigateToPage(i);
-      });
-    });
-
-    document.querySelectorAll('[data-rotate]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!isCoverOpen) return;
-        navigateToPage(Number(btn.dataset.rotate));
-      });
-    });
-
-    prevBtn?.addEventListener('click', () => navigateToPage(currentPage - 1));
-    nextBtn?.addEventListener('click', () => navigateToPage(currentPage + 1));
-
-    pages.forEach((page, idx) => {
-      page.addEventListener('click', (e) => {
-        if (!isCoverOpen) return;
-        if (e.target.closest('a, button, input, textarea, .tab-box, .card, .project-card, .contact-form, .interactive-photo-card')) {
-          return;
-        }
-        if (idx === currentPage && currentPage < totalPages - 1) {
-          navigateToPage(currentPage + 1);
-        } else if (page.classList.contains('flipped')) {
-          navigateToPage(idx);
-        }
-      });
-    });
-
-    /* Subtle mouse-tilt & touch/keyboard pop-out on photo cards */
-    document.querySelectorAll('.interactive-photo-card').forEach((card) => {
-      const resetTilt = () => {
-        card.style.removeProperty('--tilt-x');
-        card.style.removeProperty('--tilt-y');
-      };
-
-      card.addEventListener('pointermove', (e) => {
-        if (reducedMotionQuery.matches || e.pointerType === 'touch') return;
-        const rect = card.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        const tiltY = (nx * 14).toFixed(2);
-        const tiltX = (-ny * 12).toFixed(2);
-        card.style.setProperty('--tilt-x', `${tiltX}deg`);
-        card.style.setProperty('--tilt-y', `${tiltY}deg`);
-      });
-
-      card.addEventListener('pointerleave', resetTilt);
-
-      card.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (window.matchMedia('(hover: none)').matches) {
-          card.classList.toggle('is-popped');
-        }
-      });
-
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          card.classList.toggle('is-popped');
-        }
-      });
-    });
-
-    const resumeBtns = document.querySelectorAll('.resume-tab');
-    const resumePanels = document.querySelectorAll('.resume-panel');
-    resumeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.rtab;
-        resumeBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        resumePanels.forEach((p) => p.classList.toggle('active', p.classList.contains(key)));
-      });
-    });
-
-    const projectBtns = document.querySelectorAll('.project-tab');
-    const projectPanels = document.querySelectorAll('.project-panel');
-    projectBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.ptab;
-        projectBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        projectPanels.forEach((p) => p.classList.toggle('active', p.classList.contains(key)));
-      });
-    });
-
-    const form = document.getElementById('contact-form');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('Thanks for reaching out! Connect Formspree or EmailJS when you want live emails.');
-      form.reset();
-    });
-  </script>
+  <script src="portfolio.js"></script>
 </body>
 </html>
