@@ -21,6 +21,16 @@
   --cover-orange: #ff5a1f;
   --cover-orange-glow: rgba(255, 90, 31, 0.28);
 
+  /* Obsidian Glass + Warm Coral & Gold Accents for Sent View */
+  --obsidian-deep: #070b14;
+  --obsidian-mid: #10182b;
+  --cream-letter: #fbf6ec;
+  --cream-letter-edge: #e9dec8;
+  --coral-accent: #ff5a1f;
+  --coral-soft: #ff8a5b;
+  --gold-accent: #fbbf24;
+  --gold-glow: rgba(251, 191, 36, 0.35);
+
   --cover-duration: 0.92s;
   --flip-duration: 0.82s;
   --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -100,7 +110,6 @@ p {
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-/* Hide dock & cover control until book cover is opened */
 body.cover-closed .book-controls {
   opacity: 0;
   visibility: hidden;
@@ -1226,7 +1235,7 @@ body:not(.cover-closed) .container {
 }
 
 /* ==========================================================================
-   LAST PAGE: THANK YOU -> LET'S CONNECT -> CONTACT FORM & ENVELOPE STATE
+   LAST PAGE: THANK YOU -> LET'S CONNECT -> CONTACT FORM
    ========================================================================== */
 .connect-flow-stage {
   position: relative;
@@ -1234,6 +1243,7 @@ body:not(.cover-closed) .container {
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 1400px;
 }
 
 @keyframes connectViewIn {
@@ -1247,9 +1257,29 @@ body:not(.cover-closed) .container {
   }
 }
 
+@keyframes formCollapseToEnvelope {
+  0% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) scale(1);
+  }
+  65% {
+    opacity: 0.55;
+    transform: perspective(1200px) rotateX(18deg) translateY(1.4rem) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(28deg) translateY(2.6rem) scale(0.82);
+  }
+}
+
 .connect-panel {
   width: 100%;
   animation: connectViewIn 0.42s var(--photo-pop-ease) both;
+}
+
+.connect-form-view.is-collapsing {
+  animation: formCollapseToEnvelope 0.52s var(--flip-ease) forwards;
+  pointer-events: none;
 }
 
 .connect-intro {
@@ -1404,120 +1434,241 @@ body:not(.cover-closed) .container {
   color: #fb7185;
 }
 
-/* ENVELOPE FOLDING & SENDING ANIMATION */
+/* ==========================================================================
+   UPGRADED "THANK YOU FOR CONNECTING" STATE (OBSIDIAN + CORAL/GOLD + 3D)
+   ========================================================================== */
 .connect-sent-view {
-  max-width: 62rem;
+  max-width: 68rem;
   margin: 0 auto;
-  text-align: center;
-  padding: 2.8rem 2.4rem;
-  border-radius: 1.8rem;
-  background: var(--bg-card);
-  backdrop-filter: blur(14px);
-  border: 0.1rem solid rgba(0, 238, 255, 0.22);
-  box-shadow: 0 2rem 4.8rem rgba(2, 6, 23, 0.5);
+  perspective: 1300px;
 }
 
+.sent-glass-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 2.8rem 2.6rem 2.6rem;
+  border-radius: 2.2rem;
+  background:
+    radial-gradient(circle at 50% 6%, rgba(255, 90, 31, 0.22), transparent 54%),
+    radial-gradient(circle at 86% 88%, rgba(251, 191, 36, 0.14), transparent 48%),
+    linear-gradient(155deg, rgba(16, 24, 43, 0.96) 0%, rgba(7, 11, 20, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  border: 0.14rem solid rgba(255, 138, 91, 0.34);
+  box-shadow:
+    inset 0 0.1rem 0 rgba(255, 255, 255, 0.18),
+    0 2.6rem 6.4rem rgba(2, 6, 23, 0.78),
+    0 0 4.5rem rgba(255, 90, 31, 0.16);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.28s var(--photo-pop-ease), border-color 0.35s ease, box-shadow 0.35s ease;
+  animation: sentCardRise 0.65s var(--photo-pop-ease) both;
+}
+
+.sent-glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2.2rem;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0);
+  background-size: 2.2rem 2.2rem;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.sent-glass-card:hover {
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow:
+    inset 0 0.1rem 0 rgba(255, 255, 255, 0.26),
+    0 3.2rem 7rem rgba(2, 6, 23, 0.86),
+    0 0 5.4rem rgba(255, 90, 31, 0.24);
+}
+
+@keyframes sentCardRise {
+  0% {
+    opacity: 0;
+    transform: translateY(2.2rem) rotateX(10deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+.sent-shimmer-sweep {
+  position: absolute;
+  top: -30%;
+  left: -75%;
+  width: 52%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 35%,
+    rgba(251, 191, 36, 0.16) 50%,
+    rgba(255, 138, 91, 0.08) 62%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: continuousGlassShimmer 4.8s ease-in-out infinite;
+}
+
+@keyframes continuousGlassShimmer {
+  0% {
+    left: -75%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  65%, 100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+/* 3D Envelope + Stamp Seal + Pulse Rings + Floating Sparks */
 .envelope-stage {
   position: relative;
-  width: 14.8rem;
-  height: 11.4rem;
-  margin: 0 auto 2rem;
-  perspective: 900px;
+  width: 17.5rem;
+  height: 12.2rem;
+  margin: 0 auto 1.4rem;
+  perspective: 950px;
+  z-index: 4;
+}
+
+.pulse-ring {
+  position: absolute;
+  left: 50%;
+  top: 5.5rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  border: 0.18rem solid var(--coral-soft);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pulse-ring.ring-one {
+  animation: sealPulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.58s infinite;
+}
+
+.pulse-ring.ring-two {
+  border-color: var(--gold-accent);
+  animation: sealPulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.05s infinite;
+}
+
+@keyframes sealPulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.45);
+    opacity: 0;
+  }
+}
+
+.spark {
+  position: absolute;
+  left: 50%;
+  top: 5.5rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--gold-accent);
+  box-shadow: 0 0 0.9rem var(--gold-glow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  --tx: 0px;
+  --ty: -36px;
+}
+
+.spark-1 { --tx: -44px; --ty: -36px; background: var(--gold-accent); animation: sparkFloat 2.4s ease-out 0.62s infinite; }
+.spark-2 { --tx: 46px;  --ty: -34px; background: var(--coral-soft); animation: sparkFloat 2.4s ease-out 0.72s infinite; }
+.spark-3 { --tx: -56px; --ty: 6px;   background: var(--coral-accent); animation: sparkFloat 2.4s ease-out 0.8s infinite; }
+.spark-4 { --tx: 56px;  --ty: 8px;   background: var(--gold-accent); animation: sparkFloat 2.4s ease-out 0.88s infinite; }
+.spark-5 { --tx: -26px; --ty: -48px; background: #fff3d1; animation: sparkFloat 2.4s ease-out 0.96s infinite; }
+.spark-6 { --tx: 28px;  --ty: -46px; background: var(--coral-soft); animation: sparkFloat 2.4s ease-out 1.04s infinite; }
+
+@keyframes sparkFloat {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx) * 0.45), calc(-50% + var(--ty) * 0.45)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.35);
+  }
 }
 
 .envelope-shadow {
   position: absolute;
-  bottom: -1rem;
+  bottom: -0.9rem;
   left: 50%;
   transform: translateX(-50%);
-  width: 10.6rem;
-  height: 1.4rem;
+  width: 11.4rem;
+  height: 1.5rem;
   border-radius: 50%;
-  background: rgba(0, 238, 255, 0.22);
-  filter: blur(0.6rem);
-  animation: envelopeShadowPulse 1.6s ease-in-out infinite;
+  background: rgba(255, 90, 31, 0.28);
+  filter: blur(0.65rem);
+  animation: coralShadowPulse 2.4s ease-in-out infinite;
 }
 
-@keyframes envelopeShadowPulse {
+@keyframes coralShadowPulse {
   0%, 100% {
     transform: translateX(-50%) scale(1);
-    opacity: 0.7;
+    opacity: 0.75;
   }
   50% {
-    transform: translateX(-50%) scale(0.82);
-    opacity: 0.35;
+    transform: translateX(-50%) scale(0.84);
+    opacity: 0.42;
   }
 }
 
 .envelope-body {
   position: relative;
-  width: 100%;
-  height: 9.2rem;
-  margin-top: 1.4rem;
+  width: 15.2rem;
+  height: 9.4rem;
+  margin: 1.5rem auto 0;
   border-radius: 0.8rem 0.8rem 1.2rem 1.2rem;
-  background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
-  border: 0.14rem solid rgba(0, 238, 255, 0.55);
-  box-shadow: 0 1.2rem 2.8rem rgba(2, 6, 23, 0.65);
+  background: linear-gradient(155deg, #1b2845 0%, #0b1120 100%);
+  border: 0.14rem solid rgba(255, 138, 91, 0.55);
+  box-shadow:
+    inset 0 0.1rem 0 rgba(255, 255, 255, 0.16),
+    0 1.4rem 2.8rem rgba(2, 6, 23, 0.72);
   transform-style: preserve-3d;
-  animation: envelopeLiftSend 1.15s var(--photo-pop-ease) forwards;
+  z-index: 3;
+  animation: envelopeSettle 0.9s var(--photo-pop-ease) forwards;
 }
 
-@keyframes envelopeLiftSend {
+@keyframes envelopeSettle {
   0% {
-    transform: translateY(0.8rem) scale(0.95);
+    transform: translateY(1.2rem) rotateX(12deg) scale(0.92);
   }
-  55% {
-    transform: translateY(-0.5rem) scale(1.02);
+  65% {
+    transform: translateY(-0.4rem) rotateX(-2deg) scale(1.02);
   }
   100% {
-    transform: translateY(-0.2rem) scale(1);
+    transform: translateY(0) rotateX(0deg) scale(1);
   }
-}
-
-.envelope-letter {
-  position: absolute;
-  left: 1.4rem;
-  right: 1.4rem;
-  bottom: 1rem;
-  height: 6.4rem;
-  border-radius: 0.5rem;
-  background: #f8fafc;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  z-index: 1;
-  animation: letterTuckIn 0.55s ease forwards;
-}
-
-@keyframes letterTuckIn {
-  0% {
-    transform: translateY(-1.6rem);
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(0.4rem);
-    opacity: 1;
-  }
-}
-
-.letter-line {
-  display: block;
-  height: 0.55rem;
-  border-radius: 1rem;
-  background: #cbd5e1;
-}
-
-.letter-line.short {
-  width: 62%;
 }
 
 .envelope-pocket {
   position: absolute;
   inset: 0;
   border-radius: 0.7rem 0.7rem 1.1rem 1.1rem;
-  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.98) 100%);
-  clip-path: polygon(0 28%, 50% 64%, 100% 28%, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(28, 41, 70, 0.95) 0%, rgba(11, 17, 32, 0.99) 100%);
+  clip-path: polygon(0 28%, 50% 65%, 100% 28%, 100% 100%, 0 100%);
   z-index: 2;
 }
 
@@ -1526,19 +1677,19 @@ body:not(.cover-closed) .container {
   top: 0;
   left: 0;
   right: 0;
-  height: 5.4rem;
+  height: 5.5rem;
   transform-origin: top center;
   transform-style: preserve-3d;
-  background: linear-gradient(180deg, rgba(0, 238, 255, 0.34) 0%, rgba(56, 189, 248, 0.22) 100%);
-  border-top: 0.14rem solid rgba(0, 238, 255, 0.75);
+  background: linear-gradient(180deg, rgba(255, 90, 31, 0.44) 0%, rgba(251, 191, 36, 0.18) 100%);
+  border-top: 0.14rem solid rgba(251, 191, 36, 0.72);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   z-index: 3;
-  animation: flapFoldShut 0.68s var(--flip-ease) 0.2s forwards;
+  animation: coralFlapClose 0.62s var(--flip-ease) 0.12s both;
 }
 
-@keyframes flapFoldShut {
+@keyframes coralFlapClose {
   0% {
-    transform: rotateX(-155deg);
+    transform: rotateX(-165deg);
   }
   100% {
     transform: rotateX(0deg);
@@ -1549,43 +1700,142 @@ body:not(.cover-closed) .container {
   position: absolute;
   left: 50%;
   top: 4.5rem;
-  transform: translate(-50%, -50%) scale(0);
-  width: 3rem;
-  height: 3rem;
+  width: 3.4rem;
+  height: 3.4rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: var(--bg-main);
+  background: radial-gradient(circle at 30% 28%, var(--gold-accent) 0%, var(--coral-accent) 72%, #b9380c 100%);
+  color: #0b1120;
+  border: 0.16rem solid rgba(255, 243, 209, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.9rem;
-  font-weight: 700;
-  box-shadow: 0 0 1.6rem var(--glow);
-  z-index: 4;
-  animation: sealPop 0.45s var(--spring-ease) 0.72s forwards;
+  font-size: 2rem;
+  font-weight: 800;
+  box-shadow:
+    0 0.4rem 1.2rem rgba(0, 0, 0, 0.55),
+    0 0 2rem rgba(255, 90, 31, 0.55);
+  z-index: 5;
+  transform: translate(-50%, -50%) scale(0);
+  animation: waxSealStamp 0.58s var(--spring-ease) 0.52s forwards;
 }
 
-@keyframes sealPop {
+@keyframes waxSealStamp {
   0% {
-    transform: translate(-50%, -50%) scale(0);
+    transform: translate(-50%, -135%) scale(1.65) rotate(-18deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translate(-50%, -44%) scale(0.9) rotate(4deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -53%) scale(1.06) rotate(-2deg);
+    opacity: 1;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
   }
+}
+
+/* Warm Cream Letter Slip Unfolding Upward */
+.sent-letter-slip {
+  position: relative;
+  z-index: 4;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 2.2rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(175deg, var(--cream-letter) 0%, var(--cream-letter-edge) 100%);
+  color: var(--cover-ink);
+  border: 0.14rem solid rgba(251, 191, 36, 0.65);
+  box-shadow:
+    0 1.4rem 3.2rem rgba(2, 6, 23, 0.55),
+    inset 0 0.1rem 0 rgba(255, 255, 255, 0.9);
+  transform-origin: bottom center;
+  animation: letterSlipUnfold 0.72s var(--photo-pop-ease) 0.32s both;
+}
+
+@keyframes letterSlipUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(2.6rem) rotateX(-16deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+.sent-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 1.05rem;
+  border-radius: 5rem;
+  background: rgba(255, 90, 31, 0.14);
+  border: 0.1rem solid rgba(255, 90, 31, 0.35);
+  color: #c23b0d;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+  animation: staggerReveal 0.48s var(--photo-pop-ease) 0.46s both;
 }
 
 .connect-sent-title {
-  font-size: clamp(2.5rem, 3.6vw, 3.4rem);
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.7rem;
+  font-size: clamp(2.4rem, 3.4vw, 3.2rem);
+  font-weight: 800;
+  color: var(--cover-ink);
+  margin-bottom: 0.55rem;
+  animation: staggerReveal 0.5s var(--photo-pop-ease) 0.58s both;
 }
 
 .connect-sent-msg {
   max-width: 48rem;
-  margin: 0 auto 2rem;
-  font-size: 1.45rem;
-  color: var(--muted);
+  margin: 0 auto 1.6rem;
+  font-size: 1.42rem;
+  color: #44403c;
+  animation: staggerReveal 0.52s var(--photo-pop-ease) 0.7s both;
+}
+
+.sent-actions {
+  animation: staggerReveal 0.54s var(--photo-pop-ease) 0.82s both;
+}
+
+.sent-btn-primary {
+  background: linear-gradient(135deg, var(--coral-accent) 0%, #e04610 100%);
+  color: #ffffff;
+  box-shadow: 0 0.8rem 2.2rem rgba(255, 90, 31, 0.38);
+}
+
+.sent-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 1.2rem 2.8rem rgba(255, 90, 31, 0.52);
+}
+
+.sent-btn-ghost {
+  background: rgba(21, 20, 19, 0.06);
+  color: var(--cover-ink);
+  border: 0.14rem solid rgba(21, 20, 19, 0.24);
+  box-shadow: none;
+}
+
+.sent-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 90, 31, 0.14);
+  border-color: var(--coral-accent);
+  color: #b9380c;
+}
+
+@keyframes staggerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* REDUCED MOTION */
@@ -1594,7 +1844,9 @@ body:not(.cover-closed) .container {
   .cover-stage,
   .cover-corner-wrap,
   .img-wrap,
-  .envelope-stage {
+  .envelope-stage,
+  .connect-sent-view,
+  .sent-glass-card {
     perspective: none;
   }
 
@@ -1623,19 +1875,39 @@ body:not(.cover-closed) .container {
   .page.flipped .page-sheet,
   .page-sheet::before,
   .connect-panel,
+  .connect-form-view.is-collapsing,
+  .sent-glass-card,
+  .sent-shimmer-sweep,
+  .pulse-ring,
+  .spark,
   .envelope-shadow,
   .envelope-body,
-  .envelope-letter,
   .envelope-flap,
-  .envelope-seal {
+  .envelope-seal,
+  .sent-letter-slip,
+  .sent-kicker-pill,
+  .connect-sent-title,
+  .connect-sent-msg,
+  .sent-actions {
     transform: none !important;
     will-change: auto !important;
     transition: opacity 0.18s ease, filter 0.18s ease !important;
     animation: none !important;
   }
 
-  .envelope-seal {
+  .envelope-seal,
+  .sent-letter-slip,
+  .sent-kicker-pill,
+  .connect-sent-title,
+  .connect-sent-msg,
+  .sent-actions {
     opacity: 1;
+  }
+
+  .pulse-ring,
+  .spark,
+  .sent-shimmer-sweep {
+    opacity: 0;
   }
 
   .cover-corner-wrap,
@@ -1761,6 +2033,14 @@ body:not(.cover-closed) .container {
 
   .fields {
     grid-template-columns: 1fr;
+  }
+
+  .sent-glass-card {
+    padding: 2.2rem 1.6rem 2rem;
+  }
+
+  .sent-letter-slip {
+    padding: 1.6rem 1.5rem;
   }
 }
 
