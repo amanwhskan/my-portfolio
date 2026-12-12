@@ -395,11 +395,11 @@ body:not(.cover-closed) .container {
   margin: 0.8rem 0;
 }
 
-/* Vibrant orange graphic star/burst */
+/* Vibrant orange graphic star/burst behind centered portrait */
 .cover-orange-star {
   position: absolute;
   left: 50%;
-  top: 52%;
+  top: 50%;
   transform: translate(-50%, -50%) rotate(-8deg);
   width: clamp(24rem, 30vw, 36rem);
   height: clamp(24rem, 30vw, 36rem);
@@ -430,6 +430,61 @@ body:not(.cover-closed) .container {
   color: var(--cover-ink);
   user-select: none;
   pointer-events: none;
+}
+
+/* Centered tilted scrapbook photo card overlapping headline & orange star */
+.cover-portrait-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-2.5deg);
+  z-index: 6;
+  width: clamp(19rem, 22vw, 27rem);
+  pointer-events: none;
+  transition: transform 0.35s ease;
+}
+
+.cover-photo-card {
+  position: relative;
+  background: #fffdf9;
+  padding: 0.85rem 0.85rem 2.35rem;
+  border-radius: 1.4rem 1.4rem 0.6rem 0.6rem;
+  border: 0.12rem solid rgba(20, 20, 19, 0.14);
+  box-shadow:
+    0.8rem 0.8rem 0 var(--cover-orange),
+    0 2rem 3.8rem rgba(20, 20, 19, 0.34);
+}
+
+/* Subtle masking tape strip at top center */
+.cover-photo-card::before {
+  content: '';
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 6.4rem;
+  height: 1.6rem;
+  background: rgba(255, 228, 178, 0.88);
+  border: 0.08rem solid rgba(20, 20, 19, 0.1);
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.12);
+}
+
+.cover-portrait-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0.9rem;
+  display: block;
+}
+
+.cover-photo-caption {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-family: "Bebas Neue", "Poppins", sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.14rem;
+  color: var(--cover-ink);
 }
 
 .cover-footer {
@@ -770,30 +825,63 @@ body:not(.cover-closed) .container {
   justify-content: center;
 }
 
+/* Creative scrapbook/polaroid frame with offset accent card on inner pages */
 .img-box {
-  width: clamp(23rem, 25vw, 30rem);
-  height: clamp(23rem, 25vw, 30rem);
-  border-radius: 50%;
-  padding: 0.6rem;
-  background: linear-gradient(145deg, var(--accent), #0284c7);
-  box-shadow: 0 0 3.6rem var(--glow);
-  overflow: hidden;
+  position: relative;
+  width: clamp(23rem, 24vw, 29rem);
+  background: #f8fafc;
+  padding: 0.8rem 0.8rem 2.2rem;
+  border-radius: 1.4rem 1.4rem 0.6rem 0.6rem;
+  border: 0.1rem solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0.8rem 0.8rem 0 rgba(0, 238, 255, 0.28),
+    0 1.8rem 3.6rem rgba(0, 0, 0, 0.52);
+  transform: rotate(2deg);
   flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.img-box:hover {
+  transform: rotate(0deg) translateY(-0.2rem);
+  box-shadow:
+    0.9rem 0.9rem 0 rgba(0, 238, 255, 0.42),
+    0 2.2rem 4.2rem rgba(0, 0, 0, 0.58);
 }
 
 .img-box.home-photo {
-  width: clamp(32rem, 36vw, 42rem);
-  height: clamp(32rem, 36vw, 42rem);
-  box-shadow: 0 0 4.8rem var(--glow);
+  width: clamp(28rem, 31vw, 37rem);
+  transform: rotate(2.4deg);
+}
+
+.img-box.about-photo {
+  transform: rotate(-2.4deg);
+  box-shadow:
+    -0.8rem 0.8rem 0 rgba(56, 189, 248, 0.3),
+    0 1.8rem 3.6rem rgba(0, 0, 0, 0.52);
+}
+
+.img-box.about-photo:hover {
+  box-shadow:
+    -0.9rem 0.9rem 0 rgba(56, 189, 248, 0.44),
+    0 2.2rem 4.2rem rgba(0, 0, 0, 0.58);
 }
 
 .img-box img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: top center;
-  border-radius: 50%;
+  border-radius: 0.9rem;
   display: block;
+}
+
+.scrapbook-label {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-family: "Bebas Neue", "Poppins", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.14rem;
+  color: var(--bg-main);
 }
 
 .title {
@@ -1101,6 +1189,18 @@ body:not(.cover-closed) .container {
     font-size: clamp(5.4rem, 15vw, 9.5rem);
   }
 
+  .cover-portrait-wrap {
+    width: clamp(15rem, 34vw, 20rem);
+    transform: translate(-50%, -50%) rotate(-2deg);
+  }
+
+  .cover-photo-card {
+    padding: 0.65rem 0.65rem 1.8rem;
+    box-shadow:
+      0.5rem 0.5rem 0 var(--cover-orange),
+      0 1.4rem 2.6rem rgba(20, 20, 19, 0.32);
+  }
+
   .cover-footer {
     flex-direction: column;
     align-items: flex-start;
@@ -1140,9 +1240,11 @@ body:not(.cover-closed) .container {
     justify-content: center;
   }
 
-  .img-box.home-photo {
-    width: clamp(23rem, 58vw, 29rem);
-    height: clamp(23rem, 58vw, 29rem);
+  .img-box,
+  .img-box.home-photo,
+  .img-box.about-photo {
+    width: clamp(20rem, 48vw, 25rem);
+    transform: rotate(0deg);
   }
 
   .fields {
