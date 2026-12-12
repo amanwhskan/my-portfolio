@@ -447,24 +447,23 @@ body:not(.cover-closed) .container {
 .cover-popout-3d {
   position: relative;
   width: 100%;
-  padding-top: 2.2rem; /* headroom for pop-out top extension */
+  padding-top: 2.2rem;
   transform-style: preserve-3d;
   transform: rotateX(4deg) rotateY(-6deg) rotateZ(-2deg);
   transition: transform 0.35s var(--flip-ease);
 }
 
-/* Bold tilted backdrop badge/card behind subject */
+/* Bold dark-slate & orange 3D backdrop badge behind subject */
 .cover-3d-backdrop {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 4.7;
   border-radius: 1.8rem;
-  background:
-    linear-gradient(155deg, #fffdf9 0%, #f1e8d8 100%);
-  border: 0.14rem solid var(--cover-ink);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.96) 0%, rgba(22, 32, 51, 0.98) 100%);
+  border: 0.14rem solid rgba(0, 238, 255, 0.32);
   box-shadow:
     1rem 1.1rem 0 var(--cover-orange),
-    1.5rem 2.2rem 3.8rem rgba(20, 20, 19, 0.34);
+    1.5rem 2.2rem 3.8rem rgba(2, 6, 23, 0.45);
   transform: translateZ(-12px);
   display: flex;
   align-items: flex-end;
@@ -478,7 +477,7 @@ body:not(.cover-closed) .container {
   position: absolute;
   inset: 0.65rem 0.65rem 2.2rem;
   border-radius: 1.2rem;
-  background: rgba(20, 20, 19, 0.06);
+  background: radial-gradient(circle at 50% 25%, rgba(0, 238, 255, 0.12), rgba(15, 23, 42, 0.4));
 }
 
 .cover-3d-tag {
@@ -487,29 +486,56 @@ body:not(.cover-closed) .container {
   font-family: "Bebas Neue", "Poppins", sans-serif;
   font-size: 1.35rem;
   letter-spacing: 0.18rem;
-  color: var(--cover-ink);
+  color: var(--accent);
 }
 
-/* Pop-out subject layer: works cleanly for both transparent cutouts and regular photos */
+/* Pop-out subject layer */
 .cover-3d-subject {
   position: relative;
-  margin-top: -102%; /* pulls image up onto backdrop & allows top pop-out headroom */
+  margin-top: -102%;
   margin-inline: auto;
   width: 92%;
   transform: translateZ(26px) translateY(-1.4rem);
-  filter: drop-shadow(0 1.8rem 2.4rem rgba(20, 20, 19, 0.38));
+  filter: drop-shadow(0 1.8rem 2.4rem rgba(2, 6, 23, 0.55));
 }
 
-.cover-portrait-img {
+/* Shared dark navy & cyan image toning + vignette overlay */
+.photo-media-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #0b1324;
+}
+
+.photo-media-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 238, 255, 0.08) 0%, rgba(15, 23, 42, 0.24) 62%, rgba(2, 6, 23, 0.68) 100%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.52) 100%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.photo-media-frame img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
-  border-radius: 1.2rem 1.2rem 0.7rem 0.7rem;
   display: block;
-  /* Clean framing if regular rectangular photo is used; transparent PNGs show natural silhouette */
-  border: 0.35rem solid #fffdf9;
-  box-shadow: 0 1.2rem 2.4rem rgba(20, 20, 19, 0.25);
+  filter: contrast(0.94) saturate(0.68) brightness(0.84);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.cover-media-frame {
+  border-radius: 1.2rem 1.2rem 0.7rem 0.7rem;
+  border: 0.28rem solid rgba(15, 23, 42, 0.92);
+  box-shadow:
+    0 0 0 0.08rem rgba(0, 238, 255, 0.25),
+    0 1.2rem 2.4rem rgba(2, 6, 23, 0.45);
 }
 
 .cover-footer {
@@ -850,27 +876,33 @@ body:not(.cover-closed) .container {
   justify-content: center;
 }
 
-/* Creative scrapbook/polaroid frame with offset accent card on inner pages */
+/* Dark glass/slate card frame on inner pages blended with navy & cyan */
 .img-box {
   position: relative;
   width: clamp(23rem, 24vw, 29rem);
-  background: #f8fafc;
-  padding: 0.8rem 0.8rem 2.2rem;
-  border-radius: 1.4rem 1.4rem 0.6rem 0.6rem;
-  border: 0.1rem solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.78) 100%);
+  backdrop-filter: blur(14px);
+  padding: 0.85rem 0.85rem 2.1rem;
+  border-radius: 1.5rem 1.5rem 0.8rem 0.8rem;
+  border: 0.12rem solid rgba(0, 238, 255, 0.22);
   box-shadow:
-    0.8rem 0.8rem 0 rgba(0, 238, 255, 0.28),
-    0 1.8rem 3.6rem rgba(0, 0, 0, 0.52);
+    0.7rem 0.7rem 0 rgba(0, 238, 255, 0.14),
+    0 2rem 4rem rgba(2, 6, 23, 0.65);
   transform: rotate(2deg);
   flex-shrink: 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .img-box:hover {
   transform: rotate(0deg) translateY(-0.2rem);
+  border-color: rgba(0, 238, 255, 0.42);
   box-shadow:
-    0.9rem 0.9rem 0 rgba(0, 238, 255, 0.42),
-    0 2.2rem 4.2rem rgba(0, 0, 0, 0.58);
+    0.85rem 0.85rem 0 rgba(0, 238, 255, 0.22),
+    0 2.4rem 4.6rem rgba(2, 6, 23, 0.72);
+}
+
+.img-box:hover .photo-media-frame img {
+  filter: contrast(0.97) saturate(0.75) brightness(0.9);
 }
 
 .img-box.home-photo {
@@ -880,33 +912,26 @@ body:not(.cover-closed) .container {
 
 .img-box.about-photo {
   transform: rotate(-2.4deg);
+  border-color: rgba(56, 189, 248, 0.24);
   box-shadow:
-    -0.8rem 0.8rem 0 rgba(56, 189, 248, 0.3),
-    0 1.8rem 3.6rem rgba(0, 0, 0, 0.52);
+    -0.7rem 0.7rem 0 rgba(56, 189, 248, 0.16),
+    0 2rem 4rem rgba(2, 6, 23, 0.65);
 }
 
 .img-box.about-photo:hover {
+  border-color: rgba(56, 189, 248, 0.44);
   box-shadow:
-    -0.9rem 0.9rem 0 rgba(56, 189, 248, 0.44),
-    0 2.2rem 4.2rem rgba(0, 0, 0, 0.58);
-}
-
-.img-box img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 0.9rem;
-  display: block;
+    -0.85rem 0.85rem 0 rgba(56, 189, 248, 0.24),
+    0 2.4rem 4.6rem rgba(2, 6, 23, 0.72);
 }
 
 .scrapbook-label {
-  margin-top: 0.65rem;
+  margin-top: 0.7rem;
   text-align: center;
   font-family: "Bebas Neue", "Poppins", sans-serif;
-  font-size: 1.5rem;
-  letter-spacing: 0.14rem;
-  color: var(--bg-main);
+  font-size: 1.45rem;
+  letter-spacing: 0.18rem;
+  color: var(--accent);
 }
 
 .title {
@@ -1046,7 +1071,7 @@ body:not(.cover-closed) .container {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.95));
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.95));
   z-index: 1;
 }
 
@@ -1059,6 +1084,7 @@ body:not(.cover-closed) .container {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: contrast(0.95) saturate(0.75) brightness(0.88);
 }
 
 .project-body {
@@ -1167,6 +1193,7 @@ body:not(.cover-closed) .container {
   .cover-popout-3d,
   .cover-3d-backdrop,
   .cover-3d-subject,
+  .photo-media-frame img,
   .page,
   .page-sheet,
   .page.flipped .page-sheet,
@@ -1230,7 +1257,7 @@ body:not(.cover-closed) .container {
   .cover-3d-backdrop {
     box-shadow:
       0.6rem 0.7rem 0 var(--cover-orange),
-      0.9rem 1.4rem 2.4rem rgba(20, 20, 19, 0.3);
+      0.9rem 1.4rem 2.4rem rgba(2, 6, 23, 0.35);
   }
 
   .cover-3d-subject {
