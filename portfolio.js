@@ -579,15 +579,8 @@
   /* ==========================================================================
      5. LAST PAGE FLOW: THANK YOU -> LET'S CONNECT -> CONTACT & ENVELOPE SEND
      ========================================================================== */
-  /*
-   * HOW TO CONNECT TO YOUR EMAIL:
-   * Option A (Formspree - easiest): Replace YOUR_FORM_ID with your Formspree form ID
-   *   e.g. 'https://formspree.io/f/xyzabcdk' and set EMAIL_ENDPOINT_MODE = 'formspree'.
-   * Option B (Custom backend / serverless / EmailJS proxy): Set your endpoint URL in
-   *   EMAIL_ENDPOINT_URL and set EMAIL_ENDPOINT_MODE = 'json'.
-   */
-  const EMAIL_ENDPOINT_MODE = 'formspree'; // 'formspree' | 'json' | 'demo'
-  const EMAIL_ENDPOINT_URL = 'https://formspree.io/f/YOUR_FORM_ID';
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvkrkeqg';
+  const RECIPIENT_EMAIL_DISPLAY = 'khanduriaman88@gmail.com';
 
   const introView = document.getElementById('connect-intro-view');
   const formView = document.getElementById('connect-form-view');
@@ -620,9 +613,10 @@
   }
 
   function replayEnvelopeAnimation() {
-    if (!envelopeStage) return;
-    const clone = envelopeStage.cloneNode(true);
-    envelopeStage.parentNode?.replaceChild(clone, envelopeStage);
+    const stage = document.getElementById('envelope-stage') || envelopeStage;
+    if (!stage) return;
+    const clone = stage.cloneNode(true);
+    stage.parentNode?.replaceChild(clone, stage);
   }
 
   function setStatusMessage(msg, isError = false) {
@@ -633,40 +627,6 @@
 
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  }
-
-  async function sendMessageToEmail(payload, rawFormData) {
-    if (EMAIL_ENDPOINT_MODE === 'demo' || EMAIL_ENDPOINT_URL.includes('YOUR_FORM_ID')) {
-      // Simulated brief send delay until a real endpoint is configured
-      await new Promise((resolve) => setTimeout(resolve, 450));
-      return { demo: true };
-    }
-
-    if (EMAIL_ENDPOINT_MODE === 'formspree') {
-      const response = await fetch(EMAIL_ENDPOINT_URL, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: rawFormData
-      });
-      if (!response.ok) {
-        throw new Error('Form service returned an error.');
-      }
-      return response.json().catch(() => ({}));
-    }
-
-    const response = await fetch(EMAIL_ENDPOINT_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-      throw new Error('Could not deliver message.');
-    }
-    return response.json().catch(() => ({}));
   }
 
   letsConnectBtn?.addEventListener('click', () => {
@@ -702,6 +662,8 @@
       phone: String(formData.get('phone') || '').trim(),
       subject: String(formData.get('subject') || '').trim(),
       message: String(formData.get('message') || '').trim(),
+      _replyto: String(formData.get('email') || '').trim(),
+      _subject: `[Portfolio] ${String(formData.get('subject') || '').trim()}`,
       submittedAt: new Date().toISOString()
     };
 
@@ -716,22 +678,40 @@
     }
 
     if (submitBtn) submitBtn.disabled = true;
-    setStatusMessage('Sending your message...', false);
+    setStatusMessage('Sending message...', false);
 
     try {
-      const result = await sendMessageToEmail(payload, formData);
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const errorDetail = Array.isArray(data?.errors)
+          ? data.errors.map((err) => err.message).join(', ')
+          : data?.error;
+        throw new Error(errorDetail || 'Could not send message.');
+      }
+
       form.reset();
       setStatusMessage('', false);
       showConnectView('sent');
       replayEnvelopeAnimation();
 
       if (sentConfirmationText) {
-        sentConfirmationText.textContent = result?.demo
-          ? `Thanks, ${payload.name}! Your note on "${payload.subject}" is ready—plug in your Formspree/email endpoint in portfolio.js to deliver straight to your inbox.`
-          : `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to my inbox.`;
+        sentConfirmationText.textContent = `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to ${RECIPIENT_EMAIL_DISPLAY}.`;
       }
-    } catch (_err) {
-      setStatusMessage('Could not send your message right now. Please check your connection or endpoint and try again.', true);
+    } catch (err) {
+      setStatusMessage(
+        err?.message || 'Unable to send message right now. Please try again.',
+        true
+      );
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
