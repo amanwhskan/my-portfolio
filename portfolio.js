@@ -30,7 +30,7 @@
   let stepQueue = [];
 
   /* ==========================================================================
-     2. 3D BOOK COVER & PAGE-TURNING ENGINE
+     2. 3D BOOK COVER & PAGE-TURNING ENGINE (OPEN BUTTON / CIRCULAR CUE ONLY)
      ========================================================================== */
   function updateChrome(activeIdx) {
     document.body.classList.toggle('cover-closed', !isCoverOpen);
@@ -211,7 +211,140 @@
   });
 
   /* ==========================================================================
-     3. SMOOTH rAF + LERP 3D MOTION FOR PHOTO CARDS
+     3A. COVER PORTRAIT SUBTLE 3D DEPTH & HOVER TILT (COVER ONLY)
+     ========================================================================== */
+  const coverPortraitWrap = document.querySelector('.interactive-cover-portrait');
+  const coverPopout3d = coverPortraitWrap?.querySelector('.cover-popout-3d');
+
+  if (coverPortraitWrap && coverPopout3d) {
+    const coverRest = {
+      x: 0,
+      y: 0,
+      z: -10,
+      rx: 4,
+      ry: -6,
+      rz: -2,
+      scale: 0.98
+    };
+    const coverTarget = { ...coverRest };
+    const coverCurrent = { ...coverRest };
+    let coverActive = false;
+    let coverRafId = null;
+
+    function applyCoverTransform() {
+      coverPopout3d.style.transform =
+        `translate3d(${coverCurrent.x.toFixed(2)}px, ${coverCurrent.y.toFixed(2)}px, ${coverCurrent.z.toFixed(2)}px) ` +
+        `rotateX(${coverCurrent.rx.toFixed(2)}deg) rotateY(${coverCurrent.ry.toFixed(2)}deg) rotateZ(${coverCurrent.rz.toFixed(2)}deg) ` +
+        `scale(${coverCurrent.scale.toFixed(4)})`;
+    }
+
+    function tickCover() {
+      if (reducedMotionQuery.matches) {
+        coverPopout3d.style.transform = '';
+        coverRafId = null;
+        return;
+      }
+
+      coverCurrent.x += (coverTarget.x - coverCurrent.x) * 0.14;
+      coverCurrent.y += (coverTarget.y - coverCurrent.y) * 0.14;
+      coverCurrent.z += (coverTarget.z - coverCurrent.z) * 0.14;
+      coverCurrent.rx += (coverTarget.rx - coverCurrent.rx) * 0.14;
+      coverCurrent.ry += (coverTarget.ry - coverCurrent.ry) * 0.14;
+      coverCurrent.rz += (coverTarget.rz - coverCurrent.rz) * 0.14;
+      coverCurrent.scale += (coverTarget.scale - coverCurrent.scale) * 0.14;
+
+      applyCoverTransform();
+
+      const settled =
+        Math.abs(coverTarget.x - coverCurrent.x) < 0.04 &&
+        Math.abs(coverTarget.y - coverCurrent.y) < 0.04 &&
+        Math.abs(coverTarget.z - coverCurrent.z) < 0.08 &&
+        Math.abs(coverTarget.rx - coverCurrent.rx) < 0.04 &&
+        Math.abs(coverTarget.ry - coverCurrent.ry) < 0.04 &&
+        Math.abs(coverTarget.rz - coverCurrent.rz) < 0.04 &&
+        Math.abs(coverTarget.scale - coverCurrent.scale) < 0.0008;
+
+      if (!settled || coverActive) {
+        coverRafId = requestAnimationFrame(tickCover);
+      } else {
+        Object.assign(coverCurrent, coverTarget);
+        applyCoverTransform();
+        coverRafId = null;
+      }
+    }
+
+    function startCoverLoop() {
+      if (!coverRafId && !reducedMotionQuery.matches) {
+        coverRafId = requestAnimationFrame(tickCover);
+      }
+    }
+
+    function updateCoverTilt(clientX, clientY) {
+      const rect = coverPortraitWrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+      const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+      coverTarget.x = 0;
+      coverTarget.y = -4;
+      coverTarget.z = 36;
+      coverTarget.rx = -ny * 18;
+      coverTarget.ry = nx * 22;
+      coverTarget.rz = 0;
+      coverTarget.scale = 1.03;
+      startCoverLoop();
+    }
+
+    coverPortraitWrap.addEventListener('pointerenter', (e) => {
+      if (reducedMotionQuery.matches || e.pointerType === 'touch') return;
+      coverActive = true;
+      coverPortraitWrap.classList.add('is-hovered');
+      updateCoverTilt(e.clientX, e.clientY);
+    });
+
+    coverPortraitWrap.addEventListener('mousemove', (e) => {
+      if (reducedMotionQuery.matches) return;
+      if (!coverActive) coverActive = true;
+      coverPortraitWrap.classList.add('is-hovered');
+      updateCoverTilt(e.clientX, e.clientY);
+    });
+
+    coverPortraitWrap.addEventListener('pointerleave', () => {
+      coverActive = false;
+      coverPortraitWrap.classList.remove('is-hovered');
+      Object.assign(coverTarget, coverRest);
+      startCoverLoop();
+    });
+
+    coverPortraitWrap.addEventListener('focusin', () => {
+      if (reducedMotionQuery.matches) return;
+      coverActive = true;
+      coverPortraitWrap.classList.add('is-hovered');
+      Object.assign(coverTarget, { x: 0, y: -4, z: 36, rx: 0, ry: 0, rz: 0, scale: 1.03 });
+      startCoverLoop();
+    });
+
+    coverPortraitWrap.addEventListener('focusout', () => {
+      coverActive = false;
+      coverPortraitWrap.classList.remove('is-hovered');
+      Object.assign(coverTarget, coverRest);
+      startCoverLoop();
+    });
+
+    reducedMotionQuery.addEventListener('change', () => {
+      if (reducedMotionQuery.matches) {
+        if (coverRafId) {
+          cancelAnimationFrame(coverRafId);
+          coverRafId = null;
+        }
+        coverPopout3d.style.transform = '';
+      } else {
+        startCoverLoop();
+      }
+    });
+  }
+
+  /* ==========================================================================
+     3B. SMOOTH rAF + LERP 3D MOTION FOR INNER PHOTO CARDS
      ========================================================================== */
   const LERP_FACTOR = 0.14;
   const MAX_TILT_X = 11;
@@ -425,7 +558,7 @@
      ========================================================================== */
   const form = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
-  const BACKEND_CONTACT_URL = '/api/contact'; // Replace with live backend endpoint when ready
+  const BACKEND_CONTACT_URL = '/api/contact';
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -450,7 +583,6 @@
     if (formStatus) formStatus.textContent = 'Sending message...';
 
     try {
-      // Jab backend ready ho, to niche fetch block active kar sakte hain:
       // const response = await fetch(BACKEND_CONTACT_URL, {
       //   method: 'POST',
       //   headers: { 'Content-Type': 'application/json' },
