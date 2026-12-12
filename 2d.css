@@ -432,41 +432,72 @@ body:not(.cover-closed) .container {
   pointer-events: none;
 }
 
-/* Centered tilted scrapbook photo card overlapping headline & orange star */
+/* Horizontally centered 3D pop-out stage over headline & orange graphic */
 .cover-portrait-wrap {
   position: absolute;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(-2.5deg);
+  top: 51%;
+  transform: translate(-50%, -50%);
   z-index: 6;
-  width: clamp(19rem, 22vw, 27rem);
+  width: clamp(19.5rem, 22.5vw, 27.5rem);
+  perspective: 1100px;
   pointer-events: none;
-  transition: transform 0.35s ease;
 }
 
-.cover-photo-card {
+.cover-popout-3d {
   position: relative;
-  background: #fffdf9;
-  padding: 0.85rem 0.85rem 2.35rem;
-  border-radius: 1.4rem 1.4rem 0.6rem 0.6rem;
-  border: 0.12rem solid rgba(20, 20, 19, 0.14);
-  box-shadow:
-    0.8rem 0.8rem 0 var(--cover-orange),
-    0 2rem 3.8rem rgba(20, 20, 19, 0.34);
+  width: 100%;
+  padding-top: 2.2rem; /* headroom for pop-out top extension */
+  transform-style: preserve-3d;
+  transform: rotateX(4deg) rotateY(-6deg) rotateZ(-2deg);
+  transition: transform 0.35s var(--flip-ease);
 }
 
-/* Subtle masking tape strip at top center */
-.cover-photo-card::before {
+/* Bold tilted backdrop badge/card behind subject */
+.cover-3d-backdrop {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.7;
+  border-radius: 1.8rem;
+  background:
+    linear-gradient(155deg, #fffdf9 0%, #f1e8d8 100%);
+  border: 0.14rem solid var(--cover-ink);
+  box-shadow:
+    1rem 1.1rem 0 var(--cover-orange),
+    1.5rem 2.2rem 3.8rem rgba(20, 20, 19, 0.34);
+  transform: translateZ(-12px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  overflow: hidden;
+}
+
+.cover-3d-backdrop::before {
   content: '';
   position: absolute;
-  top: -0.75rem;
-  left: 50%;
-  transform: translateX(-50%) rotate(2deg);
-  width: 6.4rem;
-  height: 1.6rem;
-  background: rgba(255, 228, 178, 0.88);
-  border: 0.08rem solid rgba(20, 20, 19, 0.1);
-  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.12);
+  inset: 0.65rem 0.65rem 2.2rem;
+  border-radius: 1.2rem;
+  background: rgba(20, 20, 19, 0.06);
+}
+
+.cover-3d-tag {
+  position: relative;
+  z-index: 2;
+  font-family: "Bebas Neue", "Poppins", sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.18rem;
+  color: var(--cover-ink);
+}
+
+/* Pop-out subject layer: works cleanly for both transparent cutouts and regular photos */
+.cover-3d-subject {
+  position: relative;
+  margin-top: -102%; /* pulls image up onto backdrop & allows top pop-out headroom */
+  margin-inline: auto;
+  width: 92%;
+  transform: translateZ(26px) translateY(-1.4rem);
+  filter: drop-shadow(0 1.8rem 2.4rem rgba(20, 20, 19, 0.38));
 }
 
 .cover-portrait-img {
@@ -474,17 +505,11 @@ body:not(.cover-closed) .container {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: top center;
-  border-radius: 0.9rem;
+  border-radius: 1.2rem 1.2rem 0.7rem 0.7rem;
   display: block;
-}
-
-.cover-photo-caption {
-  margin-top: 0.65rem;
-  text-align: center;
-  font-family: "Bebas Neue", "Poppins", sans-serif;
-  font-size: 1.55rem;
-  letter-spacing: 0.14rem;
-  color: var(--cover-ink);
+  /* Clean framing if regular rectangular photo is used; transparent PNGs show natural silhouette */
+  border: 0.35rem solid #fffdf9;
+  box-shadow: 0 1.2rem 2.4rem rgba(20, 20, 19, 0.25);
 }
 
 .cover-footer {
@@ -1138,6 +1163,10 @@ body:not(.cover-closed) .container {
   .book-cover,
   .book-cover.is-open,
   .cover-front::before,
+  .cover-portrait-wrap,
+  .cover-popout-3d,
+  .cover-3d-backdrop,
+  .cover-3d-subject,
   .page,
   .page-sheet,
   .page.flipped .page-sheet,
@@ -1191,14 +1220,21 @@ body:not(.cover-closed) .container {
 
   .cover-portrait-wrap {
     width: clamp(15rem, 34vw, 20rem);
-    transform: translate(-50%, -50%) rotate(-2deg);
   }
 
-  .cover-photo-card {
-    padding: 0.65rem 0.65rem 1.8rem;
+  .cover-popout-3d {
+    padding-top: 1.4rem;
+    transform: rotateX(2deg) rotateY(-3deg) rotateZ(-1.5deg);
+  }
+
+  .cover-3d-backdrop {
     box-shadow:
-      0.5rem 0.5rem 0 var(--cover-orange),
-      0 1.4rem 2.6rem rgba(20, 20, 19, 0.32);
+      0.6rem 0.7rem 0 var(--cover-orange),
+      0.9rem 1.4rem 2.4rem rgba(20, 20, 19, 0.3);
+  }
+
+  .cover-3d-subject {
+    transform: translateZ(16px) translateY(-0.9rem);
   }
 
   .cover-footer {
