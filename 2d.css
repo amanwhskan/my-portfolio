@@ -225,7 +225,6 @@ body:not(.cover-closed) .container {
   transform: rotateY(0deg) rotateX(0deg) scale(1);
 }
 
-/* Subtle multi-page block thickness along the right edge */
 .book::after {
   content: '';
   position: absolute;
@@ -246,7 +245,6 @@ body:not(.cover-closed) .container {
   pointer-events: none;
 }
 
-/* Left book spine binding */
 .book::before {
   content: '';
   position: absolute;
@@ -754,7 +752,6 @@ body:not(.cover-closed) .container {
   gap: 4.5rem;
 }
 
-/* Subtle inward breathing room on Home right side */
 .home-layout {
   padding-right: clamp(2.4rem, 4.2vw, 5.5rem);
 }
@@ -825,11 +822,17 @@ body:not(.cover-closed) .container {
   white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 0 2rem var(--glow);
-  transition: 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
   transform: translateY(-0.2rem);
+  box-shadow: 0 0.6rem 2.4rem var(--glow);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btn-ghost {
@@ -839,7 +842,7 @@ body:not(.cover-closed) .container {
   box-shadow: none;
 }
 
-.btn-ghost:hover {
+.btn-ghost:hover:not(:disabled) {
   background: rgba(0, 238, 255, 0.12);
 }
 
@@ -878,7 +881,6 @@ body:not(.cover-closed) .container {
   perspective: 1200px;
 }
 
-/* Resting/tucked state: recessed in 3D, soft dark/cyan blend, subtle visibility */
 .img-box {
   position: relative;
   width: clamp(23rem, 24vw, 29rem);
@@ -916,7 +918,6 @@ body:not(.cover-closed) .container {
   transform: translate3d(-7px, 4px, -30px) rotateX(3deg) rotateY(9deg) rotateZ(-2.2deg) scale(0.965);
 }
 
-/* Vivid 3D pop-up state driven by pointerenter / hover / focus / tap */
 .img-box:hover,
 .img-box.is-hovered,
 .img-box:focus-visible,
@@ -930,7 +931,6 @@ body:not(.cover-closed) .container {
     0 0 3.8rem rgba(0, 238, 255, 0.22);
 }
 
-/* Stronger forward pop-out & crispness specifically on Home photo card */
 .img-box.home-photo:hover,
 .img-box.home-photo.is-hovered,
 .img-box.home-photo:focus-visible,
@@ -1225,7 +1225,122 @@ body:not(.cover-closed) .container {
   background: var(--accent);
 }
 
-/* CONTACT */
+/* ==========================================================================
+   LAST PAGE: THANK YOU -> LET'S CONNECT -> CONTACT FORM & ENVELOPE STATE
+   ========================================================================== */
+.connect-flow-stage {
+  position: relative;
+  min-height: 40rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes connectViewIn {
+  0% {
+    opacity: 0;
+    transform: translateY(1.2rem) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.connect-panel {
+  width: 100%;
+  animation: connectViewIn 0.42s var(--photo-pop-ease) both;
+}
+
+.connect-intro {
+  max-width: 64rem;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3.2rem 2.8rem;
+  border-radius: 1.8rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 0.1rem solid rgba(0, 238, 255, 0.18);
+  box-shadow: 0 1.8rem 4.2rem rgba(2, 6, 23, 0.45);
+}
+
+.connect-heading {
+  font-size: clamp(3.6rem, 5vw, 5.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.connect-heading span {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.connect-note {
+  max-width: 52rem;
+  margin: 0 auto 2.2rem;
+  font-size: 1.55rem;
+  color: var(--muted);
+}
+
+.connect-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.connect-cta-btn {
+  padding: 1.05rem 2.6rem;
+  font-size: 1.45rem;
+}
+
+.connect-cta-btn i {
+  font-size: 1.9rem;
+  transition: transform 0.25s var(--spring-ease);
+}
+
+.connect-cta-btn:hover i {
+  transform: translateX(0.32rem);
+}
+
+.connect-view-top {
+  max-width: 72rem;
+  margin: 0 auto 1.2rem;
+  display: grid;
+  grid-template-columns: 9rem 1fr 9rem;
+  align-items: center;
+}
+
+.connect-inline-title {
+  margin-bottom: 0;
+}
+
+.connect-back-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 5rem;
+  background: rgba(30, 41, 59, 0.9);
+  border: 0.1rem solid rgba(0, 238, 255, 0.28);
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.connect-back-btn:hover {
+  background: var(--accent);
+  color: var(--bg-main);
+  transform: translateX(-0.2rem);
+}
+
 .contact-form {
   max-width: 72rem;
   margin: 0 auto;
@@ -1258,11 +1373,13 @@ body:not(.cover-closed) .container {
   border: 0.1rem solid var(--border);
   color: var(--text);
   font-size: 1.4rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .fields input:focus,
 .fields textarea:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 0.25rem rgba(0, 238, 255, 0.12);
 }
 
 .fields textarea {
@@ -1283,12 +1400,201 @@ body:not(.cover-closed) .container {
   color: var(--accent);
 }
 
+.form-status.is-error {
+  color: #fb7185;
+}
+
+/* ENVELOPE FOLDING & SENDING ANIMATION */
+.connect-sent-view {
+  max-width: 62rem;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2.8rem 2.4rem;
+  border-radius: 1.8rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 0.1rem solid rgba(0, 238, 255, 0.22);
+  box-shadow: 0 2rem 4.8rem rgba(2, 6, 23, 0.5);
+}
+
+.envelope-stage {
+  position: relative;
+  width: 14.8rem;
+  height: 11.4rem;
+  margin: 0 auto 2rem;
+  perspective: 900px;
+}
+
+.envelope-shadow {
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10.6rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: rgba(0, 238, 255, 0.22);
+  filter: blur(0.6rem);
+  animation: envelopeShadowPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes envelopeShadowPulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.82);
+    opacity: 0.35;
+  }
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 9.2rem;
+  margin-top: 1.4rem;
+  border-radius: 0.8rem 0.8rem 1.2rem 1.2rem;
+  background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+  border: 0.14rem solid rgba(0, 238, 255, 0.55);
+  box-shadow: 0 1.2rem 2.8rem rgba(2, 6, 23, 0.65);
+  transform-style: preserve-3d;
+  animation: envelopeLiftSend 1.15s var(--photo-pop-ease) forwards;
+}
+
+@keyframes envelopeLiftSend {
+  0% {
+    transform: translateY(0.8rem) scale(0.95);
+  }
+  55% {
+    transform: translateY(-0.5rem) scale(1.02);
+  }
+  100% {
+    transform: translateY(-0.2rem) scale(1);
+  }
+}
+
+.envelope-letter {
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  bottom: 1rem;
+  height: 6.4rem;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 1;
+  animation: letterTuckIn 0.55s ease forwards;
+}
+
+@keyframes letterTuckIn {
+  0% {
+    transform: translateY(-1.6rem);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0.4rem);
+    opacity: 1;
+  }
+}
+
+.letter-line {
+  display: block;
+  height: 0.55rem;
+  border-radius: 1rem;
+  background: #cbd5e1;
+}
+
+.letter-line.short {
+  width: 62%;
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.7rem 0.7rem 1.1rem 1.1rem;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.98) 100%);
+  clip-path: polygon(0 28%, 50% 64%, 100% 28%, 100% 100%, 0 100%);
+  z-index: 2;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5.4rem;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  background: linear-gradient(180deg, rgba(0, 238, 255, 0.34) 0%, rgba(56, 189, 248, 0.22) 100%);
+  border-top: 0.14rem solid rgba(0, 238, 255, 0.75);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 3;
+  animation: flapFoldShut 0.68s var(--flip-ease) 0.2s forwards;
+}
+
+@keyframes flapFoldShut {
+  0% {
+    transform: rotateX(-155deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 4.5rem;
+  transform: translate(-50%, -50%) scale(0);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  font-weight: 700;
+  box-shadow: 0 0 1.6rem var(--glow);
+  z-index: 4;
+  animation: sealPop 0.45s var(--spring-ease) 0.72s forwards;
+}
+
+@keyframes sealPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.connect-sent-title {
+  font-size: clamp(2.5rem, 3.6vw, 3.4rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.7rem;
+}
+
+.connect-sent-msg {
+  max-width: 48rem;
+  margin: 0 auto 2rem;
+  font-size: 1.45rem;
+  color: var(--muted);
+}
+
 /* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   .container,
   .cover-stage,
   .cover-corner-wrap,
-  .img-wrap {
+  .img-wrap,
+  .envelope-stage {
     perspective: none;
   }
 
@@ -1315,17 +1621,24 @@ body:not(.cover-closed) .container {
   .page,
   .page-sheet,
   .page.flipped .page-sheet,
-  .page-sheet::before {
+  .page-sheet::before,
+  .connect-panel,
+  .envelope-shadow,
+  .envelope-body,
+  .envelope-letter,
+  .envelope-flap,
+  .envelope-seal {
     transform: none !important;
     will-change: auto !important;
     transition: opacity 0.18s ease, filter 0.18s ease !important;
     animation: none !important;
   }
 
-  .cover-corner-wrap {
+  .envelope-seal {
     opacity: 1;
   }
 
+  .cover-corner-wrap,
   .img-box {
     opacity: 1;
   }
@@ -1440,6 +1753,10 @@ body:not(.cover-closed) .container {
   .img-box.is-popped {
     opacity: 1;
     transform: translate3d(0, -0.3rem, 24px) scale(1.02);
+  }
+
+  .connect-view-top {
+    grid-template-columns: 7.5rem 1fr 7.5rem;
   }
 
   .fields {
