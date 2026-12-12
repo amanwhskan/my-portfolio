@@ -156,11 +156,14 @@
               </div>
 
               <div class="img-wrap">
-                <figure class="img-box home-photo">
+                <figure class="img-box home-photo interactive-photo-card" tabindex="0" aria-label="Inspect portrait in 3D">
                   <div class="photo-media-frame">
                     <img src="aman.jpg" alt="Aman Khanduri" />
                   </div>
-                  <figcaption class="scrapbook-label">FIELD NOTES • 2026</figcaption>
+                  <figcaption class="scrapbook-label">
+                    <span>FIELD NOTES • 2026</span>
+                    <span class="photo-hint">3D POP</span>
+                  </figcaption>
                 </figure>
               </div>
             </div>
@@ -177,11 +180,14 @@
           <div class="page-front">
             <div class="face-center about-layout">
               <div class="img-wrap">
-                <figure class="img-box about-photo">
+                <figure class="img-box about-photo interactive-photo-card" tabindex="0" aria-label="Inspect about photo in 3D">
                   <div class="photo-media-frame">
                     <img src="amn.jpg" alt="Aman Khanduri" />
                   </div>
-                  <figcaption class="scrapbook-label">ABOUT ME</figcaption>
+                  <figcaption class="scrapbook-label">
+                    <span>ABOUT ME</span>
+                    <span class="photo-hint">3D POP</span>
+                  </figcaption>
                 </figure>
               </div>
 
@@ -598,13 +604,48 @@
     pages.forEach((page, idx) => {
       page.addEventListener('click', (e) => {
         if (!isCoverOpen) return;
-        if (e.target.closest('a, button, input, textarea, .tab-box, .card, .project-card, .contact-form')) {
+        if (e.target.closest('a, button, input, textarea, .tab-box, .card, .project-card, .contact-form, .interactive-photo-card')) {
           return;
         }
         if (idx === currentPage && currentPage < totalPages - 1) {
           navigateToPage(currentPage + 1);
         } else if (page.classList.contains('flipped')) {
           navigateToPage(idx);
+        }
+      });
+    });
+
+    /* Subtle mouse-tilt & touch/keyboard pop-out on photo cards */
+    document.querySelectorAll('.interactive-photo-card').forEach((card) => {
+      const resetTilt = () => {
+        card.style.removeProperty('--tilt-x');
+        card.style.removeProperty('--tilt-y');
+      };
+
+      card.addEventListener('pointermove', (e) => {
+        if (reducedMotionQuery.matches || e.pointerType === 'touch') return;
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const tiltY = (nx * 14).toFixed(2);
+        const tiltX = (-ny * 12).toFixed(2);
+        card.style.setProperty('--tilt-x', `${tiltX}deg`);
+        card.style.setProperty('--tilt-y', `${tiltY}deg`);
+      });
+
+      card.addEventListener('pointerleave', resetTilt);
+
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (window.matchMedia('(hover: none)').matches) {
+          card.classList.toggle('is-popped');
+        }
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('is-popped');
         }
       });
     });
