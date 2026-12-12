@@ -13,9 +13,6 @@
   const pages = Array.from(document.querySelectorAll('.page'));
   const sheets = pages.map((page) => page.querySelector('.page-sheet'));
   const navItems = Array.from(document.querySelectorAll('.nav-list li'));
-  const prevBtn = document.getElementById('prev-page');
-  const nextBtn = document.getElementById('next-page');
-  const indicator = document.getElementById('page-indicator');
 
   const totalPages = pages.length;
   const STEP_MS = 850;
@@ -35,9 +32,6 @@
   function updateChrome(activeIdx) {
     document.body.classList.toggle('cover-closed', !isCoverOpen);
     navItems.forEach((li, i) => li.classList.toggle('active', i === activeIdx));
-    if (indicator) indicator.textContent = `${activeIdx + 1} / ${totalPages}`;
-    if (prevBtn) prevBtn.disabled = !isCoverOpen || activeIdx === 0;
-    if (nextBtn) nextBtn.disabled = !isCoverOpen || activeIdx === totalPages - 1;
   }
 
   function applyStackState(activeIdx, turningIdx = -1, direction = 0) {
@@ -193,9 +187,6 @@
     });
   });
 
-  prevBtn?.addEventListener('click', () => navigateToPage(currentPage - 1));
-  nextBtn?.addEventListener('click', () => navigateToPage(currentPage + 1));
-
   pages.forEach((page, idx) => {
     page.addEventListener('click', (e) => {
       if (!isCoverOpen) return;
@@ -211,7 +202,7 @@
   });
 
   /* ==========================================================================
-     3A. COVER CORNER CARD SNAPPY 3D SPRING + MAGNETIC TILT (COVER ONLY)
+     3A. COVER CORNER CARD SNAPPY 3D SPRING + MAGNETIC TILT (UNTOUCHED)
      ========================================================================== */
   const coverCornerWrap = document.querySelector('.interactive-cover-corner');
   const coverCornerCard = coverCornerWrap?.querySelector('.cover-corner-card');
@@ -233,7 +224,6 @@
     let cornerActive = false;
     let cornerRafId = null;
 
-    // Snappy spring + slight damping for crisp magnetic response
     const STIFFNESS = 0.22;
     const DAMPING = 0.72;
 
@@ -360,25 +350,42 @@
   }
 
   /* ==========================================================================
-     3B. SMOOTH rAF + LERP 3D MOTION FOR INNER PHOTO CARDS
+     3B. SMOOTH rAF + LERP 3D MOTION FOR PHOTO CARDS (HOME POP-OUT ENHANCED)
      ========================================================================== */
-  const LERP_FACTOR = 0.14;
+  const LERP_FACTOR = 0.15;
   const MAX_TILT_X = 11;
   const MAX_TILT_Y = 14;
-  const POP_Z_PX = coarsePointerQuery.matches ? 24 : 52;
-  const POP_SCALE = coarsePointerQuery.matches ? 1.02 : 1.035;
 
   document.querySelectorAll('.interactive-photo-card').forEach((card) => {
+    const isHome = card.classList.contains('home-photo');
     const isLeft = card.dataset.side === 'left';
-    const restState = {
-      x: isLeft ? -7 : 7,
-      y: 4,
-      z: coarsePointerQuery.matches ? -12 : -30,
-      rx: 3,
-      ry: isLeft ? 9 : -9,
-      rz: isLeft ? -2.2 : 2.2,
-      scale: coarsePointerQuery.matches ? 0.985 : 0.965
-    };
+
+    const popZ = isHome
+      ? (coarsePointerQuery.matches ? 36 : 78)
+      : (coarsePointerQuery.matches ? 24 : 52);
+    const popScale = isHome
+      ? (coarsePointerQuery.matches ? 1.03 : 1.045)
+      : (coarsePointerQuery.matches ? 1.02 : 1.035);
+
+    const restState = isHome
+      ? {
+          x: coarsePointerQuery.matches ? 0 : -12,
+          y: 3,
+          z: coarsePointerQuery.matches ? -12 : -28,
+          rx: 3,
+          ry: coarsePointerQuery.matches ? 0 : -8,
+          rz: coarsePointerQuery.matches ? 0 : 1.8,
+          scale: coarsePointerQuery.matches ? 0.985 : 0.965
+        }
+      : {
+          x: isLeft ? -7 : 7,
+          y: 4,
+          z: coarsePointerQuery.matches ? -12 : -30,
+          rx: 3,
+          ry: isLeft ? 9 : -9,
+          rz: isLeft ? -2.2 : 2.2,
+          scale: coarsePointerQuery.matches ? 0.985 : 0.965
+        };
 
     const target = { ...restState };
     const current = { ...restState };
@@ -396,13 +403,13 @@
     }
 
     function setTargetPopped(rx = 0, ry = 0) {
-      target.x = 0;
-      target.y = -4.5;
-      target.z = POP_Z_PX;
+      target.x = isHome && !coarsePointerQuery.matches ? -8 : 0;
+      target.y = isHome ? -6 : -4.5;
+      target.z = popZ;
       target.rx = rx;
       target.ry = ry;
       target.rz = 0;
-      target.scale = POP_SCALE;
+      target.scale = popScale;
     }
 
     function applyTransformNow() {
