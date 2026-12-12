@@ -220,11 +220,11 @@
     const coverRest = {
       x: 0,
       y: 0,
-      z: -10,
-      rx: 4,
-      ry: -6,
-      rz: -2,
-      scale: 0.98
+      z: -8,
+      rx: 3,
+      ry: -4,
+      rz: -1.5,
+      scale: 0.985
     };
     const coverTarget = { ...coverRest };
     const coverCurrent = { ...coverRest };
@@ -285,12 +285,12 @@
       const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
       const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
       coverTarget.x = 0;
-      coverTarget.y = -4;
-      coverTarget.z = 36;
-      coverTarget.rx = -ny * 18;
-      coverTarget.ry = nx * 22;
+      coverTarget.y = -3.5;
+      coverTarget.z = 28;
+      coverTarget.rx = -ny * 14;
+      coverTarget.ry = nx * 18;
       coverTarget.rz = 0;
-      coverTarget.scale = 1.03;
+      coverTarget.scale = 1.025;
       startCoverLoop();
     }
 
@@ -319,7 +319,7 @@
       if (reducedMotionQuery.matches) return;
       coverActive = true;
       coverPortraitWrap.classList.add('is-hovered');
-      Object.assign(coverTarget, { x: 0, y: -4, z: 36, rx: 0, ry: 0, rz: 0, scale: 1.03 });
+      Object.assign(coverTarget, { x: 0, y: -3.5, z: 28, rx: 0, ry: 0, rz: 0, scale: 1.025 });
       startCoverLoop();
     });
 
