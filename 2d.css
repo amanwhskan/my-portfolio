@@ -13,13 +13,13 @@
   --line: #475569;
   --border: rgba(255, 255, 255, 0.09);
 
-  /* Tactile Book Cover Palette */
-  --cover-cream: #f4efe6;
-  --cover-cream-deep: #ebe3d5;
-  --cover-ink: #141413;
+  /* Clean Warm Off-White / Cream Cover Palette */
+  --cover-cream: #f5f0e6;
+  --cover-cream-deep: #ece3d3;
+  --cover-ink: #151413;
   --cover-muted: #57534e;
   --cover-orange: #ff5a1f;
-  --cover-orange-glow: rgba(255, 90, 31, 0.35);
+  --cover-orange-glow: rgba(255, 90, 31, 0.28);
 
   --cover-duration: 0.92s;
   --flip-duration: 0.82s;
@@ -286,7 +286,7 @@ body:not(.cover-closed) .container {
 }
 
 /* ==========================================================================
-   TACTILE BOOK COVER (SCOPED STRICTLY TO COVER PAGE)
+   CLEAN WARM CREAM BOOK COVER (SCOPED STRICTLY TO COVER PAGE)
    ========================================================================== */
 .book-cover {
   position: absolute;
@@ -322,84 +322,13 @@ body:not(.cover-closed) .container {
 }
 
 .cover-front {
-  background:
-    radial-gradient(circle at 18% 22%, rgba(255, 90, 31, 0.1), transparent 38%),
-    linear-gradient(165deg, var(--cover-cream) 0%, var(--cover-cream-deep) 100%);
+  background: linear-gradient(165deg, var(--cover-cream) 0%, var(--cover-cream-deep) 100%);
   color: var(--cover-ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 2.4rem 4.5% 2.4rem 5.2%;
-  border: 0.12rem solid rgba(20, 20, 19, 0.12);
-}
-
-/* Split-tone right panel & geometric rings/shapes/lines on cover */
-.cover-split-right {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 44%;
-  background: linear-gradient(175deg, #162033 0%, #0f172a 100%);
-  clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.cover-ring-outer {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(31rem, 38vw, 46rem);
-  height: clamp(31rem, 38vw, 46rem);
-  border-radius: 50%;
-  border: 0.18rem solid rgba(255, 90, 31, 0.36);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.cover-ring-inner {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(-12deg);
-  width: clamp(25rem, 31vw, 38rem);
-  height: clamp(25rem, 31vw, 38rem);
-  border-radius: 50%;
-  border: 0.14rem dashed rgba(0, 238, 255, 0.36);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.cover-geo-pill {
-  position: absolute;
-  right: 6%;
-  top: 19%;
-  width: clamp(11rem, 15vw, 19rem);
-  height: clamp(3.6rem, 4.6vw, 5.4rem);
-  border-radius: 5rem;
-  background: rgba(255, 90, 31, 0.2);
-  border: 0.14rem solid rgba(255, 90, 31, 0.5);
-  transform: rotate(-8deg);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.cover-rule-line {
-  position: absolute;
-  left: 5.2%;
-  right: 4.5%;
-  top: 50%;
-  height: 0.12rem;
-  background: linear-gradient(
-    90deg,
-    rgba(20, 20, 19, 0.24) 0%,
-    rgba(255, 90, 31, 0.5) 50%,
-    rgba(0, 238, 255, 0.4) 100%
-  );
-  z-index: 2;
-  pointer-events: none;
+  border: 0.12rem solid rgba(21, 20, 19, 0.12);
 }
 
 /* Spine crease shadow on cover */
@@ -412,8 +341,8 @@ body:not(.cover-closed) .container {
   width: 7.5rem;
   background: linear-gradient(
     90deg,
-    rgba(20, 20, 19, 0.34) 0%,
-    rgba(20, 20, 19, 0.12) 48%,
+    rgba(21, 20, 19, 0.28) 0%,
+    rgba(21, 20, 19, 0.1) 48%,
     transparent 100%
   );
   pointer-events: none;
@@ -422,7 +351,7 @@ body:not(.cover-closed) .container {
 
 .cover-back {
   transform: rotateY(180deg);
-  background: linear-gradient(270deg, rgba(20, 20, 19, 0.45) 0%, #23201d 22%, #171513 100%);
+  background: linear-gradient(270deg, rgba(21, 20, 19, 0.45) 0%, #23201d 22%, #171513 100%);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -441,24 +370,20 @@ body:not(.cover-closed) .container {
 .cover-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 1.3rem;
+  padding: 0.5rem 1.35rem;
   border-radius: 5rem;
   background: var(--cover-ink);
   color: var(--cover-cream);
   font-size: 1.2rem;
   font-weight: 600;
-  letter-spacing: 0.04rem;
+  letter-spacing: 0.12rem;
 }
 
 .cover-edition {
   font-size: 1.2rem;
   font-weight: 700;
-  letter-spacing: 0.18rem;
-  color: var(--accent);
-  background: rgba(15, 23, 42, 0.88);
-  padding: 0.45rem 1.1rem;
-  border-radius: 5rem;
-  border: 0.1rem solid rgba(0, 238, 255, 0.25);
+  letter-spacing: 0.2rem;
+  color: var(--cover-orange);
 }
 
 .cover-stage {
@@ -472,7 +397,7 @@ body:not(.cover-closed) .container {
   perspective: 1300px;
 }
 
-/* Graphic burst behind centered portrait */
+/* Warm orange graphic accent behind middle photo */
 .cover-orange-star {
   position: absolute;
   left: 50%;
@@ -487,23 +412,24 @@ body:not(.cover-closed) .container {
     38% 100%, 33% 73%, 6% 78%, 22% 53%,
     4% 29%, 31% 31%
   );
-  filter: drop-shadow(0 1.4rem 2.8rem var(--cover-orange-glow));
-  z-index: 3;
+  filter: drop-shadow(0 1.4rem 2.6rem var(--cover-orange-glow));
+  z-index: 2;
   pointer-events: none;
 }
 
-/* Oversized condensed display text with crisp contrast on both cream & dark split zones */
+/* Sharp display typography with name & role */
 .cover-display-title {
   position: relative;
-  z-index: 4;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   font-family: "Bebas Neue", "Poppins", sans-serif;
-  font-size: clamp(6.6rem, 12.2vw, 15.8rem);
+  font-size: clamp(6.8rem, 12.8vw, 16.5rem);
   line-height: 0.86;
   letter-spacing: 0.025em;
+  color: var(--cover-ink);
   user-select: none;
   pointer-events: none;
 }
@@ -512,29 +438,18 @@ body:not(.cover-closed) .container {
   font-size: 0.34em;
   line-height: 1.05;
   letter-spacing: 0.24em;
-  color: #ff6b35;
-  text-shadow: 0 0.2rem 1rem rgba(15, 23, 42, 0.45);
+  color: var(--cover-orange);
   margin-bottom: 0.35rem;
 }
 
-.cover-display-title .line-top,
-.cover-display-title .line-bottom {
-  color: var(--cover-cream);
-  -webkit-text-stroke: 0.022em var(--cover-ink);
-  paint-order: stroke fill;
-  text-shadow:
-    0 0.35rem 1.4rem rgba(2, 6, 23, 0.55),
-    0.04em 0.04em 0 rgba(20, 20, 19, 0.35);
-}
-
-/* Horizontally centered 3D pop-out stage over headline & geometric rings */
+/* Centered photo with subtle 3D depth & hover tilt */
 .cover-portrait-wrap {
   position: absolute;
   left: 50%;
   top: 52%;
   transform: translate(-50%, -50%);
-  z-index: 7;
-  width: clamp(19.5rem, 22.5vw, 27.5rem);
+  z-index: 6;
+  width: clamp(19.5rem, 22vw, 27rem);
   perspective: 1100px;
   cursor: pointer;
 }
@@ -542,155 +457,43 @@ body:not(.cover-closed) .container {
 .cover-popout-3d {
   position: relative;
   width: 100%;
-  padding-top: 2.2rem;
-  transform-style: preserve-3d;
-  transform: translate3d(0, 0, -10px) rotateX(4deg) rotateY(-6deg) rotateZ(-2deg) scale(0.98);
+  aspect-ratio: 4 / 5;
+  border-radius: 1.6rem;
+  overflow: hidden;
+  background: var(--cover-cream);
+  border: 0.24rem solid var(--cover-ink);
+  box-shadow:
+    0.85rem 0.95rem 0 var(--cover-orange),
+    0 1.8rem 3.4rem rgba(21, 20, 19, 0.24);
+  transform: translate3d(0, 0, -8px) rotateX(3deg) rotateY(-4deg) rotateZ(-1.5deg) scale(0.985);
   will-change: transform;
-  transition: transform 0.5s var(--photo-pop-ease);
+  transition:
+    transform 0.48s var(--photo-pop-ease),
+    box-shadow 0.48s var(--photo-pop-ease);
 }
 
 .cover-portrait-wrap:hover .cover-popout-3d,
 .cover-portrait-wrap.is-hovered .cover-popout-3d,
 .cover-portrait-wrap:focus-visible .cover-popout-3d {
-  transform: translate3d(0, -0.4rem, 36px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.03);
-}
-
-/* Bold dark-slate & orange 3D backdrop badge behind subject */
-.cover-3d-backdrop {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 4.7;
-  border-radius: 1.8rem;
-  background: linear-gradient(155deg, rgba(15, 23, 42, 0.96) 0%, rgba(22, 32, 51, 0.98) 100%);
-  border: 0.14rem solid rgba(0, 238, 255, 0.36);
+  transform: translate3d(0, -0.35rem, 28px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.025);
   box-shadow:
-    1rem 1.1rem 0 var(--cover-orange),
-    1.5rem 2.2rem 3.8rem rgba(2, 6, 23, 0.45);
-  transform: translateZ(-12px);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0.7rem 1rem;
-  overflow: hidden;
-  transition: box-shadow 0.5s var(--photo-pop-ease), border-color 0.5s var(--photo-pop-ease);
+    1.05rem 1.15rem 0 var(--cover-orange),
+    0 2.4rem 4.2rem rgba(21, 20, 19, 0.32);
 }
 
-.cover-portrait-wrap:hover .cover-3d-backdrop,
-.cover-portrait-wrap.is-hovered .cover-3d-backdrop,
-.cover-portrait-wrap:focus-visible .cover-3d-backdrop {
-  border-color: rgba(0, 238, 255, 0.62);
-  box-shadow:
-    1.2rem 1.35rem 0 var(--cover-orange),
-    2rem 3rem 4.8rem rgba(2, 6, 23, 0.65);
-}
-
-.cover-3d-backdrop::before {
-  content: '';
-  position: absolute;
-  inset: 0.65rem 0.65rem 2.2rem;
-  border-radius: 1.2rem;
-  background: radial-gradient(circle at 50% 25%, rgba(0, 238, 255, 0.14), rgba(15, 23, 42, 0.42));
-}
-
-.cover-3d-tag {
-  position: relative;
-  z-index: 2;
-  font-family: "Bebas Neue", "Poppins", sans-serif;
-  font-size: 1.35rem;
-  letter-spacing: 0.18rem;
-  color: var(--accent);
-}
-
-/* Pop-out subject layer */
-.cover-3d-subject {
-  position: relative;
-  margin-top: -102%;
-  margin-inline: auto;
-  width: 92%;
-  transform: translateZ(26px) translateY(-1.4rem);
-  filter: drop-shadow(0 1.8rem 2.4rem rgba(2, 6, 23, 0.55));
-}
-
-/* Default photo mode fallback (regular image inside framed container) */
-.photo-media-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 1.1rem;
-  overflow: hidden;
-  background: #0b1324;
-}
-
-.photo-media-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(0, 238, 255, 0.12) 0%, rgba(15, 23, 42, 0.34) 62%, rgba(2, 6, 23, 0.76) 100%),
-    linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.58) 100%);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  transition: opacity 0.52s var(--photo-pop-ease);
-}
-
-.photo-media-frame img {
+.cover-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
   display: block;
-  filter: contrast(0.92) saturate(0.56) brightness(0.76);
-  transition: filter 0.55s var(--photo-pop-ease), transform 0.55s var(--photo-pop-ease);
+  transition: transform 0.5s var(--photo-pop-ease);
 }
 
-.cover-media-frame {
-  border-radius: 1.2rem 1.2rem 0.7rem 0.7rem;
-  border: 0.28rem solid rgba(15, 23, 42, 0.92);
-  box-shadow:
-    0 0 0 0.08rem rgba(0, 238, 255, 0.25),
-    0 1.2rem 2.4rem rgba(2, 6, 23, 0.45);
-}
-
-.cover-portrait-wrap:hover .cover-media-frame img,
-.cover-portrait-wrap.is-hovered .cover-media-frame img,
-.cover-portrait-wrap:focus-visible .cover-media-frame img {
-  filter: contrast(1.02) saturate(0.95) brightness(0.96);
-}
-
-/* Transparent cutout mode on cover (data-photo-mode="cutout") */
-.cover-portrait-wrap[data-photo-mode="cutout"] .cover-3d-backdrop {
-  background: radial-gradient(circle at 50% 35%, rgba(0, 238, 255, 0.16), rgba(15, 23, 42, 0.94));
-}
-
-.cover-portrait-wrap[data-photo-mode="cutout"] .cover-3d-subject {
-  margin-top: -106%;
-  width: 98%;
-  transform: translateZ(34px) translateY(-1.8rem);
-  filter:
-    drop-shadow(0 2rem 2.6rem rgba(2, 6, 23, 0.65))
-    drop-shadow(0 0 1.6rem rgba(0, 238, 255, 0.18));
-}
-
-.cover-portrait-wrap[data-photo-mode="cutout"] .cover-media-frame {
-  aspect-ratio: auto;
-  height: clamp(21rem, 25vw, 29.5rem);
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  overflow: visible;
-}
-
-.cover-portrait-wrap[data-photo-mode="cutout"] .cover-media-frame::after {
-  display: none;
-}
-
-.cover-portrait-wrap[data-photo-mode="cutout"] .cover-media-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-  filter: contrast(1.04) saturate(1.02) brightness(0.98);
+.cover-portrait-wrap:hover .cover-portrait-img,
+.cover-portrait-wrap.is-hovered .cover-portrait-img,
+.cover-portrait-wrap:focus-visible .cover-portrait-img {
+  transform: scale(1.03);
 }
 
 .cover-footer {
@@ -700,16 +503,8 @@ body:not(.cover-closed) .container {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  padding: 1.1rem 1.4rem 0.2rem;
-  border-top: 0.1rem solid rgba(20, 20, 19, 0.16);
-  background: linear-gradient(
-    90deg,
-    rgba(244, 239, 230, 0.94) 0%,
-    rgba(244, 239, 230, 0.88) 54%,
-    rgba(15, 23, 42, 0.92) 56%,
-    rgba(15, 23, 42, 0.96) 100%
-  );
-  border-radius: 0 0 1.4rem 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 0.1rem solid rgba(21, 20, 19, 0.14);
 }
 
 .cover-kicker {
@@ -1120,6 +915,37 @@ body:not(.cover-closed) .container {
   opacity: 0.18;
 }
 
+.photo-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #0b1324;
+}
+
+.photo-media-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 238, 255, 0.12) 0%, rgba(15, 23, 42, 0.34) 62%, rgba(2, 6, 23, 0.76) 100%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.58) 100%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 0.52s var(--photo-pop-ease);
+}
+
+.photo-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: contrast(0.92) saturate(0.56) brightness(0.76);
+  transition: filter 0.55s var(--photo-pop-ease), transform 0.55s var(--photo-pop-ease);
+}
+
 .scrapbook-label {
   margin-top: 0.7rem;
   display: flex;
@@ -1405,15 +1231,9 @@ body:not(.cover-closed) .container {
   .book-cover,
   .book-cover.is-open,
   .cover-front::before,
-  .cover-split-right,
-  .cover-ring-outer,
-  .cover-ring-inner,
-  .cover-geo-pill,
-  .cover-rule-line,
   .cover-portrait-wrap,
   .cover-popout-3d,
-  .cover-3d-backdrop,
-  .cover-3d-subject,
+  .cover-portrait-img,
   .img-box,
   .img-box.home-photo,
   .img-box.about-photo,
@@ -1481,51 +1301,22 @@ body:not(.cover-closed) .container {
     padding: 0.4rem 0.65rem;
   }
 
-  .cover-split-right {
-    width: 100%;
-    height: 42%;
-    top: auto;
-    bottom: 0;
-    clip-path: polygon(0% 18%, 100% 0%, 100% 100%, 0% 100%);
-  }
-
-  .cover-geo-pill {
-    right: 5%;
-    top: 13%;
-  }
-
   .cover-display-title {
-    font-size: clamp(5rem, 13.5vw, 8.8rem);
+    font-size: clamp(5.2rem, 14vw, 9rem);
   }
 
   .cover-portrait-wrap {
     width: clamp(15rem, 34vw, 20rem);
   }
 
-  .cover-portrait-wrap[data-photo-mode="cutout"] .cover-media-frame {
-    height: clamp(16rem, 28vw, 22rem);
-  }
-
   .cover-popout-3d {
-    padding-top: 1.4rem;
-    transform: rotateX(2deg) rotateY(-3deg) rotateZ(-1.5deg);
-  }
-
-  .cover-3d-backdrop {
-    box-shadow:
-      0.6rem 0.7rem 0 var(--cover-orange),
-      0.9rem 1.4rem 2.4rem rgba(2, 6, 23, 0.35);
-  }
-
-  .cover-3d-subject {
-    transform: translateZ(16px) translateY(-0.9rem);
+    transform: translate3d(0, 0, -6px) rotateX(2deg) rotateY(-3deg) rotateZ(-1.5deg) scale(0.985);
   }
 
   .cover-footer {
     flex-direction: column;
     align-items: flex-start;
     gap: 1.1rem;
-    background: rgba(244, 239, 230, 0.96);
   }
 
   .cover-cta-group {
