@@ -24,6 +24,7 @@
   --cover-duration: 0.92s;
   --flip-duration: 0.82s;
   --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --photo-pop-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -514,10 +515,11 @@ body:not(.cover-closed) .container {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 35%, rgba(0, 238, 255, 0.08) 0%, rgba(15, 23, 42, 0.24) 62%, rgba(2, 6, 23, 0.68) 100%),
-    linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.52) 100%);
+    radial-gradient(circle at 50% 35%, rgba(0, 238, 255, 0.12) 0%, rgba(15, 23, 42, 0.34) 62%, rgba(2, 6, 23, 0.76) 100%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.58) 100%);
   mix-blend-mode: multiply;
   pointer-events: none;
+  transition: opacity 0.52s var(--photo-pop-ease);
 }
 
 .photo-media-frame img {
@@ -526,8 +528,8 @@ body:not(.cover-closed) .container {
   object-fit: cover;
   object-position: top center;
   display: block;
-  filter: contrast(0.94) saturate(0.68) brightness(0.84);
-  transition: filter 0.35s ease, transform 0.35s ease;
+  filter: contrast(0.92) saturate(0.56) brightness(0.76);
+  transition: filter 0.55s var(--photo-pop-ease), transform 0.55s var(--photo-pop-ease);
 }
 
 .cover-media-frame {
@@ -871,67 +873,124 @@ body:not(.cover-closed) .container {
   transform: translateY(-0.2rem);
 }
 
+/* 3D perspective stage for right/left photo cards */
 .img-wrap {
   display: flex;
   justify-content: center;
+  perspective: 1200px;
 }
 
-/* Dark glass/slate card frame on inner pages blended with navy & cyan */
+/* Resting/tucked state: recessed in 3D, soft dark/cyan blend, subtle visibility */
 .img-box {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
   position: relative;
   width: clamp(23rem, 24vw, 29rem);
-  background: linear-gradient(160deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.78) 100%);
-  backdrop-filter: blur(14px);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.76) 0%, rgba(22, 32, 51, 0.72) 100%);
+  backdrop-filter: blur(12px);
   padding: 0.85rem 0.85rem 2.1rem;
   border-radius: 1.5rem 1.5rem 0.8rem 0.8rem;
-  border: 0.12rem solid rgba(0, 238, 255, 0.22);
+  border: 0.12rem solid rgba(0, 238, 255, 0.14);
   box-shadow:
-    0.7rem 0.7rem 0 rgba(0, 238, 255, 0.14),
-    0 2rem 4rem rgba(2, 6, 23, 0.65);
-  transform: rotate(2deg);
+    0.35rem 0.35rem 0 rgba(0, 238, 255, 0.08),
+    0 1rem 2.4rem rgba(2, 6, 23, 0.45);
+  transform: translate3d(0.6rem, 0.35rem, -28px) rotateY(-8deg) rotateX(3deg) rotateZ(2deg) scale(0.965);
+  transform-style: preserve-3d;
+  opacity: 0.84;
+  cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.img-box:hover {
-  transform: rotate(0deg) translateY(-0.2rem);
-  border-color: rgba(0, 238, 255, 0.42);
-  box-shadow:
-    0.85rem 0.85rem 0 rgba(0, 238, 255, 0.22),
-    0 2.4rem 4.6rem rgba(2, 6, 23, 0.72);
-}
-
-.img-box:hover .photo-media-frame img {
-  filter: contrast(0.97) saturate(0.75) brightness(0.9);
+  transition:
+    transform 0.55s var(--photo-pop-ease),
+    box-shadow 0.55s var(--photo-pop-ease),
+    border-color 0.5s var(--photo-pop-ease),
+    background 0.5s var(--photo-pop-ease),
+    opacity 0.5s var(--photo-pop-ease);
 }
 
 .img-box.home-photo {
   width: clamp(28rem, 31vw, 37rem);
-  transform: rotate(2.4deg);
+  transform: translate3d(0.7rem, 0.4rem, -30px) rotateY(-9deg) rotateX(3deg) rotateZ(2.2deg) scale(0.965);
 }
 
 .img-box.about-photo {
-  transform: rotate(-2.4deg);
-  border-color: rgba(56, 189, 248, 0.24);
+  border-color: rgba(56, 189, 248, 0.14);
   box-shadow:
-    -0.7rem 0.7rem 0 rgba(56, 189, 248, 0.16),
-    0 2rem 4rem rgba(2, 6, 23, 0.65);
+    -0.35rem 0.35rem 0 rgba(56, 189, 248, 0.08),
+    0 1rem 2.4rem rgba(2, 6, 23, 0.45);
+  transform: translate3d(-0.7rem, 0.4rem, -30px) rotateY(9deg) rotateX(3deg) rotateZ(-2.2deg) scale(0.965);
 }
 
-.img-box.about-photo:hover {
-  border-color: rgba(56, 189, 248, 0.44);
+/* Vivid 3D pop-up state on hover, focus, or touch toggle */
+.img-box:hover,
+.img-box:focus-visible,
+.img-box.is-popped {
+  opacity: 1;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.92) 100%);
+  border-color: rgba(0, 238, 255, 0.55);
   box-shadow:
-    -0.85rem 0.85rem 0 rgba(56, 189, 248, 0.24),
-    0 2.4rem 4.6rem rgba(2, 6, 23, 0.72);
+    0.9rem 1rem 0 rgba(0, 238, 255, 0.24),
+    0 2.8rem 5.8rem rgba(2, 6, 23, 0.85),
+    0 0 3.2rem rgba(0, 238, 255, 0.16);
+  transform: translate3d(0, -0.45rem, 48px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(0deg) scale(1.03);
+}
+
+.img-box.about-photo:hover,
+.img-box.about-photo:focus-visible,
+.img-box.about-photo.is-popped {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow:
+    -0.9rem 1rem 0 rgba(56, 189, 248, 0.24),
+    0 2.8rem 5.8rem rgba(2, 6, 23, 0.85),
+    0 0 3.2rem rgba(56, 189, 248, 0.16);
+}
+
+.img-box:hover .photo-media-frame img,
+.img-box:focus-visible .photo-media-frame img,
+.img-box.is-popped .photo-media-frame img {
+  filter: contrast(1.04) saturate(1.06) brightness(1.02);
+  transform: scale(1.025);
+}
+
+.img-box:hover .photo-media-frame::after,
+.img-box:focus-visible .photo-media-frame::after,
+.img-box.is-popped .photo-media-frame::after {
+  opacity: 0.18;
 }
 
 .scrapbook-label {
   margin-top: 0.7rem;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
   font-family: "Bebas Neue", "Poppins", sans-serif;
   font-size: 1.45rem;
-  letter-spacing: 0.18rem;
+  letter-spacing: 0.16rem;
+  color: rgba(148, 163, 184, 0.78);
+  transition: color 0.45s var(--photo-pop-ease);
+}
+
+.photo-hint {
+  font-size: 1.1rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 5rem;
+  background: rgba(0, 238, 255, 0.1);
+  border: 0.08rem solid rgba(0, 238, 255, 0.24);
   color: var(--accent);
+  transition: background 0.45s var(--photo-pop-ease), color 0.45s var(--photo-pop-ease);
+}
+
+.img-box:hover .scrapbook-label,
+.img-box:focus-visible .scrapbook-label,
+.img-box.is-popped .scrapbook-label {
+  color: var(--accent);
+}
+
+.img-box:hover .photo-hint,
+.img-box:focus-visible .photo-hint,
+.img-box.is-popped .photo-hint {
+  background: var(--accent);
+  color: var(--bg-main);
 }
 
 .title {
@@ -1178,7 +1237,8 @@ body:not(.cover-closed) .container {
 
 /* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
-  .container {
+  .container,
+  .img-wrap {
     perspective: none;
   }
 
@@ -1193,14 +1253,25 @@ body:not(.cover-closed) .container {
   .cover-popout-3d,
   .cover-3d-backdrop,
   .cover-3d-subject,
+  .img-box,
+  .img-box.home-photo,
+  .img-box.about-photo,
+  .img-box:hover,
+  .img-box:focus-visible,
+  .img-box.is-popped,
+  .photo-media-frame::after,
   .photo-media-frame img,
   .page,
   .page-sheet,
   .page.flipped .page-sheet,
   .page-sheet::before {
     transform: none !important;
-    transition: opacity 0.18s ease !important;
+    transition: opacity 0.18s ease, filter 0.18s ease !important;
     animation: none !important;
+  }
+
+  .img-box {
+    opacity: 1;
   }
 
   .book-cover.is-open {
@@ -1307,7 +1378,15 @@ body:not(.cover-closed) .container {
   .img-box.home-photo,
   .img-box.about-photo {
     width: clamp(20rem, 48vw, 25rem);
-    transform: rotate(0deg);
+    opacity: 0.94;
+    transform: translate3d(0, 0, -12px) scale(0.985);
+  }
+
+  .img-box:hover,
+  .img-box:focus-visible,
+  .img-box.is-popped {
+    opacity: 1;
+    transform: translate3d(0, -0.3rem, 24px) scale(1.02);
   }
 
   .fields {
