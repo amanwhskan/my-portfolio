@@ -961,36 +961,18 @@ body:not(.cover-closed) .container {
   margin-top: 0.7rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
+  justify-content: center;
   font-family: "Bebas Neue", "Poppins", sans-serif;
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   letter-spacing: 0.16rem;
-  color: rgba(148, 163, 184, 0.78);
+  color: rgba(148, 163, 184, 0.82);
   transition: color 0.45s var(--photo-pop-ease);
-}
-
-.photo-hint {
-  font-size: 1.1rem;
-  padding: 0.15rem 0.65rem;
-  border-radius: 5rem;
-  background: rgba(0, 238, 255, 0.1);
-  border: 0.08rem solid rgba(0, 238, 255, 0.24);
-  color: var(--accent);
-  transition: background 0.45s var(--photo-pop-ease), color 0.45s var(--photo-pop-ease);
 }
 
 .img-box:hover .scrapbook-label,
 .img-box:focus-visible .scrapbook-label,
 .img-box.is-popped .scrapbook-label {
   color: var(--accent);
-}
-
-.img-box:hover .photo-hint,
-.img-box:focus-visible .photo-hint,
-.img-box.is-popped .photo-hint {
-  background: var(--accent);
-  color: var(--bg-main);
 }
 
 .title {
