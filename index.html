@@ -418,33 +418,46 @@
                 </form>
               </div>
 
-              <!-- State 3: Envelope Folding/Sending + Confirmation -->
+              <!-- State 3: Upgraded Obsidian Glass + Warm Coral/Gold 3D Confirmation -->
               <div class="connect-panel connect-sent-view" id="connect-sent-view" hidden>
-                <div class="envelope-stage" id="envelope-stage" aria-hidden="true">
-                  <div class="envelope-shadow"></div>
-                  <div class="envelope-body">
-                    <div class="envelope-letter">
-                      <span class="letter-line"></span>
-                      <span class="letter-line short"></span>
+                <div class="sent-glass-card" id="sent-glass-card">
+                  <div class="sent-shimmer-sweep" aria-hidden="true"></div>
+
+                  <div class="envelope-stage" id="envelope-stage" aria-hidden="true">
+                    <span class="pulse-ring ring-one"></span>
+                    <span class="pulse-ring ring-two"></span>
+
+                    <span class="spark spark-1"></span>
+                    <span class="spark spark-2"></span>
+                    <span class="spark spark-3"></span>
+                    <span class="spark spark-4"></span>
+                    <span class="spark spark-5"></span>
+                    <span class="spark spark-6"></span>
+
+                    <div class="envelope-shadow"></div>
+                    <div class="envelope-body">
+                      <div class="envelope-pocket"></div>
+                      <div class="envelope-flap"></div>
+                      <div class="envelope-seal"><i class="bx bx-check"></i></div>
                     </div>
-                    <div class="envelope-pocket"></div>
-                    <div class="envelope-flap"></div>
-                    <div class="envelope-seal"><i class="bx bx-check"></i></div>
                   </div>
-                </div>
 
-                <h2 class="connect-sent-title">Thank you for connecting</h2>
-                <p class="connect-sent-msg" id="sent-confirmation-text">
-                  Your message has been sent. I will get back to you as soon as possible.
-                </p>
+                  <div class="sent-letter-slip">
+                    <span class="sent-kicker-pill"><i class="bx bxs-check-shield"></i> Dispatched</span>
+                    <h2 class="connect-sent-title">Thank you for connecting</h2>
+                    <p class="connect-sent-msg" id="sent-confirmation-text">
+                      Your message has been sent. I will get back to you as soon as possible.
+                    </p>
 
-                <div class="connect-actions">
-                  <button type="button" class="btn btn-ghost" id="send-another-btn">
-                    <i class="bx bx-envelope"></i> Send Another Message
-                  </button>
-                  <button type="button" class="btn" id="done-thanks-btn">
-                    Back to Thank You
-                  </button>
+                    <div class="connect-actions sent-actions">
+                      <button type="button" class="btn sent-btn-ghost" id="send-another-btn">
+                        <i class="bx bx-envelope"></i> Send Another Message
+                      </button>
+                      <button type="button" class="btn sent-btn-primary" id="done-thanks-btn">
+                        Back to Thank You
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
