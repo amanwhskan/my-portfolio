@@ -882,8 +882,6 @@ body:not(.cover-closed) .container {
 
 /* Resting/tucked state: recessed in 3D, soft dark/cyan blend, subtle visibility */
 .img-box {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
   position: relative;
   width: clamp(23rem, 24vw, 29rem);
   background: linear-gradient(160deg, rgba(15, 23, 42, 0.76) 0%, rgba(22, 32, 51, 0.72) 100%);
@@ -894,14 +892,14 @@ body:not(.cover-closed) .container {
   box-shadow:
     0.35rem 0.35rem 0 rgba(0, 238, 255, 0.08),
     0 1rem 2.4rem rgba(2, 6, 23, 0.45);
-  transform: translate3d(0.6rem, 0.35rem, -28px) rotateY(-8deg) rotateX(3deg) rotateZ(2deg) scale(0.965);
+  transform: translate3d(7px, 4px, -30px) rotateX(3deg) rotateY(-9deg) rotateZ(2.2deg) scale(0.965);
   transform-style: preserve-3d;
+  will-change: transform;
   opacity: 0.84;
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    transform 0.55s var(--photo-pop-ease),
-    box-shadow 0.55s var(--photo-pop-ease),
+    box-shadow 0.5s var(--photo-pop-ease),
     border-color 0.5s var(--photo-pop-ease),
     background 0.5s var(--photo-pop-ease),
     opacity 0.5s var(--photo-pop-ease);
@@ -909,7 +907,6 @@ body:not(.cover-closed) .container {
 
 .img-box.home-photo {
   width: clamp(28rem, 31vw, 37rem);
-  transform: translate3d(0.7rem, 0.4rem, -30px) rotateY(-9deg) rotateX(3deg) rotateZ(2.2deg) scale(0.965);
 }
 
 .img-box.about-photo {
@@ -917,11 +914,12 @@ body:not(.cover-closed) .container {
   box-shadow:
     -0.35rem 0.35rem 0 rgba(56, 189, 248, 0.08),
     0 1rem 2.4rem rgba(2, 6, 23, 0.45);
-  transform: translate3d(-0.7rem, 0.4rem, -30px) rotateY(9deg) rotateX(3deg) rotateZ(-2.2deg) scale(0.965);
+  transform: translate3d(-7px, 4px, -30px) rotateX(3deg) rotateY(9deg) rotateZ(-2.2deg) scale(0.965);
 }
 
-/* Vivid 3D pop-up state on hover, focus, or touch toggle */
+/* Vivid 3D pop-up state driven by pointerenter / hover / focus / tap */
 .img-box:hover,
+.img-box.is-hovered,
 .img-box:focus-visible,
 .img-box.is-popped {
   opacity: 1;
@@ -931,10 +929,10 @@ body:not(.cover-closed) .container {
     0.9rem 1rem 0 rgba(0, 238, 255, 0.24),
     0 2.8rem 5.8rem rgba(2, 6, 23, 0.85),
     0 0 3.2rem rgba(0, 238, 255, 0.16);
-  transform: translate3d(0, -0.45rem, 48px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(0deg) scale(1.03);
 }
 
 .img-box.about-photo:hover,
+.img-box.about-photo.is-hovered,
 .img-box.about-photo:focus-visible,
 .img-box.about-photo.is-popped {
   border-color: rgba(56, 189, 248, 0.55);
@@ -945,6 +943,7 @@ body:not(.cover-closed) .container {
 }
 
 .img-box:hover .photo-media-frame img,
+.img-box.is-hovered .photo-media-frame img,
 .img-box:focus-visible .photo-media-frame img,
 .img-box.is-popped .photo-media-frame img {
   filter: contrast(1.04) saturate(1.06) brightness(1.02);
@@ -952,6 +951,7 @@ body:not(.cover-closed) .container {
 }
 
 .img-box:hover .photo-media-frame::after,
+.img-box.is-hovered .photo-media-frame::after,
 .img-box:focus-visible .photo-media-frame::after,
 .img-box.is-popped .photo-media-frame::after {
   opacity: 0.18;
@@ -970,6 +970,7 @@ body:not(.cover-closed) .container {
 }
 
 .img-box:hover .scrapbook-label,
+.img-box.is-hovered .scrapbook-label,
 .img-box:focus-visible .scrapbook-label,
 .img-box.is-popped .scrapbook-label {
   color: var(--accent);
@@ -1217,6 +1218,14 @@ body:not(.cover-closed) .container {
   text-align: center;
 }
 
+.form-status {
+  margin-top: 1rem;
+  font-size: 1.35rem;
+  text-align: center;
+  min-height: 2rem;
+  color: var(--accent);
+}
+
 /* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   .container,
@@ -1239,6 +1248,7 @@ body:not(.cover-closed) .container {
   .img-box.home-photo,
   .img-box.about-photo,
   .img-box:hover,
+  .img-box.is-hovered,
   .img-box:focus-visible,
   .img-box.is-popped,
   .photo-media-frame::after,
@@ -1248,6 +1258,7 @@ body:not(.cover-closed) .container {
   .page.flipped .page-sheet,
   .page-sheet::before {
     transform: none !important;
+    will-change: auto !important;
     transition: opacity 0.18s ease, filter 0.18s ease !important;
     animation: none !important;
   }
@@ -1365,6 +1376,7 @@ body:not(.cover-closed) .container {
   }
 
   .img-box:hover,
+  .img-box.is-hovered,
   .img-box:focus-visible,
   .img-box.is-popped {
     opacity: 1;
