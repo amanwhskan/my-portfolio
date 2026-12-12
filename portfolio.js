@@ -190,7 +190,7 @@
   pages.forEach((page, idx) => {
     page.addEventListener('click', (e) => {
       if (!isCoverOpen) return;
-      if (e.target.closest('a, button, input, textarea, .tab-box, .card, .project-card, .contact-form, .interactive-photo-card')) {
+      if (e.target.closest('a, button, input, textarea, .tab-box, .card, .project-card, .contact-form, .connect-flow-stage, .interactive-photo-card')) {
         return;
       }
       if (idx === currentPage && currentPage < totalPages - 1) {
@@ -350,7 +350,7 @@
   }
 
   /* ==========================================================================
-     3B. SMOOTH rAF + LERP 3D MOTION FOR PHOTO CARDS (HOME POP-OUT ENHANCED)
+     3B. SMOOTH rAF + LERP 3D MOTION FOR PHOTO CARDS
      ========================================================================== */
   const LERP_FACTOR = 0.15;
   const MAX_TILT_X = 11;
@@ -577,16 +577,124 @@
   });
 
   /* ==========================================================================
-     5. CONTACT FORM (BACKEND-READY PAYLOAD & FETCH HOOK)
+     5. LAST PAGE FLOW: THANK YOU -> LET'S CONNECT -> CONTACT & ENVELOPE SEND
      ========================================================================== */
+  /*
+   * HOW TO CONNECT TO YOUR EMAIL:
+   * Option A (Formspree - easiest): Replace YOUR_FORM_ID with your Formspree form ID
+   *   e.g. 'https://formspree.io/f/xyzabcdk' and set EMAIL_ENDPOINT_MODE = 'formspree'.
+   * Option B (Custom backend / serverless / EmailJS proxy): Set your endpoint URL in
+   *   EMAIL_ENDPOINT_URL and set EMAIL_ENDPOINT_MODE = 'json'.
+   */
+  const EMAIL_ENDPOINT_MODE = 'formspree'; // 'formspree' | 'json' | 'demo'
+  const EMAIL_ENDPOINT_URL = 'https://formspree.io/f/YOUR_FORM_ID';
+
+  const introView = document.getElementById('connect-intro-view');
+  const formView = document.getElementById('connect-form-view');
+  const sentView = document.getElementById('connect-sent-view');
+  const envelopeStage = document.getElementById('envelope-stage');
+
+  const letsConnectBtn = document.getElementById('lets-connect-btn');
+  const backToThanksBtn = document.getElementById('back-to-thanks-btn');
+  const sendAnotherBtn = document.getElementById('send-another-btn');
+  const doneThanksBtn = document.getElementById('done-thanks-btn');
+
   const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('contact-submit-btn');
   const formStatus = document.getElementById('form-status');
-  const BACKEND_CONTACT_URL = '/api/contact';
+  const sentConfirmationText = document.getElementById('sent-confirmation-text');
+
+  function showConnectView(viewName) {
+    const map = {
+      intro: introView,
+      form: formView,
+      sent: sentView
+    };
+
+    Object.entries(map).forEach(([key, el]) => {
+      if (!el) return;
+      const active = key === viewName;
+      el.hidden = !active;
+      el.classList.toggle('is-active', active);
+    });
+  }
+
+  function replayEnvelopeAnimation() {
+    if (!envelopeStage) return;
+    const clone = envelopeStage.cloneNode(true);
+    envelopeStage.parentNode?.replaceChild(clone, envelopeStage);
+  }
+
+  function setStatusMessage(msg, isError = false) {
+    if (!formStatus) return;
+    formStatus.textContent = msg;
+    formStatus.classList.toggle('is-error', isError);
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  async function sendMessageToEmail(payload, rawFormData) {
+    if (EMAIL_ENDPOINT_MODE === 'demo' || EMAIL_ENDPOINT_URL.includes('YOUR_FORM_ID')) {
+      // Simulated brief send delay until a real endpoint is configured
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      return { demo: true };
+    }
+
+    if (EMAIL_ENDPOINT_MODE === 'formspree') {
+      const response = await fetch(EMAIL_ENDPOINT_URL, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: rawFormData
+      });
+      if (!response.ok) {
+        throw new Error('Form service returned an error.');
+      }
+      return response.json().catch(() => ({}));
+    }
+
+    const response = await fetch(EMAIL_ENDPOINT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error('Could not deliver message.');
+    }
+    return response.json().catch(() => ({}));
+  }
+
+  letsConnectBtn?.addEventListener('click', () => {
+    setStatusMessage('', false);
+    showConnectView('form');
+    const firstInput = form?.querySelector('input[name="name"]');
+    firstInput?.focus({ preventScroll: true });
+  });
+
+  backToThanksBtn?.addEventListener('click', () => {
+    setStatusMessage('', false);
+    showConnectView('intro');
+  });
+
+  sendAnotherBtn?.addEventListener('click', () => {
+    setStatusMessage('', false);
+    showConnectView('form');
+  });
+
+  doneThanksBtn?.addEventListener('click', () => {
+    setStatusMessage('', false);
+    showConnectView('intro');
+  });
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    setStatusMessage('', false);
 
-    const submitBtn = form.querySelector('button[type="submit"]');
     const formData = new FormData(form);
     const payload = {
       name: String(formData.get('name') || '').trim(),
@@ -598,29 +706,32 @@
     };
 
     if (!payload.name || !payload.email || !payload.subject || !payload.message) {
-      if (formStatus) formStatus.textContent = 'Please fill out all required fields.';
+      setStatusMessage('Please fill in your name, email, subject, and message.', true);
+      return;
+    }
+
+    if (!isValidEmail(payload.email)) {
+      setStatusMessage('Please enter a valid email address.', true);
       return;
     }
 
     if (submitBtn) submitBtn.disabled = true;
-    if (formStatus) formStatus.textContent = 'Sending message...';
+    setStatusMessage('Sending your message...', false);
 
     try {
-      // const response = await fetch(BACKEND_CONTACT_URL, {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(payload)
-      // });
-      // if (!response.ok) throw new Error('Request failed');
-
-      if (formStatus) {
-        formStatus.textContent = `Message ready for ${BACKEND_CONTACT_URL}. Connect your backend endpoint when ready.`;
-      }
+      const result = await sendMessageToEmail(payload, formData);
       form.reset();
-    } catch (_err) {
-      if (formStatus) {
-        formStatus.textContent = 'Could not send message right now. Please try again.';
+      setStatusMessage('', false);
+      showConnectView('sent');
+      replayEnvelopeAnimation();
+
+      if (sentConfirmationText) {
+        sentConfirmationText.textContent = result?.demo
+          ? `Thanks, ${payload.name}! Your note on "${payload.subject}" is ready—plug in your Formspree/email endpoint in portfolio.js to deliver straight to your inbox.`
+          : `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to my inbox.`;
       }
+    } catch (_err) {
+      setStatusMessage('Could not send your message right now. Please check your connection or endpoint and try again.', true);
     } finally {
       if (submitBtn) submitBtn.disabled = false;
     }
