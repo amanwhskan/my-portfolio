@@ -211,134 +211,150 @@
   });
 
   /* ==========================================================================
-     3A. COVER PORTRAIT SUBTLE 3D DEPTH & HOVER TILT (COVER ONLY)
+     3A. COVER CORNER CARD SNAPPY 3D SPRING + MAGNETIC TILT (COVER ONLY)
      ========================================================================== */
-  const coverPortraitWrap = document.querySelector('.interactive-cover-portrait');
-  const coverPopout3d = coverPortraitWrap?.querySelector('.cover-popout-3d');
+  const coverCornerWrap = document.querySelector('.interactive-cover-corner');
+  const coverCornerCard = coverCornerWrap?.querySelector('.cover-corner-card');
 
-  if (coverPortraitWrap && coverPopout3d) {
-    const coverRest = {
+  if (coverCornerWrap && coverCornerCard) {
+    const cornerRest = {
       x: 0,
       y: 0,
-      z: -8,
-      rx: 3,
+      z: 6,
+      rx: 2.5,
       ry: -4,
-      rz: -1.5,
+      rz: 2,
       scale: 0.985
     };
-    const coverTarget = { ...coverRest };
-    const coverCurrent = { ...coverRest };
-    let coverActive = false;
-    let coverRafId = null;
+    const cornerTarget = { ...cornerRest };
+    const cornerCurrent = { ...cornerRest };
+    const cornerVel = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, scale: 0 };
 
-    function applyCoverTransform() {
-      coverPopout3d.style.transform =
-        `translate3d(${coverCurrent.x.toFixed(2)}px, ${coverCurrent.y.toFixed(2)}px, ${coverCurrent.z.toFixed(2)}px) ` +
-        `rotateX(${coverCurrent.rx.toFixed(2)}deg) rotateY(${coverCurrent.ry.toFixed(2)}deg) rotateZ(${coverCurrent.rz.toFixed(2)}deg) ` +
-        `scale(${coverCurrent.scale.toFixed(4)})`;
+    let cornerActive = false;
+    let cornerRafId = null;
+
+    // Snappy spring + slight damping for crisp magnetic response
+    const STIFFNESS = 0.22;
+    const DAMPING = 0.72;
+
+    function applyCornerTransform() {
+      coverCornerCard.style.transform =
+        `translate3d(${cornerCurrent.x.toFixed(2)}px, ${cornerCurrent.y.toFixed(2)}px, ${cornerCurrent.z.toFixed(2)}px) ` +
+        `rotateX(${cornerCurrent.rx.toFixed(2)}deg) rotateY(${cornerCurrent.ry.toFixed(2)}deg) rotateZ(${cornerCurrent.rz.toFixed(2)}deg) ` +
+        `scale(${cornerCurrent.scale.toFixed(4)})`;
     }
 
-    function tickCover() {
+    function stepSpringField(key) {
+      const force = (cornerTarget[key] - cornerCurrent[key]) * STIFFNESS;
+      cornerVel[key] = (cornerVel[key] + force) * DAMPING;
+      cornerCurrent[key] += cornerVel[key];
+    }
+
+    function tickCorner() {
       if (reducedMotionQuery.matches) {
-        coverPopout3d.style.transform = '';
-        coverRafId = null;
+        coverCornerCard.style.transform = '';
+        cornerRafId = null;
         return;
       }
 
-      coverCurrent.x += (coverTarget.x - coverCurrent.x) * 0.14;
-      coverCurrent.y += (coverTarget.y - coverCurrent.y) * 0.14;
-      coverCurrent.z += (coverTarget.z - coverCurrent.z) * 0.14;
-      coverCurrent.rx += (coverTarget.rx - coverCurrent.rx) * 0.14;
-      coverCurrent.ry += (coverTarget.ry - coverCurrent.ry) * 0.14;
-      coverCurrent.rz += (coverTarget.rz - coverCurrent.rz) * 0.14;
-      coverCurrent.scale += (coverTarget.scale - coverCurrent.scale) * 0.14;
+      stepSpringField('x');
+      stepSpringField('y');
+      stepSpringField('z');
+      stepSpringField('rx');
+      stepSpringField('ry');
+      stepSpringField('rz');
+      stepSpringField('scale');
 
-      applyCoverTransform();
+      applyCornerTransform();
 
       const settled =
-        Math.abs(coverTarget.x - coverCurrent.x) < 0.04 &&
-        Math.abs(coverTarget.y - coverCurrent.y) < 0.04 &&
-        Math.abs(coverTarget.z - coverCurrent.z) < 0.08 &&
-        Math.abs(coverTarget.rx - coverCurrent.rx) < 0.04 &&
-        Math.abs(coverTarget.ry - coverCurrent.ry) < 0.04 &&
-        Math.abs(coverTarget.rz - coverCurrent.rz) < 0.04 &&
-        Math.abs(coverTarget.scale - coverCurrent.scale) < 0.0008;
+        Math.abs(cornerTarget.x - cornerCurrent.x) < 0.03 &&
+        Math.abs(cornerTarget.y - cornerCurrent.y) < 0.03 &&
+        Math.abs(cornerTarget.z - cornerCurrent.z) < 0.06 &&
+        Math.abs(cornerTarget.rx - cornerCurrent.rx) < 0.03 &&
+        Math.abs(cornerTarget.ry - cornerCurrent.ry) < 0.03 &&
+        Math.abs(cornerTarget.rz - cornerCurrent.rz) < 0.03 &&
+        Math.abs(cornerTarget.scale - cornerCurrent.scale) < 0.0006 &&
+        Math.abs(cornerVel.rx) < 0.04 &&
+        Math.abs(cornerVel.ry) < 0.04;
 
-      if (!settled || coverActive) {
-        coverRafId = requestAnimationFrame(tickCover);
+      if (!settled || cornerActive) {
+        cornerRafId = requestAnimationFrame(tickCorner);
       } else {
-        Object.assign(coverCurrent, coverTarget);
-        applyCoverTransform();
-        coverRafId = null;
+        Object.assign(cornerCurrent, cornerTarget);
+        Object.keys(cornerVel).forEach((k) => { cornerVel[k] = 0; });
+        applyCornerTransform();
+        cornerRafId = null;
       }
     }
 
-    function startCoverLoop() {
-      if (!coverRafId && !reducedMotionQuery.matches) {
-        coverRafId = requestAnimationFrame(tickCover);
+    function startCornerLoop() {
+      if (!cornerRafId && !reducedMotionQuery.matches) {
+        cornerRafId = requestAnimationFrame(tickCorner);
       }
     }
 
-    function updateCoverTilt(clientX, clientY) {
-      const rect = coverPortraitWrap.getBoundingClientRect();
+    function updateCornerMagneticTilt(clientX, clientY) {
+      const rect = coverCornerWrap.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
       const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
-      coverTarget.x = 0;
-      coverTarget.y = -3.5;
-      coverTarget.z = 28;
-      coverTarget.rx = -ny * 14;
-      coverTarget.ry = nx * 18;
-      coverTarget.rz = 0;
-      coverTarget.scale = 1.025;
-      startCoverLoop();
+
+      cornerTarget.x = nx * 10;
+      cornerTarget.y = ny * 10 - 7;
+      cornerTarget.z = 42;
+      cornerTarget.rx = -ny * 22;
+      cornerTarget.ry = nx * 26;
+      cornerTarget.rz = nx * 5;
+      cornerTarget.scale = 1.05;
+      startCornerLoop();
     }
 
-    coverPortraitWrap.addEventListener('pointerenter', (e) => {
+    coverCornerWrap.addEventListener('pointerenter', (e) => {
       if (reducedMotionQuery.matches || e.pointerType === 'touch') return;
-      coverActive = true;
-      coverPortraitWrap.classList.add('is-hovered');
-      updateCoverTilt(e.clientX, e.clientY);
+      cornerActive = true;
+      coverCornerWrap.classList.add('is-hovered');
+      updateCornerMagneticTilt(e.clientX, e.clientY);
     });
 
-    coverPortraitWrap.addEventListener('mousemove', (e) => {
+    coverCornerWrap.addEventListener('mousemove', (e) => {
       if (reducedMotionQuery.matches) return;
-      if (!coverActive) coverActive = true;
-      coverPortraitWrap.classList.add('is-hovered');
-      updateCoverTilt(e.clientX, e.clientY);
+      if (!cornerActive) cornerActive = true;
+      coverCornerWrap.classList.add('is-hovered');
+      updateCornerMagneticTilt(e.clientX, e.clientY);
     });
 
-    coverPortraitWrap.addEventListener('pointerleave', () => {
-      coverActive = false;
-      coverPortraitWrap.classList.remove('is-hovered');
-      Object.assign(coverTarget, coverRest);
-      startCoverLoop();
+    coverCornerWrap.addEventListener('pointerleave', () => {
+      cornerActive = false;
+      coverCornerWrap.classList.remove('is-hovered');
+      Object.assign(cornerTarget, cornerRest);
+      startCornerLoop();
     });
 
-    coverPortraitWrap.addEventListener('focusin', () => {
+    coverCornerWrap.addEventListener('focusin', () => {
       if (reducedMotionQuery.matches) return;
-      coverActive = true;
-      coverPortraitWrap.classList.add('is-hovered');
-      Object.assign(coverTarget, { x: 0, y: -3.5, z: 28, rx: 0, ry: 0, rz: 0, scale: 1.025 });
-      startCoverLoop();
+      cornerActive = true;
+      coverCornerWrap.classList.add('is-hovered');
+      Object.assign(cornerTarget, { x: 0, y: -7, z: 42, rx: 0, ry: 0, rz: 0, scale: 1.05 });
+      startCornerLoop();
     });
 
-    coverPortraitWrap.addEventListener('focusout', () => {
-      coverActive = false;
-      coverPortraitWrap.classList.remove('is-hovered');
-      Object.assign(coverTarget, coverRest);
-      startCoverLoop();
+    coverCornerWrap.addEventListener('focusout', () => {
+      cornerActive = false;
+      coverCornerWrap.classList.remove('is-hovered');
+      Object.assign(cornerTarget, cornerRest);
+      startCornerLoop();
     });
 
     reducedMotionQuery.addEventListener('change', () => {
       if (reducedMotionQuery.matches) {
-        if (coverRafId) {
-          cancelAnimationFrame(coverRafId);
-          coverRafId = null;
+        if (cornerRafId) {
+          cancelAnimationFrame(cornerRafId);
+          cornerRafId = null;
         }
-        coverPopout3d.style.transform = '';
+        coverCornerCard.style.transform = '';
       } else {
-        startCoverLoop();
+        startCornerLoop();
       }
     });
   }
