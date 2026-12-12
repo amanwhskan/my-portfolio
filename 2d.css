@@ -340,7 +340,7 @@ body:not(.cover-closed) .container {
   right: 0;
   bottom: 0;
   width: 44%;
-  background: linear-gradient(175deg, rgba(15, 23, 42, 0.94) 0%, rgba(22, 32, 51, 0.97) 100%);
+  background: linear-gradient(175deg, #162033 0%, #0f172a 100%);
   clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
   z-index: 1;
   pointer-events: none;
@@ -354,7 +354,7 @@ body:not(.cover-closed) .container {
   width: clamp(31rem, 38vw, 46rem);
   height: clamp(31rem, 38vw, 46rem);
   border-radius: 50%;
-  border: 0.18rem solid rgba(255, 90, 31, 0.34);
+  border: 0.18rem solid rgba(255, 90, 31, 0.36);
   z-index: 2;
   pointer-events: none;
 }
@@ -367,7 +367,7 @@ body:not(.cover-closed) .container {
   width: clamp(25rem, 31vw, 38rem);
   height: clamp(25rem, 31vw, 38rem);
   border-radius: 50%;
-  border: 0.14rem dashed rgba(0, 238, 255, 0.32);
+  border: 0.14rem dashed rgba(0, 238, 255, 0.36);
   z-index: 2;
   pointer-events: none;
 }
@@ -379,8 +379,8 @@ body:not(.cover-closed) .container {
   width: clamp(11rem, 15vw, 19rem);
   height: clamp(3.6rem, 4.6vw, 5.4rem);
   border-radius: 5rem;
-  background: rgba(255, 90, 31, 0.18);
-  border: 0.14rem solid rgba(255, 90, 31, 0.45);
+  background: rgba(255, 90, 31, 0.2);
+  border: 0.14rem solid rgba(255, 90, 31, 0.5);
   transform: rotate(-8deg);
   z-index: 2;
   pointer-events: none;
@@ -394,9 +394,9 @@ body:not(.cover-closed) .container {
   height: 0.12rem;
   background: linear-gradient(
     90deg,
-    rgba(20, 20, 19, 0.22) 0%,
-    rgba(255, 90, 31, 0.45) 50%,
-    rgba(0, 238, 255, 0.35) 100%
+    rgba(20, 20, 19, 0.24) 0%,
+    rgba(255, 90, 31, 0.5) 50%,
+    rgba(0, 238, 255, 0.4) 100%
   );
   z-index: 2;
   pointer-events: none;
@@ -455,6 +455,10 @@ body:not(.cover-closed) .container {
   font-weight: 700;
   letter-spacing: 0.18rem;
   color: var(--accent);
+  background: rgba(15, 23, 42, 0.88);
+  padding: 0.45rem 1.1rem;
+  border-radius: 5rem;
+  border: 0.1rem solid rgba(0, 238, 255, 0.25);
 }
 
 .cover-stage {
@@ -488,7 +492,7 @@ body:not(.cover-closed) .container {
   pointer-events: none;
 }
 
-/* Oversized condensed display text overlapping geometric rings & photo */
+/* Oversized condensed display text with crisp contrast on both cream & dark split zones */
 .cover-display-title {
   position: relative;
   z-index: 4;
@@ -498,9 +502,8 @@ body:not(.cover-closed) .container {
   text-align: center;
   font-family: "Bebas Neue", "Poppins", sans-serif;
   font-size: clamp(6.6rem, 12.2vw, 15.8rem);
-  line-height: 0.85;
+  line-height: 0.86;
   letter-spacing: 0.025em;
-  color: var(--cover-ink);
   user-select: none;
   pointer-events: none;
 }
@@ -509,11 +512,22 @@ body:not(.cover-closed) .container {
   font-size: 0.34em;
   line-height: 1.05;
   letter-spacing: 0.24em;
-  color: var(--cover-orange);
+  color: #ff6b35;
+  text-shadow: 0 0.2rem 1rem rgba(15, 23, 42, 0.45);
   margin-bottom: 0.35rem;
 }
 
-/* Horizontally centered 3D pop-out stage over headline & orange graphic */
+.cover-display-title .line-top,
+.cover-display-title .line-bottom {
+  color: var(--cover-cream);
+  -webkit-text-stroke: 0.022em var(--cover-ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.35rem 1.4rem rgba(2, 6, 23, 0.55),
+    0.04em 0.04em 0 rgba(20, 20, 19, 0.35);
+}
+
+/* Horizontally centered 3D pop-out stage over headline & geometric rings */
 .cover-portrait-wrap {
   position: absolute;
   left: 50%;
@@ -597,7 +611,7 @@ body:not(.cover-closed) .container {
   filter: drop-shadow(0 1.8rem 2.4rem rgba(2, 6, 23, 0.55));
 }
 
-/* Shared dark navy & cyan image toning + vignette overlay */
+/* Default photo mode fallback (regular image inside framed container) */
 .photo-media-frame {
   position: relative;
   width: 100%;
@@ -629,18 +643,54 @@ body:not(.cover-closed) .container {
   transition: filter 0.55s var(--photo-pop-ease), transform 0.55s var(--photo-pop-ease);
 }
 
-.cover-portrait-wrap:hover .photo-media-frame img,
-.cover-portrait-wrap.is-hovered .photo-media-frame img,
-.cover-portrait-wrap:focus-visible .photo-media-frame img {
-  filter: contrast(1.02) saturate(0.95) brightness(0.96);
-}
-
 .cover-media-frame {
   border-radius: 1.2rem 1.2rem 0.7rem 0.7rem;
   border: 0.28rem solid rgba(15, 23, 42, 0.92);
   box-shadow:
     0 0 0 0.08rem rgba(0, 238, 255, 0.25),
     0 1.2rem 2.4rem rgba(2, 6, 23, 0.45);
+}
+
+.cover-portrait-wrap:hover .cover-media-frame img,
+.cover-portrait-wrap.is-hovered .cover-media-frame img,
+.cover-portrait-wrap:focus-visible .cover-media-frame img {
+  filter: contrast(1.02) saturate(0.95) brightness(0.96);
+}
+
+/* Transparent cutout mode on cover (data-photo-mode="cutout") */
+.cover-portrait-wrap[data-photo-mode="cutout"] .cover-3d-backdrop {
+  background: radial-gradient(circle at 50% 35%, rgba(0, 238, 255, 0.16), rgba(15, 23, 42, 0.94));
+}
+
+.cover-portrait-wrap[data-photo-mode="cutout"] .cover-3d-subject {
+  margin-top: -106%;
+  width: 98%;
+  transform: translateZ(34px) translateY(-1.8rem);
+  filter:
+    drop-shadow(0 2rem 2.6rem rgba(2, 6, 23, 0.65))
+    drop-shadow(0 0 1.6rem rgba(0, 238, 255, 0.18));
+}
+
+.cover-portrait-wrap[data-photo-mode="cutout"] .cover-media-frame {
+  aspect-ratio: auto;
+  height: clamp(21rem, 25vw, 29.5rem);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.cover-portrait-wrap[data-photo-mode="cutout"] .cover-media-frame::after {
+  display: none;
+}
+
+.cover-portrait-wrap[data-photo-mode="cutout"] .cover-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: contrast(1.04) saturate(1.02) brightness(0.98);
 }
 
 .cover-footer {
@@ -650,8 +700,16 @@ body:not(.cover-closed) .container {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  padding-top: 1.2rem;
-  border-top: 0.1rem solid rgba(20, 20, 19, 0.14);
+  padding: 1.1rem 1.4rem 0.2rem;
+  border-top: 0.1rem solid rgba(20, 20, 19, 0.16);
+  background: linear-gradient(
+    90deg,
+    rgba(244, 239, 230, 0.94) 0%,
+    rgba(244, 239, 230, 0.88) 54%,
+    rgba(15, 23, 42, 0.92) 56%,
+    rgba(15, 23, 42, 0.96) 100%
+  );
+  border-radius: 0 0 1.4rem 1.4rem;
 }
 
 .cover-kicker {
@@ -1444,6 +1502,10 @@ body:not(.cover-closed) .container {
     width: clamp(15rem, 34vw, 20rem);
   }
 
+  .cover-portrait-wrap[data-photo-mode="cutout"] .cover-media-frame {
+    height: clamp(16rem, 28vw, 22rem);
+  }
+
   .cover-popout-3d {
     padding-top: 1.4rem;
     transform: rotateX(2deg) rotateY(-3deg) rotateZ(-1.5deg);
@@ -1463,6 +1525,7 @@ body:not(.cover-closed) .container {
     flex-direction: column;
     align-items: flex-start;
     gap: 1.1rem;
+    background: rgba(244, 239, 230, 0.96);
   }
 
   .cover-cta-group {
