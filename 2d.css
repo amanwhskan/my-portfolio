@@ -25,6 +25,7 @@
   --flip-duration: 0.82s;
   --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
   --photo-pop-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 * {
@@ -286,7 +287,7 @@ body:not(.cover-closed) .container {
 }
 
 /* ==========================================================================
-   CLEAN WARM CREAM BOOK COVER (SCOPED STRICTLY TO COVER PAGE)
+   BOOK COVER PAGE (SCOPED STRICTLY TO COVER)
    ========================================================================== */
 .book-cover {
   position: absolute;
@@ -391,20 +392,21 @@ body:not(.cover-closed) .container {
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   min-height: 28rem;
   margin: 0.8rem 0;
-  perspective: 1300px;
+  padding-right: clamp(19rem, 24vw, 29rem);
+  perspective: 1400px;
 }
 
-/* Warm orange graphic accent behind middle photo */
+/* Offset warm orange accent behind display headline so center stays clear */
 .cover-orange-star {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 24%;
+  top: 52%;
   transform: translate(-50%, -50%) rotate(-8deg);
-  width: clamp(24rem, 30vw, 36rem);
-  height: clamp(24rem, 30vw, 36rem);
+  width: clamp(18rem, 22vw, 27rem);
+  height: clamp(18rem, 22vw, 27rem);
   background: var(--cover-orange);
   clip-path: polygon(
     50% 0%, 63% 24%, 90% 14%, 81% 41%,
@@ -412,21 +414,21 @@ body:not(.cover-closed) .container {
     38% 100%, 33% 73%, 6% 78%, 22% 53%,
     4% 29%, 31% 31%
   );
-  filter: drop-shadow(0 1.4rem 2.6rem var(--cover-orange-glow));
+  filter: drop-shadow(0 1.2rem 2.2rem var(--cover-orange-glow));
   z-index: 2;
   pointer-events: none;
 }
 
-/* Sharp display typography with name & role */
+/* Unobstructed bold display typography */
 .cover-display-title {
   position: relative;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   font-family: "Bebas Neue", "Poppins", sans-serif;
-  font-size: clamp(6.8rem, 12.8vw, 16.5rem);
+  font-size: clamp(6.4rem, 11.2vw, 14.5rem);
   line-height: 0.86;
   letter-spacing: 0.025em;
   color: var(--cover-ink);
@@ -439,46 +441,93 @@ body:not(.cover-closed) .container {
   line-height: 1.05;
   letter-spacing: 0.24em;
   color: var(--cover-orange);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
 }
 
-/* Centered photo with subtle 3D depth & hover tilt */
-.cover-portrait-wrap {
+/* Corner photo stage in the right/lower-right area */
+.cover-corner-wrap {
   position: absolute;
-  left: 50%;
-  top: 52%;
-  transform: translate(-50%, -50%);
-  z-index: 6;
-  width: clamp(19.5rem, 22vw, 27rem);
+  right: 1.2%;
+  bottom: 1.4rem;
+  z-index: 7;
+  width: clamp(17.5rem, 19.5vw, 24rem);
   perspective: 1100px;
   cursor: pointer;
 }
 
-.cover-popout-3d {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 1.6rem;
-  overflow: hidden;
-  background: var(--cover-cream);
-  border: 0.24rem solid var(--cover-ink);
-  box-shadow:
-    0.85rem 0.95rem 0 var(--cover-orange),
-    0 1.8rem 3.4rem rgba(21, 20, 19, 0.24);
-  transform: translate3d(0, 0, -8px) rotateX(3deg) rotateY(-4deg) rotateZ(-1.5deg) scale(0.985);
-  will-change: transform;
-  transition:
-    transform 0.48s var(--photo-pop-ease),
-    box-shadow 0.48s var(--photo-pop-ease);
+@keyframes coverCornerEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(2.4rem, 2.2rem, -24px) rotateZ(4deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateZ(0deg) scale(1);
+  }
 }
 
-.cover-portrait-wrap:hover .cover-popout-3d,
-.cover-portrait-wrap.is-hovered .cover-popout-3d,
-.cover-portrait-wrap:focus-visible .cover-popout-3d {
-  transform: translate3d(0, -0.35rem, 28px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.025);
+.cover-corner-wrap {
+  animation: coverCornerEnter 0.72s var(--spring-ease) both;
+}
+
+.cover-corner-card {
+  position: relative;
+  width: 100%;
+  background: #fffcf7;
+  padding: 0.8rem 0.8rem 1rem;
+  border-radius: 1.5rem;
+  border: 0.22rem solid var(--cover-ink);
   box-shadow:
-    1.05rem 1.15rem 0 var(--cover-orange),
-    0 2.4rem 4.2rem rgba(21, 20, 19, 0.32);
+    0.85rem 0.9rem 0 var(--cover-orange),
+    0 1.8rem 3.4rem rgba(21, 20, 19, 0.24);
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 6px) rotateX(2.5deg) rotateY(-4deg) rotateZ(2deg) scale(0.985);
+  will-change: transform;
+  transition:
+    transform 0.42s var(--spring-ease),
+    box-shadow 0.38s var(--photo-pop-ease),
+    border-color 0.38s var(--photo-pop-ease);
+}
+
+.cover-corner-wrap:hover .cover-corner-card,
+.cover-corner-wrap.is-hovered .cover-corner-card,
+.cover-corner-wrap:focus-visible .cover-corner-card {
+  border-color: var(--cover-orange);
+  box-shadow:
+    1.15rem 1.25rem 0 var(--cover-ink),
+    0 2.6rem 4.6rem rgba(21, 20, 19, 0.34);
+}
+
+.cover-corner-tag {
+  position: absolute;
+  top: -1rem;
+  left: 1rem;
+  z-index: 4;
+  padding: 0.24rem 0.85rem;
+  border-radius: 5rem;
+  background: var(--cover-orange);
+  color: #ffffff;
+  font-family: "Bebas Neue", "Poppins", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.14rem;
+  border: 0.14rem solid var(--cover-ink);
+  box-shadow: 0.22rem 0.22rem 0 var(--cover-ink);
+  transition: transform 0.35s var(--spring-ease);
+}
+
+.cover-corner-wrap:hover .cover-corner-tag,
+.cover-corner-wrap.is-hovered .cover-corner-tag,
+.cover-corner-wrap:focus-visible .cover-corner-tag {
+  transform: translate3d(0, -0.25rem, 18px) scale(1.04);
+}
+
+.cover-corner-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--cover-cream-deep);
 }
 
 .cover-portrait-img {
@@ -487,13 +536,22 @@ body:not(.cover-closed) .container {
   object-fit: cover;
   object-position: top center;
   display: block;
-  transition: transform 0.5s var(--photo-pop-ease);
+  transition: transform 0.45s var(--spring-ease);
 }
 
-.cover-portrait-wrap:hover .cover-portrait-img,
-.cover-portrait-wrap.is-hovered .cover-portrait-img,
-.cover-portrait-wrap:focus-visible .cover-portrait-img {
-  transform: scale(1.03);
+.cover-corner-wrap:hover .cover-portrait-img,
+.cover-corner-wrap.is-hovered .cover-portrait-img,
+.cover-corner-wrap:focus-visible .cover-portrait-img {
+  transform: scale(1.04);
+}
+
+.cover-corner-caption {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-family: "Bebas Neue", "Poppins", sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.18rem;
+  color: var(--cover-ink);
 }
 
 .cover-footer {
@@ -1219,7 +1277,7 @@ body:not(.cover-closed) .container {
 @media (prefers-reduced-motion: reduce) {
   .container,
   .cover-stage,
-  .cover-portrait-wrap,
+  .cover-corner-wrap,
   .img-wrap {
     perspective: none;
   }
@@ -1231,8 +1289,9 @@ body:not(.cover-closed) .container {
   .book-cover,
   .book-cover.is-open,
   .cover-front::before,
-  .cover-portrait-wrap,
-  .cover-popout-3d,
+  .cover-corner-wrap,
+  .cover-corner-card,
+  .cover-corner-tag,
   .cover-portrait-img,
   .img-box,
   .img-box.home-photo,
@@ -1253,10 +1312,8 @@ body:not(.cover-closed) .container {
     animation: none !important;
   }
 
-  .cover-portrait-wrap {
-    left: 50%;
-    top: 52%;
-    transform: translate(-50%, -50%) !important;
+  .cover-corner-wrap {
+    opacity: 1;
   }
 
   .img-box {
@@ -1301,16 +1358,23 @@ body:not(.cover-closed) .container {
     padding: 0.4rem 0.65rem;
   }
 
+  .cover-stage {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-right: 0;
+  }
+
   .cover-display-title {
-    font-size: clamp(5.2rem, 14vw, 9rem);
+    font-size: clamp(5rem, 12.5vw, 8.2rem);
   }
 
-  .cover-portrait-wrap {
-    width: clamp(15rem, 34vw, 20rem);
-  }
-
-  .cover-popout-3d {
-    transform: translate3d(0, 0, -6px) rotateX(2deg) rotateY(-3deg) rotateZ(-1.5deg) scale(0.985);
+  .cover-corner-wrap {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-end;
+    width: clamp(14.5rem, 32vw, 18.5rem);
   }
 
   .cover-footer {
