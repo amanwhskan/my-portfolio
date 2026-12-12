@@ -370,32 +370,87 @@
         </div>
       </section>
 
-      <!-- PAGE 5: CONTACT -->
+      <!-- PAGE 5: THANK YOU / CONTACT FLOW -->
       <section class="section page contact" data-page="4">
         <div class="page-sheet">
           <div class="page-front">
-            <div class="face-center">
-              <h2 class="title">Contact <span>Me</span></h2>
-              <form class="contact-form" id="contact-form" action="/api/contact" method="POST">
-                <h3>Send a Message</h3>
-                <div class="fields">
-                  <input type="text" name="name" placeholder="Your Name" required />
-                  <input type="email" name="email" placeholder="Your Email" required />
-                  <input type="tel" name="phone" placeholder="Phone Number" />
-                  <input type="text" name="subject" placeholder="Subject" required />
-                  <textarea name="message" placeholder="Your Message..." rows="4" required></textarea>
-                </div>
-                <div class="submit-wrap">
-                  <button type="submit" class="btn">
-                    <i class="bx bx-send"></i> Send Message
+            <div class="face-center connect-flow-stage">
+              <!-- State 1: Thank You Intro -->
+              <div class="connect-panel connect-intro is-active" id="connect-intro-view">
+                <span class="badge"><span class="dot"></span> End of Portfolio</span>
+                <h2 class="connect-heading">Thank <span>You</span></h2>
+                <p class="connect-note">
+                  Thanks for flipping through my work. Whether you have a project idea, an opportunity, or just want to say hello, I would love to hear from you.
+                </p>
+                <div class="connect-actions">
+                  <button type="button" class="btn connect-cta-btn" id="lets-connect-btn">
+                    <span>Let's Connect</span>
+                    <i class="bx bx-right-arrow-alt"></i>
                   </button>
                 </div>
-                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-              </form>
+              </div>
+
+              <!-- State 2: Contact Me Form -->
+              <div class="connect-panel connect-form-view" id="connect-form-view" hidden>
+                <div class="connect-view-top">
+                  <button type="button" class="connect-back-btn" id="back-to-thanks-btn" aria-label="Back to Thank You">
+                    <i class="bx bx-left-arrow-alt"></i> Back
+                  </button>
+                  <h2 class="title connect-inline-title">Contact <span>Me</span></h2>
+                  <span class="connect-spacer" aria-hidden="true"></span>
+                </div>
+
+                <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+                  <h3>Send a Message</h3>
+                  <div class="fields">
+                    <input type="text" name="name" placeholder="Your Name" required />
+                    <input type="email" name="email" placeholder="Your Email" required />
+                    <input type="tel" name="phone" placeholder="Phone Number" />
+                    <input type="text" name="subject" placeholder="Subject" required />
+                    <textarea name="message" placeholder="Your Message..." rows="4" required></textarea>
+                  </div>
+                  <div class="submit-wrap">
+                    <button type="submit" class="btn" id="contact-submit-btn">
+                      <i class="bx bx-send"></i> Send Message
+                    </button>
+                  </div>
+                  <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                </form>
+              </div>
+
+              <!-- State 3: Envelope Folding/Sending + Confirmation -->
+              <div class="connect-panel connect-sent-view" id="connect-sent-view" hidden>
+                <div class="envelope-stage" id="envelope-stage" aria-hidden="true">
+                  <div class="envelope-shadow"></div>
+                  <div class="envelope-body">
+                    <div class="envelope-letter">
+                      <span class="letter-line"></span>
+                      <span class="letter-line short"></span>
+                    </div>
+                    <div class="envelope-pocket"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal"><i class="bx bx-check"></i></div>
+                  </div>
+                </div>
+
+                <h2 class="connect-sent-title">Thank you for connecting</h2>
+                <p class="connect-sent-msg" id="sent-confirmation-text">
+                  Your message has been sent. I will get back to you as soon as possible.
+                </p>
+
+                <div class="connect-actions">
+                  <button type="button" class="btn btn-ghost" id="send-another-btn">
+                    <i class="bx bx-envelope"></i> Send Another Message
+                  </button>
+                  <button type="button" class="btn" id="done-thanks-btn">
+                    Back to Thank You
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="page-back" aria-hidden="true">
-            <div class="back-watermark">05 • CONTACT</div>
+            <div class="back-watermark">05 • CONNECT</div>
           </div>
         </div>
       </section>
