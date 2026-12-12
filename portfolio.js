@@ -577,7 +577,7 @@
   });
 
   /* ==========================================================================
-     5. LAST PAGE FLOW: THANK YOU -> LET'S CONNECT -> CONTACT & ENVELOPE SEND
+     5. LAST PAGE FLOW: THANK YOU -> LET'S CONNECT -> CONTACT & 3D SENT STATE
      ========================================================================== */
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvkrkeqg';
   const RECIPIENT_EMAIL_DISPLAY = 'khanduriaman88@gmail.com';
@@ -585,7 +585,6 @@
   const introView = document.getElementById('connect-intro-view');
   const formView = document.getElementById('connect-form-view');
   const sentView = document.getElementById('connect-sent-view');
-  const envelopeStage = document.getElementById('envelope-stage');
 
   const letsConnectBtn = document.getElementById('lets-connect-btn');
   const backToThanksBtn = document.getElementById('back-to-thanks-btn');
@@ -612,11 +611,50 @@
     });
   }
 
-  function replayEnvelopeAnimation() {
-    const stage = document.getElementById('envelope-stage') || envelopeStage;
-    if (!stage) return;
-    const clone = stage.cloneNode(true);
-    stage.parentNode?.replaceChild(clone, stage);
+  function bindSentCardTilt() {
+    const card = document.getElementById('sent-glass-card');
+    if (!card || reducedMotionQuery.matches || coarsePointerQuery.matches) return;
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+      const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+      const rx = (-ny * 7).toFixed(2);
+      const ry = (nx * 9).toFixed(2);
+      card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-0.2rem)`;
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  }
+
+  function revealSentSequence() {
+    if (sentView) {
+      const freshSentView = sentView.cloneNode(true);
+      sentView.parentNode?.replaceChild(freshSentView, sentView);
+    }
+
+    const activeSentView = document.getElementById('connect-sent-view');
+    const activeSendAnother = document.getElementById('send-another-btn');
+    const activeDoneThanks = document.getElementById('done-thanks-btn');
+
+    activeSendAnother?.addEventListener('click', () => {
+      setStatusMessage('', false);
+      showConnectView('form');
+    });
+
+    activeDoneThanks?.addEventListener('click', () => {
+      setStatusMessage('', false);
+      showConnectView('intro');
+    });
+
+    showConnectView('sent');
+    bindSentCardTilt();
+
+    const updatedTextEl = document.getElementById('sent-confirmation-text');
+    return updatedTextEl || sentConfirmationText;
   }
 
   function setStatusMessage(msg, isError = false) {
@@ -631,6 +669,7 @@
 
   letsConnectBtn?.addEventListener('click', () => {
     setStatusMessage('', false);
+    formView?.classList.remove('is-collapsing');
     showConnectView('form');
     const firstInput = form?.querySelector('input[name="name"]');
     firstInput?.focus({ preventScroll: true });
@@ -638,11 +677,13 @@
 
   backToThanksBtn?.addEventListener('click', () => {
     setStatusMessage('', false);
+    formView?.classList.remove('is-collapsing');
     showConnectView('intro');
   });
 
   sendAnotherBtn?.addEventListener('click', () => {
     setStatusMessage('', false);
+    formView?.classList.remove('is-collapsing');
     showConnectView('form');
   });
 
@@ -701,11 +742,20 @@
 
       form.reset();
       setStatusMessage('', false);
-      showConnectView('sent');
-      replayEnvelopeAnimation();
 
-      if (sentConfirmationText) {
-        sentConfirmationText.textContent = `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to ${RECIPIENT_EMAIL_DISPLAY}.`;
+      const finishTransition = () => {
+        formView?.classList.remove('is-collapsing');
+        const msgEl = revealSentSequence();
+        if (msgEl) {
+          msgEl.textContent = `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to ${RECIPIENT_EMAIL_DISPLAY}.`;
+        }
+      };
+
+      if (!reducedMotionQuery.matches && formView && !formView.hidden) {
+        formView.classList.add('is-collapsing');
+        setTimeout(finishTransition, 440);
+      } else {
+        finishTransition();
       }
     } catch (err) {
       setStatusMessage(
