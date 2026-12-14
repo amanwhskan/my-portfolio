@@ -15,6 +15,7 @@
   const navItems = Array.from(document.querySelectorAll('.nav-list li'));
 
   const totalPages = pages.length;
+  const CONTACT_PAGE_INDEX = Math.max(0, totalPages - 1);
   const STEP_MS = 850;
   const INTERMEDIATE_STEP_MS = 340;
 
@@ -64,6 +65,10 @@
     const activeFront = pages[activeIdx]?.querySelector('.page-front');
     if (activeFront) activeFront.scrollTop = 0;
     updateChrome(activeIdx);
+
+    if (activeIdx === CONTACT_PAGE_INDEX && typeof window.__triggerConnectIntroOnVisit === 'function') {
+      window.__triggerConnectIntroOnVisit();
+    }
   }
 
   function clearQueue() {
@@ -596,6 +601,32 @@
   const formStatus = document.getElementById('form-status');
   const sentConfirmationText = document.getElementById('sent-confirmation-text');
 
+  function playThankYouEntrance() {
+    if (!introView || reducedMotionQuery.matches) {
+      introView?.classList.remove('is-entering');
+      return;
+    }
+
+    introView.classList.remove('is-entering');
+    void introView.offsetWidth;
+    introView.classList.add('is-entering');
+
+    const animatedTargets = introView.querySelectorAll(
+      '.connect-intro-glow, .connect-intro-badge-wrap, .connect-heading, .connect-note, .connect-actions'
+    );
+    animatedTargets.forEach((el) => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+  }
+
+  window.__triggerConnectIntroOnVisit = () => {
+    if (introView && !introView.hidden) {
+      playThankYouEntrance();
+    }
+  };
+
   function showConnectView(viewName) {
     const map = {
       intro: introView,
@@ -609,6 +640,10 @@
       el.hidden = !active;
       el.classList.toggle('is-active', active);
     });
+
+    if (viewName === 'intro') {
+      playThankYouEntrance();
+    }
   }
 
   function bindSentCardTilt() {
