@@ -1277,6 +1277,10 @@ body:not(.cover-closed) .container {
   animation: connectViewIn 0.42s var(--photo-pop-ease) both;
 }
 
+.connect-panel[hidden] {
+  display: none !important;
+}
+
 .connect-form-view.is-collapsing {
   animation: formCollapseToEnvelope 0.52s var(--flip-ease) forwards;
   pointer-events: none;
