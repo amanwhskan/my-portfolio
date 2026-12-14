@@ -1235,7 +1235,7 @@ body:not(.cover-closed) .container {
 }
 
 /* ==========================================================================
-   LAST PAGE: THANK YOU -> LET'S CONNECT -> CONTACT FORM
+   LAST PAGE: THANK YOU -> LET'S CONNECT -> CONTACT FLOW
    ========================================================================== */
 .connect-flow-stage {
   position: relative;
@@ -1254,6 +1254,39 @@ body:not(.cover-closed) .container {
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes thankYouCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(2.2rem) rotateX(9deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes thankYouGlowPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 0.92;
+  }
+}
+
+@keyframes thankYouStaggerUp {
+  0% {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -1287,6 +1320,8 @@ body:not(.cover-closed) .container {
 }
 
 .connect-intro {
+  position: relative;
+  overflow: hidden;
   max-width: 64rem;
   margin: 0 auto;
   text-align: center;
@@ -1296,6 +1331,52 @@ body:not(.cover-closed) .container {
   backdrop-filter: blur(14px);
   border: 0.1rem solid rgba(0, 238, 255, 0.18);
   box-shadow: 0 1.8rem 4.2rem rgba(2, 6, 23, 0.45);
+  opacity: 1;
+  transform: none;
+}
+
+.connect-intro-glow {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 34rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 238, 255, 0.18) 0%, rgba(56, 189, 248, 0.06) 52%, transparent 75%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+.connect-intro > *:not(.connect-intro-glow) {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+}
+
+.connect-intro.is-entering {
+  animation: thankYouCardEnter 0.62s var(--photo-pop-ease) both;
+}
+
+.connect-intro.is-entering .connect-intro-glow {
+  animation: thankYouGlowPulse 2.6s ease-in-out 0.15s 2;
+}
+
+.connect-intro.is-entering .connect-intro-badge-wrap {
+  animation: thankYouStaggerUp 0.45s var(--photo-pop-ease) 0.08s both;
+}
+
+.connect-intro.is-entering .connect-heading {
+  animation: thankYouStaggerUp 0.5s var(--photo-pop-ease) 0.16s both;
+}
+
+.connect-intro.is-entering .connect-note {
+  animation: thankYouStaggerUp 0.52s var(--photo-pop-ease) 0.24s both;
+}
+
+.connect-intro.is-entering .connect-actions {
+  animation: thankYouStaggerUp 0.54s var(--photo-pop-ease) 0.32s both;
 }
 
 .connect-heading {
@@ -1848,6 +1929,7 @@ body:not(.cover-closed) .container {
   .cover-stage,
   .cover-corner-wrap,
   .img-wrap,
+  .connect-flow-stage,
   .envelope-stage,
   .connect-sent-view,
   .sent-glass-card {
@@ -1879,6 +1961,13 @@ body:not(.cover-closed) .container {
   .page.flipped .page-sheet,
   .page-sheet::before,
   .connect-panel,
+  .connect-intro,
+  .connect-intro.is-entering,
+  .connect-intro.is-entering .connect-intro-glow,
+  .connect-intro.is-entering .connect-intro-badge-wrap,
+  .connect-intro.is-entering .connect-heading,
+  .connect-intro.is-entering .connect-note,
+  .connect-intro.is-entering .connect-actions,
   .connect-form-view.is-collapsing,
   .sent-glass-card,
   .sent-shimmer-sweep,
@@ -1899,6 +1988,8 @@ body:not(.cover-closed) .container {
     animation: none !important;
   }
 
+  .connect-intro,
+  .connect-intro > *:not(.connect-intro-glow),
   .envelope-seal,
   .sent-letter-slip,
   .sent-kicker-pill,
@@ -1906,6 +1997,10 @@ body:not(.cover-closed) .container {
   .connect-sent-msg,
   .sent-actions {
     opacity: 1;
+  }
+
+  .connect-intro-glow {
+    opacity: 0.45;
   }
 
   .pulse-ring,
