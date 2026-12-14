@@ -584,7 +584,7 @@
 
   const introView = document.getElementById('connect-intro-view');
   const formView = document.getElementById('connect-form-view');
-  const sentView = document.getElementById('connect-sent-view');
+  let sentView = document.getElementById('connect-sent-view');
 
   const letsConnectBtn = document.getElementById('lets-connect-btn');
   const backToThanksBtn = document.getElementById('back-to-thanks-btn');
@@ -631,17 +631,20 @@
   }
 
   function revealSentSequence() {
-    if (sentView) {
-      const freshSentView = sentView.cloneNode(true);
-      sentView.parentNode?.replaceChild(freshSentView, sentView);
+    const currentSentView = document.getElementById('connect-sent-view') || sentView;
+    if (currentSentView && currentSentView.parentNode) {
+      const freshSentView = currentSentView.cloneNode(true);
+      currentSentView.parentNode.replaceChild(freshSentView, currentSentView);
+      sentView = freshSentView;
     }
 
-    const activeSentView = document.getElementById('connect-sent-view');
+    const activeSentView = document.getElementById('connect-sent-view') || sentView;
     const activeSendAnother = document.getElementById('send-another-btn');
     const activeDoneThanks = document.getElementById('done-thanks-btn');
 
     activeSendAnother?.addEventListener('click', () => {
       setStatusMessage('', false);
+      formView?.classList.remove('is-collapsing');
       showConnectView('form');
     });
 
@@ -653,8 +656,8 @@
     showConnectView('sent');
     bindSentCardTilt();
 
-    const updatedTextEl = document.getElementById('sent-confirmation-text');
-    return updatedTextEl || sentConfirmationText;
+    const updatedTextEl = activeSentView?.querySelector('#sent-confirmation-text') || sentConfirmationText;
+    return updatedTextEl;
   }
 
   function setStatusMessage(msg, isError = false) {
@@ -666,6 +669,8 @@
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
+
+  showConnectView('intro');
 
   letsConnectBtn?.addEventListener('click', () => {
     setStatusMessage('', false);
